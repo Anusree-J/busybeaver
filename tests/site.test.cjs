@@ -97,7 +97,15 @@ test("homepage renders both posts newest first and preserves required content", 
     d.body.textContent,
     /the seed|still in bloom|have tended|everything grows|still growing/i,
   );
-  assert.equal(d.querySelectorAll(".page-scrap").length, 5);
+  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 5);
+  assert.equal(d.querySelector('nav a[href="#talks"]').textContent, "Talks");
+  assert.equal(d.querySelectorAll("#talks article").length, 3);
+  assert.deepEqual(
+    [...d.querySelectorAll("#talks article")].map((talk) =>
+      [...talk.querySelectorAll("a")].map((link) => link.textContent.trim()),
+    ),
+    [["Recording"], ["Recording"], ["Recap", "Event"]],
+  );
   assert.deepEqual(errors, []);
 });
 test("Writing and Questions use the same content width and horizontal spacing", async (t) => {
