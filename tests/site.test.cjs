@@ -89,7 +89,16 @@ test("homepage renders both posts newest first and preserves required content", 
     /How do minds bloom|How do our bodies heal|Mental health, tended/,
   );
   assert.equal(d.querySelectorAll(".packet").length, 6);
-  assert.equal(d.querySelectorAll(".stop").length, 7);
+  assert.equal(d.querySelectorAll(".stop").length, 8);
+  const who = d.querySelector("#path #who-dpih");
+  assert.match(who.textContent, /Core Architect · WHO–ITU/);
+  assert.deepEqual(
+    [...who.querySelectorAll("a")].map((link) => link.href),
+    [
+      "https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review",
+      "https://smart.who.int/ra/architects_guide.html",
+    ],
+  );
   const founder = d.querySelector(".stop:first-child .stop-what");
   assert.match(founder.textContent, /Founder\s*·\s*Sunny/);
   assert.equal(founder.querySelector("a").href, "https://mysunny.world/");
