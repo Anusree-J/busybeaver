@@ -138,14 +138,14 @@ test("homepage renders both posts newest first and preserves required content", 
     /Can we make stomach and pancreatic tumors easier to target/,
   );
   assert.match(preprint.textContent, /Zenodo preprint/);
-  assert.equal(d.querySelector('nav a[href="#talks"]').textContent, "Talks");
+  assert.deepEqual(
+    [...d.querySelectorAll("header nav a")].map((a) => a.textContent.trim()),
+    ["Bio", "Say hello ↗"],
+  );
   assert.equal(d.querySelector('nav a[href="bio/"]').textContent, "Bio");
   assert.ok(d.querySelector('#growing a[href="bio/"]'));
-  assert.match(
-    d.querySelector("#growing").textContent,
-    /fundamental discoveries still waiting/,
-  );
-  assert.match(d.querySelector("#growing").textContent, /Why cells die/);
+  assert.equal(d.querySelectorAll("#growing .question p").length, 0);
+  assert.equal(d.querySelectorAll("#connections .tile").length, 16);
   assert.doesNotMatch(
     d.querySelector("#growing").textContent,
     /solvable engineering problem|Medicine’s ceiling/,
@@ -277,7 +277,12 @@ test("loading state is visible while the index is pending", async (t) => {
 test("bio page lists bio posts from its own folder and has an empty state", async (t) => {
   const { document: d, errors } = await openPage(t, "/bio/");
   await ready(d, "#posts-container");
-  assert.equal(d.querySelector("h1").textContent, "Bio.");
+  assert.equal(d.querySelector("h1").textContent, "Bio blog.");
+  assert.equal(
+    d.querySelector(".reading-header .text-link").textContent,
+    "← Back",
+  );
+  assert.equal(d.querySelector(".reading-footer"), null);
   assert.match(
     d.querySelector("#posts-container").textContent,
     /No notes here yet/,
