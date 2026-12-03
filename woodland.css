@@ -337,3 +337,94 @@
   padding-top: 12px;
   border-top: 1px solid var(--line);
 }
+
+/* Photo bands: full-width woodland photographs between sections. */
+.photo-band {
+  max-width: 1300px;
+  margin: 20px auto;
+  padding: 0 50px;
+}
+.photo-band img {
+  width: 100%;
+  height: clamp(200px, 32vw, 380px);
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+/* Publication tiles. */
+.publications {
+  max-width: 1000px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 210px;
+  padding: 24px 24px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper-deep);
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.tile:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--moss);
+}
+.tile-2:before,
+.tile-5:before {
+  background: var(--rust);
+}
+.tile-3:before,
+.tile-6:before {
+  background: #8a97b7;
+}
+.tile:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px -18px rgba(53, 72, 53, 0.55);
+}
+.tile-tag {
+  font: 13px/1.5 var(--label);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.tile h3 {
+  font-size: 22px;
+  line-height: 1.35;
+  flex: 1;
+}
+.tile:hover h3 {
+  color: var(--rust);
+}
+.tile .page-where {
+  margin-top: 0;
+}
+@media (max-width: 800px) {
+  .photo-band {
+    padding: 0 35px;
+  }
+  .tiles {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .photo-band {
+    padding: 0 28px;
+  }
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+}

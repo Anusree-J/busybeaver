@@ -22,6 +22,10 @@ Open http://localhost:8000/. The tests use jsdom as a development-only dependenc
 
 Create a Markdown file under `posts/` with the same frontmatter fields as the existing posts, then add its filename to `posts/posts.json`. Posts are sorted by date. Post filenames must contain only lowercase letters, digits and hyphens before `.md`. Only trusted repository authors should edit post Markdown; the lightweight renderer permits authored HTML.
 
+## Bio blog
+
+`bio/index.html` is published at https://busybeaver.life/bio/ and lists the biology posts. It reuses `blog.js`, so it works the same way as the homepage Writing section: add a Markdown file under `bio/posts/` with the usual frontmatter (`title`, `date`, `category`), then add its filename to `bio/posts/posts.json`. Posts open at `bio/article.html?post=<slug>`. Images referenced from a bio post resolve relative to `bio/`, so keep them under `bio/posts/`.
+
 ## Deployment and rollback
 
 Changes go through a branch and PR. The Site checks workflow runs syntax checks, integration tests and dependency audit. After green checks and review, merge to `main`; GitHub Pages publishes the repository root. Keep `CNAME` and `.nojekyll` intact.

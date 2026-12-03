@@ -99,7 +99,9 @@ async function readResource(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(url, { signal: controller.signal });
+    const response = await fetch(new URL(url, document.baseURI), {
+      signal: controller.signal,
+    });
     if (!response.ok) throw new Error("Resource unavailable");
     return await response.text();
   } finally {

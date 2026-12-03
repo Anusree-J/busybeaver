@@ -9,6 +9,21 @@ const root = path.resolve(__dirname, "..");
 async function openPage(t, page = "/", scenario = {}) {
   const server = http.createServer(async (req, res) => {
     const pathname = new URL(req.url, "http://localhost").pathname;
+    if (pathname === "/bio/" || pathname === "/bio") {
+      res.writeHead(200, { "Content-Type": "text/html" });
+      res.end(await fs.readFile(path.join(root, "bio", "index.html")));
+      return;
+    }
+    if (pathname === "/bio/posts/posts.json" && scenario.index) {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end(JSON.stringify(scenario.index));
+      return;
+    }
+    if (pathname.startsWith("/bio/posts/") && scenario.bioPost) {
+      res.writeHead(200, { "Content-Type": "text/plain" });
+      res.end(scenario.bioPost);
+      return;
+    }
     if (pathname === "/posts/posts.json" && scenario.index) {
       res.writeHead(scenario.status || 200, {
         "Content-Type": "application/json",
@@ -115,18 +130,30 @@ test("homepage renders both posts newest first and preserves required content", 
     d.body.textContent,
     /the seed|still in bloom|have tended|everything grows|still growing/i,
   );
-  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 6);
-  const preprint = d.querySelector("#pressed .page-scrap:first-child");
-  assert.equal(
-    preprint.querySelector("a").href,
-    "https://zenodo.org/records/24774771",
-  );
+  assert.equal(d.querySelectorAll("#pressed .tile").length, 6);
+  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 0);
+  const preprint = d.querySelector("#pressed .tile:first-child");
+  assert.equal(preprint.href, "https://zenodo.org/records/24774771");
   assert.match(
     preprint.textContent,
     /Can we make stomach and pancreatic tumors easier to target/,
   );
   assert.match(preprint.textContent, /Zenodo preprint/);
   assert.equal(d.querySelector('nav a[href="#talks"]').textContent, "Talks");
+  assert.equal(d.querySelector('nav a[href="bio/"]').textContent, "Bio");
+  assert.ok(d.querySelector('#growing a[href="bio/"]'));
+  assert.equal(d.querySelectorAll(".photo-band img").length, 2);
+  for (const img of d.querySelectorAll(".photo-band img"))
+    assert.equal(img.getAttribute("alt"), "");
+  assert.match(
+    d.querySelector("#growing").textContent,
+    /how cells make\s+energy/,
+  );
+  assert.match(d.querySelector("#growing").textContent, /Why cells die/);
+  assert.doesNotMatch(
+    d.querySelector("#growing").textContent,
+    /solvable engineering problem|Medicine’s ceiling/,
+  );
   assert.equal(d.querySelectorAll("#talks article").length, 3);
   assert.deepEqual(
     [...d.querySelectorAll("#talks article")].map((talk) =>
@@ -250,4 +277,50 @@ test("loading state is visible while the index is pending", async (t) => {
     /Opening the notebook/,
   );
   await ready(d, "#posts-container");
+});
+test("bio page lists bio posts from its own folder and has an empty state", async (t) => {
+  const { document: d, errors } = await openPage(t, "/bio/");
+  await ready(d, "#posts-container");
+  assert.equal(d.querySelector("h1").textContent, "Bio.");
+  assert.match(
+    d.querySelector("#posts-container").textContent,
+    /No notes here yet/,
+  );
+  assert.ok(d.querySelector('link[rel="stylesheet"][href="../forest.css"]'));
+  assert.ok(d.querySelector('script[src="../blog.js"]'));
+  assert.deepEqual(errors, []);
+});
+test("bio page renders a bio post and links articles inside bio/", async (t) => {
+  const index = ["cells-first.md"];
+  const { document: d, errors } = await openPage(t, "/bio/", {
+    index,
+    bioPost:
+      "---\ntitle: Cells first\ndate: 2026-12-01\ncategory: Bio\n---\n\nStart with the cell.",
+  });
+  await ready(d, "#posts-container");
+  const links = [...d.querySelectorAll("#posts-container a.entry")];
+  assert.equal(links.length, 1);
+  assert.match(links[0].href, /\/bio\/article\.html\?post=cells-first$/);
+  assert.match(links[0].textContent, /Cells first/);
+  assert.deepEqual(errors, []);
+});
+test("bio article page reads bio posts and links back to Bio", async (t) => {
+  const { document: d, errors } = await openPage(
+    t,
+    "/bio/article.html?post=cells-first",
+    {
+      index: ["cells-first.md"],
+      bioPost:
+        "---\ntitle: Cells first\ndate: 2026-12-01\ncategory: Bio\n---\n\nStart with the cell.",
+    },
+  );
+  await ready(d, "#article-content");
+  assert.equal(d.querySelector("h1").textContent, "Cells first");
+  assert.match(
+    d.querySelector("#article-content").textContent,
+    /Start with the cell/,
+  );
+  assert.equal(d.title, "Cells first · busybeaver");
+  assert.ok(d.querySelector('a[href="index.html#writing"]'));
+  assert.deepEqual(errors, []);
 });
