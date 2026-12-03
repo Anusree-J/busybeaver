@@ -97,7 +97,10 @@ test("homepage renders both posts newest first and preserves required content", 
     d.querySelector("#path .experience-service").textContent,
     /Avanti Fellows mentor; National Service Scheme operations/,
   );
-  assert.doesNotMatch(d.querySelector("#pressed").textContent, /Avanti Fellows/);
+  assert.doesNotMatch(
+    d.querySelector("#pressed").textContent,
+    /Avanti Fellows/,
+  );
   assert.deepEqual(
     [...who.querySelectorAll("a")].map((link) => link.href),
     [
