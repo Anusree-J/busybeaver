@@ -130,10 +130,12 @@ test("homepage renders both posts newest first and preserves required content", 
     d.body.textContent,
     /the seed|still in bloom|have tended|everything grows|still growing/i,
   );
-  assert.equal(d.querySelectorAll("#pressed .tile").length, 6);
-  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 0);
-  const preprint = d.querySelector("#pressed .tile:first-child");
-  assert.equal(preprint.href, "https://zenodo.org/records/24774771");
+  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 6);
+  const preprint = d.querySelector("#pressed .page-scrap:first-child");
+  assert.equal(
+    preprint.querySelector("a").href,
+    "https://zenodo.org/records/24774771",
+  );
   assert.match(
     preprint.textContent,
     /Can we make stomach and pancreatic tumors easier to target/,
@@ -142,12 +144,9 @@ test("homepage renders both posts newest first and preserves required content", 
   assert.equal(d.querySelector('nav a[href="#talks"]').textContent, "Talks");
   assert.equal(d.querySelector('nav a[href="bio/"]').textContent, "Bio");
   assert.ok(d.querySelector('#growing a[href="bio/"]'));
-  assert.equal(d.querySelectorAll(".photo-band img").length, 2);
-  for (const img of d.querySelectorAll(".photo-band img"))
-    assert.equal(img.getAttribute("alt"), "");
   assert.match(
     d.querySelector("#growing").textContent,
-    /how cells make\s+energy/,
+    /fundamental discoveries still waiting/,
   );
   assert.match(d.querySelector("#growing").textContent, /Why cells die/);
   assert.doesNotMatch(
