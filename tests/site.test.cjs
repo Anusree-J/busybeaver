@@ -89,9 +89,15 @@ test("homepage renders both posts newest first and preserves required content", 
     /How do minds bloom|How do our bodies heal|Mental health, tended/,
   );
   assert.equal(d.querySelectorAll(".packet").length, 6);
-  assert.equal(d.querySelectorAll(".stop").length, 8);
+  assert.equal(d.querySelectorAll(".stop").length, 7);
   const who = d.querySelector("#path #who-dpih");
-  assert.match(who.textContent, /Core Architect · WHO–ITU/);
+  assert.match(who.textContent, /Core Architect, WHO–ITU DPI-H Working Group/);
+  assert.match(who.closest(".stop").textContent, /Technical Architect/);
+  assert.match(
+    d.querySelector("#path .experience-service").textContent,
+    /Avanti Fellows mentor; National Service Scheme operations/,
+  );
+  assert.doesNotMatch(d.querySelector("#pressed").textContent, /Avanti Fellows/);
   assert.deepEqual(
     [...who.querySelectorAll("a")].map((link) => link.href),
     [
