@@ -103,7 +103,10 @@ test("homepage renders both posts newest first and preserves required content", 
     preprint.querySelector("a").href,
     "https://zenodo.org/records/24774771",
   );
-  assert.match(preprint.textContent, /CLDN18\.2/);
+  assert.match(
+    preprint.textContent,
+    /Can we make stomach and pancreatic tumors easier to target/,
+  );
   assert.match(preprint.textContent, /Zenodo preprint/);
   assert.equal(d.querySelector('nav a[href="#talks"]').textContent, "Talks");
   assert.equal(d.querySelectorAll("#talks article").length, 3);
