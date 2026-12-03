@@ -90,6 +90,24 @@ test("homepage renders both posts newest first and preserves required content", 
   );
   assert.equal(d.querySelectorAll(".packet").length, 6);
   assert.equal(d.querySelectorAll(".stop").length, 7);
+  const who = d.querySelector("#path #who-dpih");
+  assert.match(who.textContent, /Core Architect, WHO–ITU DPI-H Working Group/);
+  assert.match(who.closest(".stop").textContent, /Technical Architect/);
+  assert.match(
+    d.querySelector("#path .experience-service").textContent,
+    /Avanti Fellows mentor; National Service Scheme operations/,
+  );
+  assert.doesNotMatch(
+    d.querySelector("#pressed").textContent,
+    /Avanti Fellows/,
+  );
+  assert.deepEqual(
+    [...who.querySelectorAll("a")].map((link) => link.href),
+    [
+      "https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review",
+      "https://smart.who.int/ra/architects_guide.html",
+    ],
+  );
   const founder = d.querySelector(".stop:first-child .stop-what");
   assert.match(founder.textContent, /Founder\s*·\s*Sunny/);
   assert.equal(founder.querySelector("a").href, "https://mysunny.world/");
