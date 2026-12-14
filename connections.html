@@ -9,8 +9,13 @@
       content="Play Anusree's Connections puzzles. Find four groups of four related words."
     />
     <link rel="icon" href="assets/beaver-logo-transparent.png" />
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="forest.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:wght@400;500;700&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="connections/style.css" />
     <script src="connections/engine.js" defer></script>
     <script src="connections/app.js?v=live-feed" defer></script>
@@ -18,17 +23,12 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html"
-        ><img
-          src="assets/beaver-logo-transparent.png"
-          width="34"
-          height="34"
-          alt=""
-        /><span>busybeaver</span></a
-      >
+      <a class="brand" href="index.html">busy<i>beaver</i></a>
       <nav aria-label="Main navigation">
         <a href="index.html">Home</a
-        ><a href="connections.html" aria-current="page">Connections</a>
+        ><a class="pill" href="connections.html" aria-current="page"
+          >Connections</a
+        >
       </nav>
     </header>
     <main id="main" class="connections-page">

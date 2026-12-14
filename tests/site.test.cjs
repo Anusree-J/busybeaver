@@ -98,24 +98,21 @@ test("homepage renders both posts newest first and preserves required content", 
   assert.match(links[0].href, /why-im-building-sunny$/);
   assert.match(links[1].textContent, /Software at the Speed of Thought/);
   assert.equal(d.querySelectorAll(".question").length, 3);
+  assert.match(d.body.textContent, /How does life work\?/);
   assert.match(d.body.textContent, /How do we age\?/);
   assert.doesNotMatch(
     d.body.textContent,
     /How do minds bloom|How do our bodies heal|Mental health, tended/,
   );
-  assert.equal(d.querySelectorAll(".packet").length, 6);
-  assert.equal(d.querySelectorAll(".stop").length, 7);
-  const who = d.querySelector("#path #who-dpih");
-  assert.match(who.textContent, /Core Architect, WHO–ITU DPI-H Working Group/);
-  assert.match(who.closest(".stop").textContent, /Technical Architect/);
-  assert.match(
-    d.querySelector("#path .experience-service").textContent,
-    /Avanti Fellows mentor; National Service Scheme operations/,
-  );
-  assert.doesNotMatch(
-    d.querySelector("#pressed").textContent,
-    /Avanti Fellows/,
-  );
+  assert.ok(d.querySelector('#questions a[href="bio/"]'));
+  assert.equal(d.querySelectorAll("#projects .project").length, 6);
+  for (const project of d.querySelectorAll("#projects .project")) {
+    assert.ok(project.querySelector("h3 a").href.startsWith("https://"));
+    assert.ok(project.querySelector("p").textContent.trim().length > 60);
+  }
+  assert.equal(d.querySelectorAll("#experience .roles li").length, 5);
+  const who = d.querySelector("#experience #who-dpih");
+  assert.match(who.textContent, /Core architect in the WHO–ITU/);
   assert.deepEqual(
     [...who.querySelectorAll("a")].map((link) => link.href),
     [
@@ -123,47 +120,45 @@ test("homepage renders both posts newest first and preserves required content", 
       "https://smart.who.int/ra/architects_guide.html",
     ],
   );
-  const founder = d.querySelector(".stop:first-child .stop-what");
-  assert.match(founder.textContent, /Founder\s*·\s*Sunny/);
+  const founder = d.querySelector("#experience .roles li:first-child");
+  assert.match(founder.textContent, /Sunny\s*Founder/);
   assert.equal(founder.querySelector("a").href, "https://mysunny.world/");
   assert.doesNotMatch(
     d.body.textContent,
-    /the seed|still in bloom|have tended|everything grows|still growing/i,
+    /the seed|still in bloom|have tended|everything grows|still growing|the walk/i,
   );
-  assert.equal(d.querySelectorAll("#pressed .page-scrap").length, 6);
-  const preprint = d.querySelector("#pressed .page-scrap:first-child");
-  assert.equal(preprint.href, "https://zenodo.org/records/24774771");
+  const preprint = d.querySelector(
+    '#writing a[href="https://zenodo.org/records/24774771"]',
+  );
   assert.match(
-    preprint.textContent,
+    preprint.textContent.replace(/\s+/g, " "),
     /Can we make stomach and pancreatic tumors easier to target/,
   );
-  assert.match(preprint.textContent, /Zenodo preprint/);
+  assert.equal(d.querySelectorAll("#papers .papers a").length, 5);
   assert.deepEqual(
     [...d.querySelectorAll("header nav a")].map((a) => a.textContent.trim()),
-    ["Bio", "Say hello ↗"],
+    ["Projects", "Writing", "Experience", "Bio", "Say hello"],
   );
   assert.equal(d.querySelector('nav a[href="bio/"]').textContent, "Bio");
-  assert.ok(d.querySelector('#growing a[href="bio/"]'));
-  assert.equal(d.querySelectorAll("#growing .question p").length, 0);
-  assert.equal(d.querySelectorAll("#connections .tile").length, 16);
-  assert.doesNotMatch(
-    d.querySelector("#growing").textContent,
-    /solvable engineering problem|Medicine’s ceiling/,
-  );
-  assert.equal(d.querySelectorAll("#talks article").length, 3);
-  assert.deepEqual(
-    [...d.querySelectorAll("#talks article")].map((talk) =>
-      [...talk.querySelectorAll("a")].map((link) => link.textContent.trim()),
-    ),
-    [["Recording"], ["Recording"], ["Recap", "Event"]],
-  );
+  assert.equal(d.querySelectorAll("#connections .tile").length, 8);
+  assert.ok(d.querySelector('#connections a[href="connections.html"]'));
+  assert.equal(d.querySelectorAll("#talks .talk").length, 3);
+  assert.ok(d.querySelector('#hello a[href="https://github.com/Anusree-J"]'));
+  assert.doesNotMatch(d.documentElement.innerHTML, /—/);
   assert.deepEqual(errors, []);
 });
-test("Writing and Questions use the same content width and horizontal spacing", async (t) => {
+test("every in-page link on the homepage points at a real section", async (t) => {
+  const { document: d } = await openPage(t);
+  for (const link of d.querySelectorAll('a[href^="#"]')) {
+    const id = link.getAttribute("href").slice(1);
+    assert.ok(d.getElementById(id), `missing #${id}`);
+  }
+});
+test("Writing and Projects share the same content edge", async (t) => {
   const { dom, document: d } = await openPage(t);
   await ready(d, "#posts-container");
   const writing = dom.window.getComputedStyle(d.querySelector("#writing"));
-  const questions = dom.window.getComputedStyle(d.querySelector("#growing"));
+  const questions = dom.window.getComputedStyle(d.querySelector("#projects"));
   for (const property of [
     "maxWidth",
     "paddingLeft",
@@ -235,7 +230,7 @@ test("failed index has a retry action, not a fake article", async (t) => {
   delete scenario.status;
   retry.click();
   await ready(d, "#posts-container");
-  assert.equal(d.querySelectorAll("a.entry").length, 2);
+  assert.equal(d.querySelectorAll("#posts-container a.entry").length, 2);
 });
 test("a missing article response shows recovery instead of rendering server error text", async (t) => {
   const { document: d } = await openPage(
@@ -287,7 +282,7 @@ test("bio page lists bio posts from its own folder and has an empty state", asyn
     d.querySelector("#posts-container").textContent,
     /No notes here yet/,
   );
-  assert.ok(d.querySelector('link[rel="stylesheet"][href="../forest.css"]'));
+  assert.ok(d.querySelector('link[rel="stylesheet"][href="../site.css"]'));
   assert.ok(d.querySelector('script[src="../blog.js"]'));
   assert.deepEqual(errors, []);
 });

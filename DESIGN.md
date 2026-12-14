@@ -1,5 +1,17 @@
 # Design direction
 
+## Current: forest and lime cards (14 December 2026)
+
+The owner replaced the woodland scene with this direction on 14 December 2026, after comparing several options. It supersedes the woodland brief below, which is kept for history.
+
+- Palette and type live in `site.css`: forest ink #12261b on a pale sage ground, lime #d7f26b highlight, sage, moss and clay tints. Headings in Bricolage Grotesque, body in DM Sans. The owner rejected serif display faces as looking AI-generated.
+- Homepage: a short headline, then a card grid (Sunny now, Questions I think about, latest essay, Play). The owner approved this grid. Below it, sections must not all be cards: Projects use illustrated cards, Writing uses ruled rows, Experience is a plain list on a white band, Talks are tiles, Papers are pills, and the footer is a lime band.
+- Every project needs one or two precise sentences saying what it is and what it makes possible. Not oversimplified analogies, not bare labels.
+- No section subtitles, no metaphor themes (no "walk", "path" or garden language in copy).
+- Subpages (articles, bio blog, Connections, credits) share `site.css` and the same header.
+
+## Earlier: woodland scene (superseded)
+
 The user's brief: “it's a walk in the forest, flowers, trees etc — all real looking as possible.” Flowers are an explicit part of the experience.
 
 ## Approved woodland scene

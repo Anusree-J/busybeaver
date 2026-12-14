@@ -2,7 +2,7 @@
 
 A static personal website hosted by GitHub Pages at https://busybeaver.life/.
 
-The forest-and-flowers visual brief is recorded in [DESIGN.md](DESIGN.md).
+The visual direction (forest and lime cards) is recorded in [DESIGN.md](DESIGN.md). Shared styles are in `site.css`.
 
 ## Local preview and checks
 

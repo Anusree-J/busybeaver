@@ -10,8 +10,7 @@
 
 Follow DESIGN.md. In addition:
 
-- The owner dislikes anything that looks like a generic AI-generated website: coloured accent bars, rounded card grids, rounded photo strips, drop-shadow tiles.
-- Publications are cream sticky notes with a pressed flower photo in the corner. The owner approved this look.
+- The owner dislikes anything that looks like a generic AI-generated website: coloured accent bars, drop-shadow tiles, serif display faces, and pages where every section is the same card. The current card grid at the top of the homepage was explicitly approved on 14 December 2026.
 - Screenshot desktop and mobile before showing a visual change.
 
 ## Bio blog

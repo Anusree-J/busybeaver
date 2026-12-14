@@ -3,498 +3,908 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>busybeaver · a walk through things that matter</title>
+    <title>busybeaver</title>
     <meta
       name="description"
-      content="A woman's search for meaning. Notes on building, being human, and the questions I keep coming back to."
+      content="A woman's search for meaning. Building Sunny, a personal assistant for your parents, and writing about trust, health and how life works."
     />
     <link rel="icon" href="assets/beaver-logo-transparent.png" />
-    <link rel="stylesheet" href="assets/fonts/fonts.css" />
-    <link rel="stylesheet" href="forest.css" />
-    <link rel="stylesheet" href="woodland.css?v=bio" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="preload"
-      as="image"
-      href="assets/forest/woodland-clearing.webp"
-      media="(min-width: 601px)"
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=DM+Sans:wght@400;500;700&display=swap"
     />
-    <link
-      rel="preload"
-      as="image"
-      href="assets/forest/woodland-clearing-mobile.webp"
-      media="(max-width: 600px)"
-    />
+    <link rel="stylesheet" href="site.css" />
   </head>
-  <body class="woodland-page">
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html"
-        ><img
-          src="assets/beaver-logo-transparent.png"
-          width="34"
-          height="34"
-          alt=""
-        /><span
-          >busybeaver<span class="brand-caption"
-            >a walk through things that matter</span
-          ></span
-        ></a
-      >
+      <a class="brand" href="index.html">busy<i>beaver</i></a>
       <nav aria-label="Main navigation">
-        <a href="bio/">Bio</a
-        ><a href="#hello">Say hello <span aria-hidden="true">↗</span></a>
+        <a class="jump" href="#projects">Projects</a
+        ><a class="jump" href="#writing">Writing</a
+        ><a class="jump" href="#experience">Experience</a><a href="bio/">Bio</a
+        ><a class="pill" href="#hello">Say hello</a>
       </nav>
     </header>
     <main id="main">
-      <section class="hero" id="top" aria-labelledby="hero-title">
-        <picture>
-          <source
-            media="(max-width: 600px)"
-            srcset="assets/forest/woodland-clearing-mobile.webp"
-          />
-          <img
-            class="scene-photo"
-            src="assets/forest/woodland-clearing.webp"
-            alt="Sunlit trees framing a woodland clearing, with wildflowers beside a winding footpath"
-            width="1536"
-            height="1024"
-            fetchpriority="high"
-          />
-        </picture>
-        <div class="hero-copy">
-          <h1 id="hero-title">A woman’s search<br />for <em>meaning.</em></h1>
-        </div>
-      </section>
-      <section
-        class="clearing section-wrap"
-        id="writing"
-        aria-labelledby="writing-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="writing-title">Writing.</h2>
-          </div>
-        </div>
-        <div id="posts-container" aria-live="polite" aria-busy="true">
-          <p class="status">Opening the notebook…</p>
-        </div>
-        <noscript
-          ><p>
-            <a href="posts/why-im-building-sunny.md"
-              >Read Why I’m building Sunny</a
+      <div class="wrap">
+        <h1 class="hero-title">A woman’s search for <em>meaning.</em></h1>
+        <section class="grid" aria-label="Highlights">
+          <div class="card now wide">
+            <div>
+              <span class="chip">Now</span>
+              <h2>
+                I’m building Sunny, a personal assistant for your parents.
+              </h2>
+            </div>
+            <a class="card-link" href="article.html?post=why-im-building-sunny"
+              >Why I’m building it · October 2026 →</a
             >
-            ·
-            <a href="posts/software-at-the-speed-of-thought.md"
-              >Read Software at the Speed of Thought</a
+          </div>
+          <div class="card questions-card" id="questions">
+            <span class="chip">Questions I think about</span>
+            <ul>
+              <li class="question">How does life work?</li>
+              <li class="question">How do we age?</li>
+              <li class="question">Could we cure all disease?</li>
+            </ul>
+            <a class="card-link" href="bio/">Read more →</a>
+          </div>
+          <div class="card">
+            <span class="chip">Essay · March 2026</span>
+            <h3>
+              <a href="article.html?post=software-at-the-speed-of-thought"
+                >Software at the Speed of Thought</a
+              >
+            </h3>
+            <p>And what it means for 1.4B Indians.</p>
+          </div>
+          <div class="card play wide" id="connections">
+            <div>
+              <span class="chip">Play</span>
+              <h2>I love word puzzles and poker.</h2>
+              <a class="card-link" href="connections.html">Play my puzzles →</a>
+            </div>
+            <a
+              class="board"
+              href="connections.html"
+              aria-label="Play my Connections puzzles"
             >
-          </p></noscript
-        >
-      </section>
-      <section
-        class="section-wrap connections-intro"
-        id="connections"
-        aria-labelledby="connections-title"
-      >
-        <div class="section-heading">
-          <h2 id="connections-title">Play.</h2>
-        </div>
-        <a class="play-board" href="connections.html">
-          <span class="board" aria-hidden="true">
-            <span class="tile">SPARKLER</span>
-            <span class="tile picked">GLUE</span>
-            <span class="tile">STAN</span>
-            <span class="tile">SUN</span>
-            <span class="tile">MATCH</span>
-            <span class="tile">CINNAMON</span>
-            <span class="tile picked">HEART</span>
-            <span class="tile">TACOS</span>
-            <span class="tile">GLOW</span>
-            <span class="tile picked">INCENSE</span>
-            <span class="tile">RAZOR</span>
-            <span class="tile">BASIN</span>
-            <span class="tile">YARD</span>
-            <span class="tile picked">ROPE</span>
-            <span class="tile">CIGARETTE</span>
-            <span class="tile">APRICOT</span>
-          </span>
-          <span class="play-cue"
-            >Play my puzzles <span aria-hidden="true">→</span></span
-          >
-        </a>
-      </section>
-      <section
-        class="questions section-wrap"
-        id="growing"
-        aria-labelledby="questions-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="questions-title">Questions I think about</h2>
-            <p>
-              <a href="bio/">Read more <span aria-hidden="true">→</span></a>
-            </p>
+              <span class="tile">SPARKLER</span>
+              <span class="tile">GLUE</span>
+              <span class="tile">MATCH</span>
+              <span class="tile">CINNAMON</span>
+              <span class="tile picked">HEART</span>
+              <span class="tile picked">INCENSE</span>
+              <span class="tile">ROPE</span>
+              <span class="tile">APRICOT</span>
+            </a>
           </div>
-        </div>
-        <div class="question-grid">
-          <article class="question">
-            <div class="flower">
-              <img
-                src="assets/botany/chamomile.jpg"
-                alt=""
-                loading="lazy"
-                width="960"
-                height="1200"
-              />
-            </div>
-            <span class="field-number">I.</span>
-            <h3>How do we work?</h3>
-          </article>
-          <article class="question">
-            <div class="flower">
-              <img
-                src="assets/botany/foxglove.jpg"
-                alt=""
-                loading="lazy"
-                width="960"
-                height="1200"
-              />
-            </div>
-            <span class="field-number">II.</span>
-            <h3>How do we age?</h3>
-          </article>
-          <article class="question">
-            <div class="flower">
-              <img
-                src="assets/botany/poppy.jpg"
-                alt=""
-                loading="lazy"
-                width="960"
-                height="1200"
-              />
-            </div>
-            <span class="field-number">III.</span>
-            <h3>Could we cure all disease?</h3>
-          </article>
-        </div>
-      </section>
-      <section
-        class="work-section section-wrap"
-        id="plantings"
-        aria-labelledby="work-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="work-title">Projects.</h2>
-          </div>
-        </div>
-        <div class="packets">
-          <a
-            class="packet pk-1"
-            href="https://opencred.global/"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">verifiable credentials</div>
-            <h3>OpenCred</h3>
-            <p>
-              Open, W3C-compliant credential infrastructure for the public good.
-            </p>
-          </a>
-          <a
-            class="packet pk-2"
-            href="https://dedi.global/"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">protocol</div>
-            <h3>DeDi</h3>
-            <p>
-              DNS for trust: a decentralized directory for public registries.
-            </p>
-          </a>
-          <a
-            class="packet pk-3"
-            href="https://becknprotocol.io/"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">protocol</div>
-            <h3>Beckn</h3>
-            <p>
-              Open protocol for decentralized value discovery &amp; exchange.
-            </p>
-          </a>
-          <a
-            class="packet pk-4"
-            href="https://readr-ai.github.io/"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">ai · swift</div>
-            <h3>readr</h3>
-            <p>
-              An AI-powered ebook reader. Ask books questions, turn highlights
-              into articles.
-            </p>
-          </a>
-          <a
-            class="packet pk-5"
-            href="https://github.com/Anusree-J/DEG"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">energy</div>
-            <h3>DEG</h3>
-            <p>Beckn adapted for the energy sector: a digital energy grid.</p>
-          </a>
-          <a
-            class="packet pk-6"
-            href="https://github.com/Anusree-J/smart-ra"
-            target="_blank"
-            rel="noopener"
-          >
-            <div class="tag">health · who</div>
-            <h3>smart-ra</h3>
-            <p>Contributions to WHO SMART tooling.</p>
-          </a>
-        </div>
-        <a class="text-link" href="https://github.com/Anusree-J"
-          >More on GitHub <span aria-hidden="true">↗</span></a
-        >
-      </section>
-      <section
-        class="path-section section-wrap"
-        id="path"
-        aria-labelledby="path-title"
-      >
-        <div class="path-intro">
-          <h2 id="path-title">Experience.</h2>
-          <img
-            src="assets/botany/chamomile.jpg"
-            alt=""
-            loading="lazy"
-            width="960"
-            height="1200"
-          />
-        </div>
-        <ol class="stops">
-          <li class="stop bloom">
-            <div class="stop-when">now</div>
-            <div class="stop-what">
-              Founder · <a href="https://mysunny.world/">Sunny</a>
-            </div>
-            <div class="stop-note">A personal assistant for your parents.</div>
-          </li>
-          <li class="stop">
-            <div class="stop-when">Nov 2025 to Oct 2026</div>
-            <div class="stop-what">
-              Engineering Staff · Networks for Humanity
-            </div>
-            <div class="stop-note">
-              Building trust services: DeDi and OpenCred.
-            </div>
-          </li>
-          <li class="stop">
-            <div class="stop-when">2023 to 2025</div>
-            <div class="stop-what">
-              Technical Architect · Centre for Digital Public Infrastructure
-            </div>
-            <div class="stop-note">DPI for data, finance &amp; health.</div>
-            <div class="who-credit" id="who-dpih">
-              <strong>Core Architect, WHO–ITU DPI-H Working Group</strong><br />
-              <a
-                href="https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review"
-                >Draft guidance</a
-              >
-              /
-              <a href="https://smart.who.int/ra/architects_guide.html"
-                >Architect’s guide</a
-              >
-            </div>
-          </li>
-          <li class="stop">
-            <div class="stop-when">2022 to 2023</div>
-            <div class="stop-what">Founding Member · Guardians</div>
-            <div class="stop-note">
-              India's fastest medical emergency network.
-            </div>
-          </li>
-          <li class="stop">
-            <div class="stop-when">2022</div>
-            <div class="stop-what">
-              Product Supply Manager · Procter &amp; Gamble
-            </div>
-            <div class="stop-note">Supply chain &amp; operations, Goa.</div>
-          </li>
-          <li class="stop">
-            <div class="stop-when">dec 2020 to jan 2021</div>
-            <div class="stop-what">
-              Structural Engineering Intern · Skyroot Aerospace
-            </div>
-          </li>
-          <li class="stop">
-            <div class="stop-what">
-              B.Tech, Aerospace Engineering · IIT Madras
-            </div>
-            <div class="stop-note">
-              Inter-IIT, Nirmaan pre-incubation, Shaastra, Saarang. A campus
-              full of first tries.
-            </div>
-          </li>
-        </ol>
-        <p class="experience-service">
-          Also: Avanti Fellows mentor; National Service Scheme operations.
-        </p>
-      </section>
-      <section
-        class="talks publications section-wrap"
-        id="talks"
-        aria-labelledby="talks-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="talks-title">Talks.</h2>
-          </div>
-        </div>
-        <div class="pages">
-          <article class="page-scrap">
-            <h3>User-held credentials and real-time data sharing</h3>
-            <p class="page-where">
-              W3C Credentials Community Group · September 2025
-            </p>
-            <p class="talk-description">
-              Work on consent, digital credentials, and cross-border health
-              credentials.
-            </p>
-            <p class="talk-links">
-              <a
-                href="https://meet.w3c-ccg.org/archives/w3c-ccg-ccg-weekly-2025-09-16.mp4#t=2700"
-                >Recording</a
-              >
-            </p>
-          </article>
-          <article class="page-scrap">
-            <h3>Computing Solutions for Emerging Markets</h3>
-            <p class="page-where">MOSIP Connect · Manila · March 2025</p>
-            <p class="talk-description">
-              A panel on designing computing solutions for emerging markets.
-            </p>
-            <p class="talk-links">
-              <a href="https://www.youtube.com/watch?v=q9EhoVfuUNE"
-                >Recording</a
-              >
-            </p>
-          </article>
-          <article class="page-scrap">
-            <h3>Digital public infrastructure for health</h3>
-            <p class="page-where">
-              Open Digital Health Summit · Nairobi · December 2024
-            </p>
-            <p class="talk-description">
-              An ITU panel on how shared digital infrastructure can make digital
-              health more accessible.
-            </p>
-            <p class="talk-links">
-              <a
-                href="https://www.linkedin.com/posts/centre-for-dpi_digitalpublicinfrastructures-digitaltransformation-activity-7269373497473122305-i-3P"
-                >Recap</a
-              >
-              <a
-                href="https://www.who.int/news-room/events/detail/2024/12/01/default-calendar/open-digital-health-summit"
-                >Event</a
-              >
-            </p>
-          </article>
-        </div>
-      </section>
-      <section
-        class="publications section-wrap"
-        id="pressed"
-        aria-labelledby="pub-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="pub-title">Publications.</h2>
-          </div>
-        </div>
-        <div class="notes">
-          <a
-            class="page-scrap note"
-            href="https://zenodo.org/records/24774771"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>Can we make stomach and pancreatic tumors easier to target?</h3>
-            <span class="page-where">Zenodo preprint · December 2026</span>
-          </a>
-          <a
-            class="page-scrap note"
-            href="https://vc.cdpi.dev/"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>User Centric Credentialing &amp; Personal Data Sharing</h3>
-            <span class="page-where">primary author · CDPI</span>
-          </a>
-          <a
-            class="page-scrap note"
-            href="https://docs.cdpi.dev/"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>The DPI Wiki</h3>
-            <span class="page-where">CDPI</span>
-          </a>
-          <a
-            class="page-scrap note"
-            href="https://cdpi.dev/case_studies/successful-design-of-open-finance-lessons-from-india-and-brazil/"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>
-              From Brasília to Bombay: the unlikely twins leading a global open
-              finance revolution
-            </h3>
-            <span class="page-where">CDPI · 2024</span>
-          </a>
-          <a
-            class="page-scrap note"
-            href="https://niti.gov.in/sites/default/files/2026-04/DPI-2047-for-Viksit-Bharat-A-Strategic-Roadmap-to-Enable-Non-linear-Inclusive-Socio-economic-Growth.pdf"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>DPI@2047 for Viksit Bharat: a strategic roadmap</h3>
-            <span class="page-where">NITI Aayog</span>
-          </a>
-          <a
-            class="page-scrap note"
-            href="https://energy.becknprotocol.io/wp-content/uploads/2025/01/DIGITAL_fide-deg-paper-250212-v13-1.pdf"
-            target="_blank"
-            rel="noopener"
-          >
-            <h3>
-              Digital Energy Grid: a vision for a unified energy infrastructure
-            </h3>
-            <span class="page-where">IEA / FIDE</span>
-          </a>
-        </div>
-      </section>
-      <section class="hello" id="hello">
-        <div class="hello-inner">
-          <h2>Elsewhere.</h2>
+        </section>
 
-          <div class="hello-links">
-            <a href="https://github.com/Anusree-J"
-              >GitHub <span aria-hidden="true">↗</span></a
-            ><a href="https://x.com/merlumommy"
-              >X / Twitter <span aria-hidden="true">↗</span></a
-            ><a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <section
+          class="projects"
+          id="projects"
+          aria-labelledby="projects-title"
+        >
+          <h2 class="sec" id="projects-title">Projects and contributions</h2>
+          <div class="grid">
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #e3ebc8"
+              >
+                <circle cx="300" cy="170" r="70" fill="#D0DDAA" />
+                <g transform="rotate(-6 170 104)">
+                  <rect
+                    x="100"
+                    y="38"
+                    width="150"
+                    height="140"
+                    rx="16"
+                    fill="#12261B"
+                    opacity=".14"
+                  />
+                  <rect
+                    x="94"
+                    y="30"
+                    width="150"
+                    height="140"
+                    rx="16"
+                    fill="#fff"
+                  />
+                  <circle cx="120" cy="56" r="11" fill="#2F7A4F" />
+                  <rect
+                    x="140"
+                    y="48"
+                    width="74"
+                    height="7"
+                    rx="3.5"
+                    fill="#12261B"
+                  />
+                  <rect
+                    x="140"
+                    y="61"
+                    width="46"
+                    height="5"
+                    rx="2.5"
+                    fill="#CDD5C8"
+                  />
+                  <rect
+                    x="110"
+                    y="84"
+                    width="118"
+                    height="5"
+                    rx="2.5"
+                    fill="#E0E5DA"
+                  />
+                  <rect
+                    x="110"
+                    y="96"
+                    width="88"
+                    height="5"
+                    rx="2.5"
+                    fill="#E0E5DA"
+                  />
+                  <rect
+                    x="110"
+                    y="114"
+                    width="42"
+                    height="42"
+                    rx="8"
+                    fill="#12261B"
+                  />
+                  <rect
+                    x="117"
+                    y="121"
+                    width="11"
+                    height="11"
+                    rx="2"
+                    fill="#fff"
+                  />
+                  <rect
+                    x="134"
+                    y="121"
+                    width="11"
+                    height="11"
+                    rx="2"
+                    fill="#fff"
+                  />
+                  <rect
+                    x="117"
+                    y="138"
+                    width="11"
+                    height="11"
+                    rx="2"
+                    fill="#fff"
+                  />
+                  <rect x="135" y="139" width="5" height="5" fill="#fff" />
+                  <rect x="141" y="145" width="4" height="4" fill="#fff" />
+                  <circle cx="206" cy="136" r="17" fill="#D7F26B" />
+                  <circle cx="206" cy="136" r="9" fill="#A9CC2E" />
+                </g>
+                <rect
+                  x="216"
+                  y="48"
+                  width="112"
+                  height="40"
+                  rx="20"
+                  fill="#12261B"
+                />
+                <circle cx="238" cy="68" r="10" fill="#2F7A4F" />
+                <path
+                  d="M233 68l3.6 3.6 6.6-7.2"
+                  fill="none"
+                  stroke="#12261B"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <text
+                  x="256"
+                  y="72.5"
+                  fill="#fff"
+                  font-family="DM Sans, sans-serif"
+                  font-weight="700"
+                  font-size="13"
+                >
+                  Verified
+                </text>
+              </svg>
+              <div>
+                <h3><a href="https://opencred.global/">OpenCred</a></h3>
+                <p>
+                  Open-source infrastructure for issuing and verifying W3C
+                  verifiable credentials. Institutions sign on their own
+                  machines, and degrees, licences or employment records can be
+                  checked anywhere without contacting the issuer.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #cfe4d3"
+              >
+                <circle cx="52" cy="30" r="64" fill="#B7D6BE" />
+                <rect
+                  x="80"
+                  y="38"
+                  width="212"
+                  height="148"
+                  rx="16"
+                  fill="#12261B"
+                  opacity=".14"
+                />
+                <rect
+                  x="74"
+                  y="30"
+                  width="212"
+                  height="148"
+                  rx="16"
+                  fill="#fff"
+                />
+                <rect
+                  x="88"
+                  y="44"
+                  width="184"
+                  height="28"
+                  rx="14"
+                  fill="#EFF1EA"
+                />
+                <circle
+                  cx="103"
+                  cy="57"
+                  r="5"
+                  fill="none"
+                  stroke="#4A5A50"
+                  stroke-width="2"
+                />
+                <path
+                  d="M107 61l4 4"
+                  stroke="#4A5A50"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+                <rect
+                  x="118"
+                  y="54"
+                  width="72"
+                  height="6"
+                  rx="3"
+                  fill="#B6C0B0"
+                />
+                <circle cx="102" cy="94" r="10" fill="#D7F26B" />
+                <rect
+                  x="122"
+                  y="87"
+                  width="92"
+                  height="6"
+                  rx="3"
+                  fill="#12261B"
+                />
+                <rect
+                  x="122"
+                  y="98"
+                  width="56"
+                  height="5"
+                  rx="2.5"
+                  fill="#CDD5C8"
+                />
+                <circle cx="258" cy="94" r="10" fill="#2F7A4F" />
+                <path
+                  d="M253 94l3.6 3.6 6.4-7"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="102" cy="124" r="10" fill="#E08566" />
+                <rect
+                  x="122"
+                  y="117"
+                  width="74"
+                  height="6"
+                  rx="3"
+                  fill="#12261B"
+                />
+                <rect
+                  x="122"
+                  y="128"
+                  width="64"
+                  height="5"
+                  rx="2.5"
+                  fill="#CDD5C8"
+                />
+                <circle cx="258" cy="124" r="10" fill="#2F7A4F" />
+                <path
+                  d="M253 124l3.6 3.6 6.4-7"
+                  fill="none"
+                  stroke="#fff"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle cx="102" cy="154" r="10" fill="#2F7A4F" />
+                <rect
+                  x="122"
+                  y="147"
+                  width="84"
+                  height="6"
+                  rx="3"
+                  fill="#12261B"
+                />
+                <rect
+                  x="122"
+                  y="158"
+                  width="48"
+                  height="5"
+                  rx="2.5"
+                  fill="#CDD5C8"
+                />
+                <circle cx="258" cy="154" r="10" fill="#C2562F" />
+                <path
+                  d="M254 150l8 8M262 150l-8 8"
+                  stroke="#fff"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div>
+                <h3><a href="https://dedi.global/">DeDi</a></h3>
+                <p>
+                  “DNS for trust”: a decentralized directory for public
+                  registries. Regulators and associations publish signed lists
+                  of members, licences and keys, so any verifier can confirm who
+                  is authorised to issue what.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #d7f26b"
+              >
+                <circle cx="180" cy="100" r="92" fill="#E8F8A8" />
+                <circle cx="180" cy="100" r="58" fill="#F2FBCF" />
+                <path
+                  d="M180 100L82 50M180 100L282 46M180 100L68 148M180 100L290 150"
+                  stroke="#12261B"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-dasharray="1 8"
+                />
+                <circle cx="180" cy="100" r="28" fill="#12261B" />
+                <circle cx="180" cy="100" r="10" fill="#D7F26B" />
+                <rect
+                  x="58"
+                  y="26"
+                  width="48"
+                  height="48"
+                  rx="14"
+                  fill="#fff"
+                />
+                <circle cx="82" cy="50" r="9" fill="#12261B" />
+                <rect
+                  x="258"
+                  y="22"
+                  width="48"
+                  height="48"
+                  rx="14"
+                  fill="#2F7A4F"
+                />
+                <rect
+                  x="271"
+                  y="39"
+                  width="22"
+                  height="5"
+                  rx="2.5"
+                  fill="#fff"
+                />
+                <rect
+                  x="271"
+                  y="49"
+                  width="14"
+                  height="5"
+                  rx="2.5"
+                  fill="#fff"
+                />
+                <rect
+                  x="44"
+                  y="124"
+                  width="48"
+                  height="48"
+                  rx="14"
+                  fill="#C2562F"
+                />
+                <path d="M68 138l11 19H57z" fill="#fff" />
+                <rect
+                  x="266"
+                  y="126"
+                  width="48"
+                  height="48"
+                  rx="14"
+                  fill="#2F7A4F"
+                />
+                <circle
+                  cx="290"
+                  cy="150"
+                  r="9"
+                  fill="none"
+                  stroke="#12261B"
+                  stroke-width="4"
+                />
+              </svg>
+              <div>
+                <h3><a href="https://becknprotocol.io/">Beckn</a></h3>
+                <p>
+                  An open protocol for decentralized commerce. Independent buyer
+                  and seller platforms discover and transact with each other
+                  over shared networks, much as email works across providers.
+                  Namma Yatri runs on it.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #f1dcc2"
+              >
+                <circle cx="292" cy="50" r="40" fill="#E8F8A8" />
+                <circle cx="292" cy="50" r="24" fill="#A9CC2E" />
+                <rect x="0" y="160" width="360" height="40" fill="#E4C59F" />
+                <rect
+                  x="62"
+                  y="100"
+                  width="92"
+                  height="62"
+                  rx="6"
+                  fill="#fff"
+                />
+                <path d="M48 106l60-48 60 48z" fill="#12261B" />
+                <rect
+                  x="120"
+                  y="62"
+                  width="36"
+                  height="11"
+                  rx="2"
+                  fill="#2F7A4F"
+                  transform="rotate(38.7 120 62)"
+                />
+                <rect
+                  x="100"
+                  y="126"
+                  width="20"
+                  height="36"
+                  rx="5"
+                  fill="#A9CC2E"
+                />
+                <rect
+                  x="72"
+                  y="114"
+                  width="17"
+                  height="17"
+                  rx="4"
+                  fill="#CFE4D3"
+                />
+                <path
+                  d="M158 132C188 104 214 156 250 132"
+                  fill="none"
+                  stroke="#12261B"
+                  stroke-width="2.4"
+                  stroke-linecap="round"
+                  stroke-dasharray="1 8"
+                />
+                <circle cx="204" cy="130" r="16" fill="#12261B" />
+                <path d="M207 119l-9 13h6l-3 9 9-13h-6z" fill="#D7F26B" />
+                <rect
+                  x="252"
+                  y="100"
+                  width="44"
+                  height="62"
+                  rx="10"
+                  fill="#2F7A4F"
+                />
+                <rect
+                  x="260"
+                  y="110"
+                  width="28"
+                  height="16"
+                  rx="4"
+                  fill="#fff"
+                />
+                <circle cx="274" cy="142" r="6" fill="#D7F26B" />
+              </svg>
+              <div>
+                <h3>
+                  <a href="https://github.com/Anusree-J/DEG"
+                    >Digital Energy Grid</a
+                  >
+                </h3>
+                <p>
+                  Beckn adapted for the energy sector. It standardises how
+                  producers, consumers and grid operators find each other and
+                  agree energy contracts, from rooftop solar to EV charging.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #d3e6e2"
+              >
+                <circle cx="320" cy="180" r="70" fill="#B9D6D0" />
+                <rect
+                  x="70"
+                  y="32"
+                  width="156"
+                  height="180"
+                  rx="14"
+                  fill="#12261B"
+                  opacity=".14"
+                />
+                <rect
+                  x="64"
+                  y="24"
+                  width="156"
+                  height="180"
+                  rx="14"
+                  fill="#fff"
+                />
+                <rect
+                  x="82"
+                  y="46"
+                  width="120"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="60"
+                  width="108"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="74"
+                  width="116"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="78"
+                  y="88"
+                  width="126"
+                  height="18"
+                  rx="5"
+                  fill="#D7F26B"
+                />
+                <rect
+                  x="82"
+                  y="94"
+                  width="104"
+                  height="6"
+                  rx="3"
+                  fill="#12261B"
+                />
+                <rect
+                  x="82"
+                  y="116"
+                  width="118"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="130"
+                  width="96"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="144"
+                  width="112"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="158"
+                  width="84"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <rect
+                  x="82"
+                  y="172"
+                  width="110"
+                  height="6"
+                  rx="3"
+                  fill="#CDD5C8"
+                />
+                <path d="M204 97l14-9v18z" fill="#12261B" />
+                <rect
+                  x="212"
+                  y="62"
+                  width="118"
+                  height="72"
+                  rx="16"
+                  fill="#12261B"
+                />
+                <rect x="228" y="80" width="86" height="6" rx="3" fill="#fff" />
+                <rect
+                  x="228"
+                  y="94"
+                  width="66"
+                  height="6"
+                  rx="3"
+                  fill="#fff"
+                  opacity=".55"
+                />
+                <rect
+                  x="228"
+                  y="110"
+                  width="48"
+                  height="12"
+                  rx="6"
+                  fill="#2F7A4F"
+                />
+              </svg>
+              <div>
+                <h3><a href="https://readr-ai.github.io/">readr</a></h3>
+                <p>
+                  An open-source, AI-native e-book reader for iOS, Android and
+                  Mac. Ask questions mid-page and get answers grounded in the
+                  text, with citations, using your own key or a local model.
+                </p>
+              </div>
+            </article>
+            <article class="project">
+              <svg
+                viewBox="0 0 360 200"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+                style="background: #e6e2cc"
+              >
+                <circle cx="60" cy="170" r="70" fill="#D6D0B0" />
+                <path d="M84 142l96-36 96 36-96 36z" fill="#12261B" />
+                <path d="M84 110l96-36 96 36-96 36z" fill="#2F7A4F" />
+                <path d="M84 78l96-36 96 36-96 36z" fill="#fff" />
+                <circle cx="180" cy="78" r="17" fill="#C2562F" />
+                <path
+                  d="M180 69v18M171 78h18"
+                  stroke="#fff"
+                  stroke-width="4.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              <div>
+                <h3>
+                  <a href="https://github.com/Anusree-J/smart-ra">smart-ra</a>
+                </h3>
+                <p>
+                  Contributions to the WHO SMART Guidelines reference
+                  architecture, the FHIR-based blueprint for turning WHO
+                  clinical guidance into interoperable national health systems.
+                </p>
+              </div>
+            </article>
           </div>
+          <a class="more-link" href="https://github.com/Anusree-J"
+            >More on GitHub ↗</a
+          >
+        </section>
+
+        <section class="writing" id="writing" aria-labelledby="writing-title">
+          <h2 class="sec" id="writing-title">Writing</h2>
+          <div class="entries">
+            <div id="posts-container" aria-live="polite" aria-busy="true">
+              <p class="status">Opening the notebook…</p>
+            </div>
+            <a class="entry" href="https://zenodo.org/records/24774771">
+              <span class="entry-meta">December 2026 · Bio</span>
+              <span class="entry-copy"
+                ><span class="entry-title"
+                  >Can we make stomach and pancreatic tumors easier to
+                  target?</span
+                ><span class="entry-description">Zenodo preprint</span></span
+              >
+              <span class="entry-arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+          <noscript
+            ><p>
+              <a href="posts/why-im-building-sunny.md"
+                >Read Why I’m building Sunny</a
+              >
+              ·
+              <a href="posts/software-at-the-speed-of-thought.md"
+                >Read Software at the Speed of Thought</a
+              >
+            </p></noscript
+          >
+        </section>
+      </div>
+
+      <section class="band" id="experience" aria-labelledby="experience-title">
+        <div class="wrap experience">
+          <div>
+            <h2 class="sec" id="experience-title">Experience</h2>
+            <p class="experience-intro">
+              Aerospace engineer by training. Most of my work since has been
+              about getting people to trust each other at scale.
+            </p>
+          </div>
+          <ol class="roles">
+            <li>
+              <span class="when">Now</span>
+              <div>
+                <h3>Sunny <span>Founder</span></h3>
+                <p>
+                  A personal assistant for your parents.
+                  <a href="https://mysunny.world/">mysunny.world ↗</a>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="when">2025 to 2026</span>
+              <div>
+                <h3>Networks for Humanity <span>Engineering staff</span></h3>
+                <p>
+                  Built two trust services,
+                  <a href="https://opencred.global/">OpenCred ↗</a> and
+                  <a href="https://dedi.global/">DeDi ↗</a>
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="when">2023 to 2025</span>
+              <div>
+                <h3>
+                  Centre for Digital Public Infrastructure
+                  <span>Technical architect</span>
+                </h3>
+                <p id="who-dpih">
+                  Data, finance and health. Core architect in the WHO–ITU health
+                  working group:
+                  <a
+                    href="https://www.who.int/news-room/articles-detail/call-for-public-comments-and-invitation-to-review"
+                    >draft guidance ↗</a
+                  ><a href="https://smart.who.int/ra/architects_guide.html"
+                    >architect’s guide ↗</a
+                  >
+                </p>
+              </div>
+            </li>
+            <li>
+              <span class="when">2022 to 2023</span>
+              <div>
+                <h3>Guardians <span>Founding member</span></h3>
+                <p>India’s fastest medical emergency network.</p>
+              </div>
+            </li>
+            <li>
+              <span class="when">Before</span>
+              <div>
+                <h3>P&amp;G · Skyroot · IIT Madras</h3>
+                <p>
+                  Supply chain in Goa, a rocket-structures internship, and a
+                  B.Tech in aerospace engineering.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
+
+      <div class="wrap">
+        <section class="talks" id="talks" aria-labelledby="talks-title">
+          <h2 class="sec" id="talks-title">Talks</h2>
+          <div class="grid">
+            <article class="talk" style="background: #cfe4d3">
+              <span class="play-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" width="18" height="18">
+                  <path d="M8 5v14l11-7z" fill="#fff" /></svg
+              ></span>
+              <span class="where">W3C Credentials Group · Sep 2025</span>
+              <h3>
+                <a
+                  href="https://meet.w3c-ccg.org/archives/w3c-ccg-ccg-weekly-2025-09-16.mp4#t=2700"
+                  >User-held credentials and real-time data sharing</a
+                >
+              </h3>
+            </article>
+            <article class="talk" style="background: #e3ebc8">
+              <span class="play-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" width="18" height="18">
+                  <path d="M8 5v14l11-7z" fill="#fff" /></svg
+              ></span>
+              <span class="where">MOSIP Connect, Manila · Mar 2025</span>
+              <h3>
+                <a href="https://www.youtube.com/watch?v=q9EhoVfuUNE"
+                  >Computing solutions for emerging markets</a
+                >
+              </h3>
+            </article>
+            <article class="talk" style="background: #f1dcc2">
+              <span class="play-icon" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" width="18" height="18">
+                  <path d="M8 5v14l11-7z" fill="#fff" /></svg
+              ></span>
+              <a
+                class="extra"
+                href="https://www.who.int/news-room/events/detail/2024/12/01/default-calendar/open-digital-health-summit"
+                >Event ↗</a
+              >
+              <span class="where"
+                >Open Digital Health Summit, Nairobi · Dec 2024</span
+              >
+              <h3>
+                <a
+                  href="https://www.linkedin.com/posts/centre-for-dpi_digitalpublicinfrastructures-digitaltransformation-activity-7269373497473122305-i-3P"
+                  >Digital public infrastructure for health</a
+                >
+              </h3>
+            </article>
+          </div>
+        </section>
+
+        <section class="talks" id="papers" aria-labelledby="papers-title">
+          <h2 class="sec" id="papers-title">Papers</h2>
+          <div class="papers">
+            <a href="https://vc.cdpi.dev/"
+              >User Centric Credentialing &amp; Personal Data Sharing
+              <span>CDPI</span></a
+            >
+            <a
+              href="https://cdpi.dev/case_studies/successful-design-of-open-finance-lessons-from-india-and-brazil/"
+              >From Brasília to Bombay <span>CDPI</span></a
+            >
+            <a
+              href="https://niti.gov.in/sites/default/files/2026-04/DPI-2047-for-Viksit-Bharat-A-Strategic-Roadmap-to-Enable-Non-linear-Inclusive-Socio-economic-Growth.pdf"
+              >DPI@2047 for Viksit Bharat <span>NITI Aayog</span></a
+            >
+            <a
+              href="https://energy.becknprotocol.io/wp-content/uploads/2025/01/DIGITAL_fide-deg-paper-250212-v13-1.pdf"
+              >Digital Energy Grid <span>IEA / FIDE</span></a
+            >
+            <a href="https://docs.cdpi.dev/">The DPI Wiki <span>CDPI</span></a>
+          </div>
+        </section>
+      </div>
     </main>
-    <footer class="site-footer">
-      <span>© 2026</span><a href="photo-credits.html">Image credits</a>
+    <footer class="site-footer" id="hello">
+      <div class="wrap">
+        <h2>Say hello.</h2>
+        <nav aria-label="Elsewhere">
+          <a href="https://github.com/Anusree-J">GitHub ↗</a
+          ><a href="https://x.com/merlumommy">X / Twitter ↗</a
+          ><a href="#main">Back to top ↑</a>
+        </nav>
+        <small>© 2026</small>
+      </div>
     </footer>
     <script src="blog.js" defer></script>
   </body>
