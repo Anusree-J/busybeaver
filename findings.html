@@ -189,6 +189,47 @@
         background: #d7f26b;
         border-color: #12261b;
       }
+      .summary-list {
+        list-style: none;
+        margin: 26px 0 44px;
+        padding: 0;
+        border-top: 1px solid rgba(18, 38, 27, 0.14);
+      }
+      .summary-list li {
+        border-bottom: 1px solid rgba(18, 38, 27, 0.14);
+      }
+      .summary-list a {
+        display: grid;
+        grid-template-columns: 36px 1fr 20px;
+        gap: 12px;
+        align-items: baseline;
+        padding: 13px 6px;
+        text-decoration: none;
+        color: #12261b;
+        transition: background 0.12s ease;
+      }
+      .summary-list a:hover {
+        background: rgba(215, 242, 107, 0.28);
+      }
+      .sum-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2f7a4f;
+      }
+      .sum-text {
+        font-size: 15px;
+        line-height: 1.5;
+        color: rgba(18, 38, 27, 0.88);
+      }
+      .sum-text strong {
+        color: #12261b;
+      }
+      .sum-arrow {
+        font-size: 14px;
+        color: rgba(18, 38, 27, 0.45);
+        text-align: right;
+      }
       .finding-entry {
         padding-bottom: 64px;
         margin-bottom: 64px;
@@ -465,13 +506,51 @@
           open-science findings ready for wet-lab testing.
         </p>
 
-        <figure class="figure-frame" style="margin: 26px 0 28px; padding: 14px;">
+        <figure class="figure-frame" style="margin: 26px 0 24px; padding: 14px;">
           <img
             src="assets/findings-plate.jpg"
             alt="Watercolor and ink scientific plate illustrating rare disease RNA therapy (SPEN, NBEA), allele-selective epilepsy (GLUD1), cancer signaling (AKT2 to PARD3), and tumor targeting (CLDN18.2)"
             style="width: 100%; height: auto; display: block; border-radius: 10px;"
           />
         </figure>
+
+        <ol class="summary-list" aria-label="Summary of the five findings">
+          <li>
+            <a href="#spen">
+              <span class="sum-num">01</span>
+              <span class="sum-text"><strong>Radio-Tartaglia syndrome (SPEN):</strong> A single RNA drug design to block a natural splice trap that wastes 46% of SPEN in human brains.</span>
+              <span class="sum-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a href="#glud1">
+              <span class="sum-num">02</span>
+              <span class="sum-text"><strong>HI/HA pediatric epilepsy (GLUD1):</strong> Precision RNA scissors targeting a stitched exon seam to cut only the overactive mutant brain enzyme.</span>
+              <span class="sum-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a href="#nbea">
+              <span class="sum-num">03</span>
+              <span class="sum-text"><strong>NBEA childhood epilepsy (NEDEGE):</strong> Blocking an ultraconserved natural poison exon in NBEA using a target sequence 100% identical in mice.</span>
+              <span class="sum-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a href="#pard3">
+              <span class="sum-num">04</span>
+              <span class="sum-text"><strong>Breast cancer (PARD3):</strong> Benchmarking 57,699 AlphaFold Kinome predictions in 1,073 human tumors and identifying a candidate AKT2 polarity switch.</span>
+              <span class="sum-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+          <li>
+            <a href="#cldn18">
+              <span class="sum-num">05</span>
+              <span class="sum-text"><strong>Pancreatic and stomach cancer (CLDN18.2):</strong> Drug candidates that selectively turn on tumor CLDN18.2 while keeping lung CLDN18.1 off.</span>
+              <span class="sum-arrow" aria-hidden="true">↓</span>
+            </a>
+          </li>
+        </ol>
 
         <nav class="ed-toc" aria-label="Jump to a finding">
           <a href="#spen">01 · Radio-Tartaglia (SPEN)</a>
@@ -490,7 +569,7 @@
           <span class="entry-index">01</span>
           <span class="entry-cat">Rare Genetic Disease</span>
         </div>
-        <h2>Radio-Tartaglia syndrome (SPEN)</h2>
+        <h2>Blocking a natural RNA splice trap in Radio-Tartaglia syndrome (SPEN)</h2>
 
         <div class="callout-significance">
           <span class="sub-kicker">Significance if true</span>
@@ -639,7 +718,7 @@
           <span class="entry-index">02</span>
           <span class="entry-cat">Rare Pediatric Epilepsy</span>
         </div>
-        <h2>HI/HA pediatric epilepsy (GLUD1)</h2>
+        <h2>Cutting only the mutant brain enzyme in HI/HA epilepsy (GLUD1)</h2>
 
         <div class="callout-significance">
           <span class="sub-kicker">Significance if true</span>
@@ -756,7 +835,7 @@
           <span class="entry-index">03</span>
           <span class="entry-cat">Rare Pediatric Epilepsy</span>
         </div>
-        <h2>NBEA childhood epilepsy (NEDEGE)</h2>
+        <h2>Blocking a mouse-identical poison exon in NBEA childhood epilepsy</h2>
 
         <div class="callout-significance">
           <span class="sub-kicker">Significance if true</span>
@@ -863,7 +942,7 @@
           <span class="entry-index">04</span>
           <span class="entry-cat">Cancer Signaling</span>
         </div>
-        <h2>Breast cancer and AlphaFold Kinome (PARD3)</h2>
+        <h2>Benchmarking AlphaFold Kinome in 1,073 tumors and identifying AKT2 to PARD3</h2>
 
         <div class="callout-significance">
           <span class="sub-kicker">Significance if true</span>
@@ -975,7 +1054,7 @@
           <span class="entry-index">05</span>
           <span class="entry-cat">Pancreatic &amp; Stomach Cancer</span>
         </div>
-        <h2>Pancreatic and stomach cancer (CLDN18.2)</h2>
+        <h2>Turning on tumor CLDN18.2 without activating lung CLDN18.1</h2>
 
         <div class="callout-significance">
           <span class="sub-kicker">Significance if true</span>
