@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI for Science: Five Findings · busybeaver</title>
+    <meta
+      name="description"
+      content="Using AI biology models and public human genomics to uncover five open-science, pre-wet-lab findings in rare genetic diseases and cancer."
+    />
+    <link rel="icon" href="assets/beaver-logo-transparent.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
+    <link rel="stylesheet" href="site.css" />
+    <style>
+      body.editorial-page {
+        background: #f6f8f2;
+        color: #12261b;
+      }
+      .ed-layout {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 44px 24px 120px;
+        display: grid;
+        grid-template-columns: 230px minmax(0, 740px);
+        gap: 52px;
+        align-items: start;
+      }
+      .side-rail {
+        position: sticky;
+        top: 84px;
+        padding-top: 6px;
+      }
+      .side-rail-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: rgba(18, 38, 27, 0.52);
+        margin: 0 0 10px 12px;
+      }
+      .side-nav {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        border-left: 2px solid rgba(18, 38, 27, 0.1);
+      }
+      .side-nav li {
+        margin: 0;
+      }
+      .side-nav a {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        padding: 8px 10px 8px 14px;
+        margin-left: -2px;
+        border-left: 2px solid transparent;
+        font-size: 13.5px;
+        line-height: 1.35;
+        color: rgba(18, 38, 27, 0.68);
+        text-decoration: none;
+        border-radius: 0 8px 8px 0;
+        transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+      }
+      .side-nav a:hover {
+        color: #12261b;
+        background: rgba(18, 38, 27, 0.04);
+      }
+      .side-nav a.is-active {
+        color: #12261b;
+        font-weight: 600;
+        border-left-color: #2f7a4f;
+        background: #eaf1e0;
+      }
+      .side-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: #2f7a4f;
+        flex-shrink: 0;
+      }
+      .side-rail-foot {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid rgba(18, 38, 27, 0.1);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: rgba(18, 38, 27, 0.62);
+        padding-left: 12px;
+      }
+      .side-rail-foot a {
+        color: #12261b;
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .ed-shell {
+        min-width: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .finding-entry,
+      .ed-hero,
+      .closing-band {
+        scroll-margin-top: 84px;
+      }
+      .ed-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #2f7a4f;
+        margin-bottom: 14px;
+      }
+      .ed-kicker-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #2f7a4f;
+      }
+      .ed-hero h1 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: clamp(34px, 5.2vw, 52px);
+        line-height: 1.06;
+        letter-spacing: -0.028em;
+        margin: 0 0 22px;
+        color: #12261b;
+      }
+      .ed-lead {
+        font-size: 18px;
+        line-height: 1.65;
+        color: rgba(18, 38, 27, 0.84);
+        margin: 0 0 18px;
+      }
+      .ed-funnel {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        background: rgba(18, 38, 27, 0.12);
+        border: 1px solid rgba(18, 38, 27, 0.12);
+        border-radius: 16px;
+        overflow: hidden;
+        margin: 30px 0 28px;
+      }
+      .ed-funnel-cell {
+        background: #ffffff;
+        padding: 16px 16px 15px;
+      }
+      .ed-funnel-num {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: #12261b;
+        line-height: 1.1;
+      }
+      .ed-funnel-lbl {
+        font-size: 12.5px;
+        line-height: 1.38;
+        color: rgba(18, 38, 27, 0.68);
+        margin-top: 5px;
+      }
+      .ed-toc {
+        display: none;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 18px 0 30px;
+        border-bottom: 1px solid rgba(18, 38, 27, 0.14);
+        margin-bottom: 44px;
+      }
+      .ed-toc a {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: #12261b;
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #ffffff;
+        border: 1px solid rgba(18, 38, 27, 0.14);
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+      .ed-toc a:hover {
+        background: #d7f26b;
+        border-color: #12261b;
+      }
+      .finding-entry {
+        padding-bottom: 64px;
+        margin-bottom: 64px;
+        border-bottom: 1px solid rgba(18, 38, 27, 0.14);
+      }
+      .finding-entry:last-of-type {
+        border-bottom: none;
+        margin-bottom: 24px;
+      }
+      .entry-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+      .entry-index {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        font-weight: 500;
+        padding: 3px 9px;
+        border-radius: 6px;
+        background: #d7f26b;
+        color: #12261b;
+      }
+      .entry-cat {
+        font-size: 13px;
+        font-weight: 600;
+        color: #2f7a4f;
+        letter-spacing: 0.02em;
+      }
+      .finding-entry h2 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: clamp(26px, 3.6vw, 34px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        margin: 0 0 22px;
+        color: #12261b;
+      }
+      .callout-significance {
+        padding: 18px 22px;
+        background: #edf3e4;
+        border-left: 3px solid #2f7a4f;
+        border-radius: 0 14px 14px 0;
+        margin: 0 0 28px;
+      }
+      .sub-kicker {
+        display: block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: #2f7a4f;
+        margin-bottom: 6px;
+      }
+      .callout-significance p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.62;
+        color: #12261b;
+      }
+      .figure-frame {
+        margin: 28px 0 30px;
+        background: #ffffff;
+        border: 1px solid rgba(18, 38, 27, 0.12);
+        border-radius: 18px;
+        padding: 22px 22px 18px;
+      }
+      .figure-frame svg {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .figure-caption {
+        margin: 14px 0 0;
+        padding-top: 12px;
+        border-top: 1px solid rgba(18, 38, 27, 0.08);
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: rgba(18, 38, 27, 0.72);
+      }
+      .figure-caption strong {
+        color: #12261b;
+      }
+      .prose-section {
+        margin: 24px 0;
+      }
+      .prose-section h3 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 18px;
+        font-weight: 600;
+        margin: 0 0 8px;
+        color: #12261b;
+      }
+      .prose-section p {
+        margin: 0 0 12px;
+        font-size: 16px;
+        line-height: 1.7;
+        color: rgba(18, 38, 27, 0.88);
+      }
+      .prose-section code {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 13.5px;
+        background: rgba(18, 38, 27, 0.06);
+        padding: 2px 6px;
+        border-radius: 5px;
+        color: #12261b;
+      }
+      .evidence-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin: 26px 0;
+      }
+      .ev-item {
+        background: #ffffff;
+        border: 1px solid rgba(18, 38, 27, 0.11);
+        border-radius: 14px;
+        padding: 15px 16px;
+      }
+      .ev-big {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #12261b;
+        line-height: 1.1;
+      }
+      .ev-desc {
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(18, 38, 27, 0.72);
+        margin-top: 5px;
+      }
+      .caveat-strip {
+        padding: 16px 20px;
+        background: #fbf5ee;
+        border-left: 3px solid #c2562f;
+        border-radius: 0 14px 14px 0;
+        margin: 24px 0 26px;
+      }
+      .caveat-strip .sub-kicker {
+        color: #a64422;
+      }
+      .caveat-strip p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.62;
+        color: rgba(18, 38, 27, 0.88);
+      }
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+        margin-top: 22px;
+      }
+      .btn-solid {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        background: #12261b;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 17px;
+        border-radius: 999px;
+        background: #ffffff;
+        color: #12261b;
+        border: 1px solid rgba(18, 38, 27, 0.22);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+      }
+      .btn-solid:hover,
+      .btn-outline:hover {
+        opacity: 0.86;
+      }
+      .closing-band {
+        background: #12261b;
+        color: #f6f8f2;
+        border-radius: 22px;
+        padding: 32px 32px 30px;
+        margin-top: 20px;
+      }
+      .closing-band h2 {
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: 24px;
+        margin: 0 0 12px;
+        color: #d7f26b;
+      }
+      .closing-band p {
+        margin: 0 0 14px;
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: rgba(246, 248, 242, 0.86);
+      }
+      .closing-band a {
+        color: #d7f26b;
+        font-weight: 600;
+      }
+      @media (max-width: 960px) {
+        .ed-layout {
+          grid-template-columns: 1fr;
+          gap: 0;
+          padding: 32px 20px 96px;
+        }
+        .side-rail {
+          display: none;
+        }
+        .ed-toc {
+          display: flex;
+        }
+      }
+      @media (max-width: 700px) {
+        .ed-funnel {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .evidence-strip {
+          grid-template-columns: 1fr;
+        }
+        .figure-frame {
+          padding: 16px 14px;
+        }
+      }
+    </style>
+  </head>
+  <body class="reading-page editorial-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="reading-header">
+      <a class="brand" href="index.html">busy<i>beaver</i></a>
+      <a class="text-link" href="index.html">← Back</a>
+    </header>
+
+    <div class="ed-layout">
+      <aside class="side-rail" aria-label="Discoveries navigation">
+        <p class="side-rail-label">Jump to a discovery</p>
+        <ul class="side-nav">
+          <li><a href="#overview" class="is-active"><span class="side-num">00</span><span>Overview</span></a></li>
+          <li><a href="#spen"><span class="side-num">01</span><span>Radio-Tartaglia (SPEN)</span></a></li>
+          <li><a href="#glud1"><span class="side-num">02</span><span>HI/HA Epilepsy (GLUD1)</span></a></li>
+          <li><a href="#nbea"><span class="side-num">03</span><span>NEDEGE Epilepsy (NBEA)</span></a></li>
+          <li><a href="#pard3"><span class="side-num">04</span><span>Breast Cancer (PARD3)</span></a></li>
+          <li><a href="#cldn18"><span class="side-num">05</span><span>Pancreatic &amp; Stomach (CLDN18.2)</span></a></li>
+          <li><a href="#next"><span class="side-num">06</span><span>Open science &amp; next</span></a></li>
+        </ul>
+        <div class="side-rail-foot">
+          Pre-wet-lab computational work.<br />
+          <a href="https://github.com/Anusree-J/bio">All 5 PDFs on GitHub ↗</a>
+        </div>
+      </aside>
+
+      <main id="main" class="ed-shell">
+        <header class="ed-hero" id="overview">
+        <div class="ed-kicker">
+          <span class="ed-kicker-dot" aria-hidden="true"></span>
+          AI for Science · December 2026
+        </div>
+        <h1>Five findings in rare diseases and cancer.</h1>
+        <p class="ed-lead">
+          Modern biology has accumulated vast public atlases of human genomes,
+          brain RNA, tumor proteins and drug responses, yet most rare genetic
+          diseases still have zero therapies. Over ten days in December 2026, we
+          paired frontier AI biology tools (Google Antigravity, AlphaGenome,
+          AlphaFold Kinome and CellGemma) with those public human datasets to
+          search for concrete, testable drug hypotheses from scratch.
+        </p>
+        <p class="ed-lead">
+          The hardest part was not generating ideas. It was killing them. Every
+          promising lead was handed to independent adversarial reviewers across
+          separate AI model families and re-checked against raw data, clinical
+          outcomes and whole-genome off-target scans. Over 90% of candidates were
+          discarded. Below are the five open-science findings that survived,
+          broken down in plain English alongside what still needs a wet lab to
+          prove them right or wrong.
+        </p>
+
+        <figure class="figure-frame" style="margin: 26px 0 28px; padding: 14px;">
+          <img
+            src="assets/findings-plate.jpg"
+            alt="Watercolor and ink scientific plate illustrating rare disease RNA therapy (SPEN, NBEA), allele-selective epilepsy (GLUD1), cancer signaling (AKT2 to PARD3), and tumor targeting (CLDN18.2)"
+            style="width: 100%; height: auto; display: block; border-radius: 10px;"
+          />
+        </figure>
+
+        <div class="ed-funnel" aria-label="Screening funnel summary">
+          <div class="ed-funnel-cell">
+            <div class="ed-funnel-num">~10 days</div>
+            <div class="ed-funnel-lbl">Core sprint across rare disease and oncology</div>
+          </div>
+          <div class="ed-funnel-cell">
+            <div class="ed-funnel-num">80,000+</div>
+            <div class="ed-funnel-lbl">Raw variant, exon and kinase pairs scanned</div>
+          </div>
+          <div class="ed-funnel-cell">
+            <div class="ed-funnel-num">Thousands</div>
+            <div class="ed-funnel-lbl">Candidates evaluated; over 90% killed in adversarial audits</div>
+          </div>
+          <div class="ed-funnel-cell">
+            <div class="ed-funnel-num">5</div>
+            <div class="ed-funnel-lbl">Open-science preprints ready for wet-lab testing</div>
+          </div>
+        </div>
+
+        <nav class="ed-toc" aria-label="Jump to a finding">
+          <a href="#spen">01 · Radio-Tartaglia (SPEN)</a>
+          <a href="#glud1">02 · HI/HA Epilepsy (GLUD1)</a>
+          <a href="#nbea">03 · NEDEGE Epilepsy (NBEA)</a>
+          <a href="#pard3">04 · Breast Cancer (PARD3)</a>
+          <a href="#cldn18">05 · Pancreatic &amp; Stomach (CLDN18.2)</a>
+        </nav>
+      </header>
+
+      <!-- ================================================================ -->
+      <!-- FINDING 01: SPEN -->
+      <!-- ================================================================ -->
+      <article class="finding-entry" id="spen">
+        <div class="entry-eyebrow">
+          <span class="entry-index">01</span>
+          <span class="entry-cat">Rare Genetic Disease</span>
+        </div>
+        <h2>Radio-Tartaglia syndrome (SPEN)</h2>
+
+        <div class="callout-significance">
+          <span class="sub-kicker">Significance if true</span>
+          <p>
+            Children with Radio-Tartaglia syndrome are born with only one working
+            copy of the <strong>SPEN</strong> gene. Standard gene therapy cannot
+            deliver a replacement copy because SPEN is 2.3 times too big to fit
+            inside a viral carrier. If blocking a natural RNA trap recovers
+            protein from the patient's remaining healthy copy, a single short RNA
+            drug could work for every patient regardless of their exact mutation.
+          </p>
+        </div>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 720 268" role="img" aria-label="Diagram of SPEN intron-2 alternative splicing trap and SPEN-A5-0 steric blockade">
+            <!-- Row 1: Untreated -->
+            <text x="16" y="20" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">UNTREATED HUMAN BRAIN (HEALTHY SPEN COPY)</text>
+            <line x1="20" y1="78" x2="510" y2="78" stroke="#12261b" stroke-width="2" stroke-opacity="0.3" />
+            <rect x="20" y="60" width="96" height="36" rx="8" fill="#12261b" />
+            <text x="68" y="83" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 2</text>
+
+            <rect x="210" y="60" width="126" height="36" rx="8" fill="#f7e3db" stroke="#c2562f" stroke-width="2" stroke-dasharray="5 4" />
+            <text x="273" y="77" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#a64422">Intron-2 Trap</text>
+            <text x="273" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#a64422">premature STOP</text>
+
+            <rect x="414" y="60" width="96" height="36" rx="8" fill="#12261b" />
+            <text x="462" y="83" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 3</text>
+
+            <!-- Splice arcs -->
+            <path d="M116 60 Q 265 28 414 60" fill="none" stroke="#2f7a4f" stroke-width="2.5" />
+            <text x="265" y="38" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4f">~53.7% normal</text>
+            <path d="M116 96 Q 163 118 210 96" fill="none" stroke="#c2562f" stroke-width="2.5" />
+            <path d="M336 96 Q 375 118 414 96" fill="none" stroke="#c2562f" stroke-width="2.5" />
+            <text x="273" y="121" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#c2562f">46.3% diverted into trap</text>
+
+            <!-- Outcome box 1 -->
+            <rect x="536" y="56" width="168" height="44" rx="10" fill="#fbf5ee" stroke="#c2562f" stroke-width="1.5" />
+            <text x="620" y="75" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#a64422">RNA Shredded (NMD)</text>
+            <text x="620" y="91" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#12261b" opacity="0.75">Nearly half of output lost</text>
+
+            <!-- Divider -->
+            <line x1="16" y1="142" x2="704" y2="142" stroke="#12261b" stroke-width="1" stroke-opacity="0.12" />
+
+            <!-- Row 2: With SPEN-A5-0 -->
+            <text x="16" y="164" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#2f7a4f" letter-spacing="0.06em">WITH SPEN-A5-0 (20-LETTER STERIC BLOCKER)</text>
+            <line x1="20" y1="224" x2="510" y2="224" stroke="#12261b" stroke-width="2" stroke-opacity="0.3" />
+            <rect x="20" y="206" width="96" height="36" rx="8" fill="#12261b" />
+            <text x="68" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 2</text>
+
+            <rect x="210" y="206" width="126" height="36" rx="8" fill="#ecefe8" stroke="#12261b" stroke-opacity="0.25" stroke-width="1.5" />
+            <text x="273" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#12261b" opacity="0.45">Trap Covered</text>
+            <!-- ASO pill -->
+            <rect x="282" y="236" width="84" height="22" rx="11" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
+            <text x="324" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#12261b">SPEN-A5-0</text>
+
+            <rect x="414" y="206" width="96" height="36" rx="8" fill="#12261b" />
+            <text x="462" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 3</text>
+
+            <path d="M116 206 Q 265 174 414 206" fill="none" stroke="#2f7a4f" stroke-width="3.5" />
+            <text x="265" y="185" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4f">Redirected to productive splicing</text>
+
+            <!-- Outcome box 2 -->
+            <rect x="536" y="202" width="168" height="44" rx="10" fill="#edf3e4" stroke="#2f7a4f" stroke-width="1.8" />
+            <text x="620" y="221" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#12261b">Full 402-kDa SPEN</text>
+            <text x="620" y="237" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#2f7a4f">Mutation-agnostic boost</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 1.</strong> Healthy human brains naturally divert a
+            median 46.3% of SPEN exon 2 to exon 3 splicing into an intron-2
+            alternative donor carrying a premature stop codon. Covering that
+            donor with <code>SPEN-A5-0</code> redirects the intact healthy copy
+            toward full-length SPEN protein.
+          </figcaption>
+        </figure>
+
+        <div class="prose-section">
+          <p>
+            Every human inherits two copies of each gene. In Radio-Tartaglia
+            syndrome, one copy of <code>SPEN</code> carries a broken reading
+            frame, leaving brain cells with roughly half the SPEN protein they
+            need. Standard gene therapy cannot deliver a fresh copy because
+            <code>SPEN</code> is 10,995 letters long, more than twice the cargo
+            limit of AAV delivery vehicles.
+          </p>
+          <p>
+            Instead of trying to replace the broken copy, we checked whether the
+            remaining healthy copy was wasting any of its own output. Across all
+            345 depth-qualified adult human brain donors in GTEx, a median 46.3%
+            of <code>SPEN</code> messages take a wrong turn into an evolutionarily
+            conserved splice site 1,259 letters into intron 2. That wrong turn
+            inserts a premature stop sign, marking the RNA for cellular
+            destruction. Long-read Oxford Nanopore sequencing from adult human
+            prefrontal cortex confirmed an intact 13,476-letter molecule starting
+            from the normal SPEN promoter and passing straight through this trap.
+          </p>
+          <p>
+            We designed a 20-letter antisense oligonucleotide (<code>SPEN-A5-0</code>:
+            <code>5'-ACATACCAACCTTTTCCAAG-3'</code>) that acts like a tiny
+            piece of molecular tape over the intron-2 trap. It does not cut the
+            RNA; it simply blocks the splicing machinery from taking the wrong
+            turn. Whole-genome and whole-transcriptome scans confirm zero exact
+            or single-letter-off matches anywhere else in human DNA or RNA, and
+            gnomAD v4 shows over 99.997% of people carry the exact target
+            sequence.
+          </p>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-item">
+            <div class="ev-big">345 / 345</div>
+            <div class="ev-desc">GTEx human brain donors showing the intron-2 trap (median 46.3%)</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">0 / 0</div>
+            <div class="ev-desc">Exact or 1-edit off-targets across GRCh38 and 385,659 transcripts</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">99.98%</div>
+            <div class="ev-desc">Predicted drop in trap donor usage in AlphaGenome human brain tracks</div>
+          </div>
+        </div>
+
+        <div class="caveat-strip">
+          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <p>
+            AlphaGenome's sparse junction track predicts a +25.0% canonical gain,
+            while its basewise dense track predicts +4.9%, and blocking a splice
+            donor can sometimes cause the cell to retain the intron instead of
+            redirecting it. A focused Phase-1 test in patient fibroblasts using
+            targeted mass spectrometry for full-length 402-kDa SPEN protein (with
+            an intron-retention check) settles both questions directly.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-solid" href="https://github.com/Anusree-J/bio/blob/main/preprints/001_spen_radio_tartaglia/preprint.pdf">Read Preprint PDF ↗</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25334298">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- FINDING 02: GLUD1 -->
+      <!-- ================================================================ -->
+      <article class="finding-entry" id="glud1">
+        <div class="entry-eyebrow">
+          <span class="entry-index">02</span>
+          <span class="entry-cat">Rare Pediatric Epilepsy</span>
+        </div>
+        <h2>HI/HA pediatric epilepsy (GLUD1)</h2>
+
+        <div class="callout-significance">
+          <span class="sub-kicker">Significance if true</span>
+          <p>
+            In Hyperinsulinism-Hyperammonemia (HI/HA) syndrome, oral diazoxide
+            fixes low blood sugar in the pancreas, yet 38% to 64% of children
+            still suffer generalized seizures even when their blood sugar is
+            normal. Selectively removing only the faulty <strong>GLUD1</strong>
+            RNA copy in the brain could restore calm enzyme control while leaving
+            the healthy copy and brain backup gene intact.
+          </p>
+        </div>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 720 225" role="img" aria-label="Diagram of GLUD1 exon 11-12 stitched seam targeted by GLUD1-G10 gapmer">
+            <!-- DNA row -->
+            <text x="16" y="24" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">IN HUMAN DNA: SEPARATED BY 4,286 LETTERS (0 GENOMIC MATCHES)</text>
+            <rect x="20" y="38" width="130" height="32" rx="7" fill="#12261b" />
+            <text x="85" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Exon 11 (mut T)</text>
+            <line x1="150" y1="54" x2="330" y2="54" stroke="#12261b" stroke-width="2" stroke-dasharray="5 5" stroke-opacity="0.4" />
+            <text x="240" y="48" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#12261b" opacity="0.65">Intron 11 (4,286 bp)</text>
+            <rect x="330" y="38" width="110" height="32" rx="7" fill="#12261b" />
+            <text x="385" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Exon 12</text>
+
+            <line x1="16" y1="90" x2="704" y2="90" stroke="#12261b" stroke-width="1" stroke-opacity="0.12" />
+
+            <!-- Spliced Mutant vs WT -->
+            <text x="16" y="114" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#2f7a4f" letter-spacing="0.06em">AFTER SPLICING: STITCHED SEAM CREATES A UNIQUE MUTANT TARGET</text>
+
+            <!-- Mutant side -->
+            <rect x="20" y="130" width="168" height="34" rx="7" fill="#fbf5ee" stroke="#c2562f" stroke-width="1.8" />
+            <text x="104" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#a64422">Exon 11 [T] | Exon 12</text>
+            <rect x="47" y="170" width="114" height="24" rx="12" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
+            <text x="104" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#12261b">GLUD1-G10</text>
+            <text x="202" y="152" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#2f7a4f">→ Perfect match</text>
+            <text x="202" y="170" font-family="DM Sans, sans-serif" font-size="11.5" fill="#12261b" opacity="0.75">RNase H1 cuts mutant RNA</text>
+
+            <!-- WT side -->
+            <rect x="374" y="130" width="168" height="34" rx="7" fill="#edf3e4" stroke="#2f7a4f" stroke-width="1.8" />
+            <text x="458" y="152" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#12261b">Exon 11 [C] | Exon 12</text>
+            <rect x="401" y="170" width="114" height="24" rx="12" fill="#ffffff" stroke="#12261b" stroke-width="1.5" stroke-dasharray="4 3" />
+            <text x="458" y="186" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#12261b">Center mismatch</text>
+            <text x="556" y="152" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#12261b">→ Gap split</text>
+            <text x="556" y="170" font-family="DM Sans, sans-serif" font-size="11.5" fill="#12261b" opacity="0.75">Healthy GLUD1 spared</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 2.</strong> Because the two halves of the
+            <code>GLUD1-G10</code> target sit 4,286 bases apart in genomic DNA,
+            the stitched mutant seam has zero contiguous matches anywhere in the
+            human genome. A central mismatch on healthy GLUD1 splits the RNase H1
+            cutting window.
+          </figcaption>
+        </figure>
+
+        <div class="prose-section">
+          <p>
+            The GDH enzyme works as a 6-subunit ring. In patients carrying one
+            healthy copy and one mutant copy (<code>c.1493C&gt;T</code>), random
+            assembly means only 1.56% of rings are pure healthy copies, while over
+            98% contain at least one mutant subunit that refuses to turn off.
+            Wiping out the entire gene is unsafe in the liver, so the goal is
+            brain-restricted, mutant-only removal.
+          </p>
+          <p>
+            The mutation sits just two letters from the end of exon 11. Across
+            4.73 million GTEx reads, 32 ENCODE brain alignments and 7 human
+            tissues in AlphaGenome, canonical splicing from exon 11 to exon 12
+            stays 99.98% intact. By straddling that exact stitched seam (12
+            letters of exon 11 plus 8 letters of exon 12), <code>GLUD1-G10</code>
+            targets a sequence that literally does not exist as a continuous
+            stretch anywhere in the 3.3-billion-letter human genome. At our
+            target knockdown gate (80% mutant removal, under 15% healthy loss),
+            pure healthy 6-subunit rings jump 18-fold (from 1.56% to 28.1%).
+          </p>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-item">
+            <div class="ev-big">0 / 0 / 0</div>
+            <div class="ev-desc">Contiguous exact, 1-sub or 1-indel matches across the human genome</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">18.0×</div>
+            <div class="ev-desc">Increase in pure healthy 6-subunit GDH rings at the PASS gate</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">10 / 10</div>
+            <div class="ev-desc">Mammalian GLUD1 orthologs 100% conserved at Ser498</div>
+          </div>
+        </div>
+
+        <div class="caveat-strip">
+          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <p>
+            Junction-spanning gapmers cannot cut unspliced nuclear RNA, so
+            potency must be calibrated against an intronic control, and a
+            2-mismatch intronic site in KDM4C must be monitored. Phase-1 testing
+            in patient lymphoblasts tests 7-, 8- and 9-base DNA gaps and measures
+            the GTP-inhibitable enzyme fraction directly on the same plate.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-solid" href="https://github.com/Anusree-J/bio/blob/main/preprints/002_glud1_hiha_epilepsy/preprint.pdf">Read Preprint PDF ↗</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25336279">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- FINDING 03: NBEA -->
+      <!-- ================================================================ -->
+      <article class="finding-entry" id="nbea">
+        <div class="entry-eyebrow">
+          <span class="entry-index">03</span>
+          <span class="entry-cat">Rare Pediatric Epilepsy</span>
+        </div>
+        <h2>NBEA childhood epilepsy (NEDEGE)</h2>
+
+        <div class="callout-significance">
+          <span class="sub-kicker">Significance if true</span>
+          <p>
+            Children missing one working copy of <strong>NBEA</strong> develop
+            severe childhood epilepsy and developmental delay (NEDEGE). Blocking
+            a built-in "poison" segment inside NBEA RNA could boost healthy
+            protein from the intact copy across patients, and the exact 20-letter
+            target sequence is 100% identical in mice, enabling direct animal
+            testing without redesigning the drug.
+          </p>
+        </div>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 720 212" role="img" aria-label="Diagram of NBEA ultraconserved poison exon and 20/20 human-mouse target identity">
+            <text x="16" y="20" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">NBEA NATURAL POISON EXON (106 BP · 2,931 HUMAN BRAINS)</text>
+            <line x1="20" y1="80" x2="680" y2="80" stroke="#12261b" stroke-width="2" stroke-opacity="0.3" />
+            <rect x="20" y="62" width="110" height="36" rx="8" fill="#12261b" />
+            <text x="75" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Upstream Exon</text>
+
+            <rect x="260" y="62" width="168" height="36" rx="8" fill="#f7e3db" stroke="#c2562f" stroke-width="2" />
+            <text x="344" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#a64422">Poison Exon (TGA stop)</text>
+            <text x="344" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#a64422">triggers RNA destruction</text>
+
+            <rect x="208" y="36" width="110" height="22" rx="11" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
+            <text x="263" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#12261b">NBEA_SHIFTM4</text>
+
+            <rect x="560" y="62" width="130" height="36" rx="8" fill="#12261b" />
+            <text x="625" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Downstream Exon</text>
+
+            <path d="M130 98 Q 345 130 560 98" fill="none" stroke="#2f7a4f" stroke-width="3" />
+            <text x="345" y="128" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4f">Skip poison exon → full-length Neurobeachin (327 kDa)</text>
+
+            <!-- Conservation strip -->
+            <rect x="20" y="148" width="670" height="46" rx="10" fill="#f2f6ec" stroke="#2f7a4f" stroke-opacity="0.35" stroke-width="1.2" />
+            <text x="36" y="168" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#12261b">Human (GRCh38): 5'-GCCTTTGTATCTAGGGGAGT-3'</text>
+            <text x="36" y="185" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600" fill="#2f7a4f">Mouse  (mm39) : 5'-GCCTTTGTATCTAGGGGAGT-3'   (20 / 20 identical)</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 3.</strong> Blocking the 3' splice acceptor of the
+            ultraconserved NBEA poison exon redirects pre-mRNA into productive
+            splicing. The exact 20-letter target is 100% conserved between human
+            and mouse.
+          </figcaption>
+        </figure>
+
+        <div class="prose-section">
+          <p>
+            Many genes contain hidden "poison exons" that cells use like a dimmer
+            switch to destroy a fraction of their own RNA. We scanned 319
+            haploinsufficient human disease genes against 7,041 candidate poison
+            exons to find one that was purely non-coding, actively used in real
+            human brains, and clean to block without triggering backup cryptic
+            splice sites.
+          </p>
+          <p>
+            <code>NBEA</code> stood out immediately. Its 106-letter poison exon
+            appears across 2,931 GTEx brain samples and carries a conserved
+            internal stop codon. Two co-lead 20-letter antisense drugs
+            (<code>NBEA_ACC_SHIFTM4</code> and <code>NBEA_ACC_SHIFTP2</code>)
+            passed 5-mode AlphaGenome brain modeling with zero predicted cryptic
+            hops, zero off-targets across 385,659 human transcripts, and 99.9987%
+            human population coverage in gnomAD v4.1.
+          </p>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-item">
+            <div class="ev-big">2,931</div>
+            <div class="ev-desc">GTEx human brain samples confirming poison-exon usage</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">20 / 20</div>
+            <div class="ev-desc">Exact human-mouse sequence match for direct animal testing</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">0 / 0 / 0</div>
+            <div class="ev-desc">Off-targets across all 385,659 GENCODE v47 human transcripts</div>
+          </div>
+        </div>
+
+        <div class="caveat-strip">
+          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <p>
+            Steady-state RNA sequencing sees only the poison-exon RNA that has
+            not yet been shredded. Treating human cortical neurons with an NMD
+            blocker (SMG1i) will measure the true pre-destruction flux, followed
+            by testing whether <code>NBEA_ACC_SHIFTM4</code> raises full-length
+            327-kDa Neurobeachin protein by at least 1.4-fold.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-solid" href="https://github.com/Anusree-J/bio/blob/main/preprints/003_nbea_poison_exon_atlas/preprint.pdf">Read Preprint PDF ↗</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25233775">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- FINDING 04: PARD3 / KINOME -->
+      <!-- ================================================================ -->
+      <article class="finding-entry" id="pard3">
+        <div class="entry-eyebrow">
+          <span class="entry-index">04</span>
+          <span class="entry-cat">Cancer Signaling</span>
+        </div>
+        <h2>Breast cancer and AlphaFold Kinome (PARD3)</h2>
+
+        <div class="callout-significance">
+          <span class="sub-kicker">Significance if true</span>
+          <p>
+            Evaluating 57,699 AlphaFold Kinome 3D predictions against real human
+            tumors reveals a simple rule for making AI signaling models more
+            accurate (adding physical protein-interaction data helps in 50 out of
+            50 folds) and uncovers a previously unknown breast-cancer invasion
+            switch (<strong>AKT2 → PARD3 Ser1178</strong>) that shuts off within
+            60 minutes under clinical AKT drugs.
+          </p>
+        </div>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 720 175" role="img" aria-label="Diagram of AKT2 phosphorylating PARD3 Ser1178 to disrupt cell polarity and acute blockade by MK-2206">
+            <rect x="20" y="34" width="142" height="58" rx="12" fill="#12261b" />
+            <text x="91" y="59" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">Active AKT2</text>
+            <text x="91" y="77" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#d7f26b">kinase (pS474)</text>
+
+            <line x1="162" y1="63" x2="258" y2="63" stroke="#12261b" stroke-width="2.5" />
+            <polygon points="258,57 270,63 258,69" fill="#12261b" />
+            <text x="212" y="52" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" font-weight="700" fill="#2f7a4f">adds phosphate</text>
+
+            <!-- MK-2206 inhibitor -->
+            <rect x="166" y="114" width="106" height="32" rx="16" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
+            <text x="219" y="134" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#12261b">MK-2206 (60m)</text>
+            <line x1="219" y1="114" x2="219" y2="74" stroke="#c2562f" stroke-width="2" />
+            <line x1="208" y1="74" x2="230" y2="74" stroke="#c2562f" stroke-width="2.5" />
+
+            <rect x="272" y="34" width="174" height="58" rx="12" fill="#fbf5ee" stroke="#c2562f" stroke-width="2" />
+            <text x="359" y="58" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13.5" font-weight="700" fill="#12261b">PARD3 (PAR3)</text>
+            <text x="359" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#a64422">Ser1178 switch</text>
+
+            <line x1="446" y1="63" x2="508" y2="63" stroke="#c2562f" stroke-width="2.5" />
+            <polygon points="508,57 520,63 508,69" fill="#c2562f" />
+
+            <rect x="522" y="28" width="178" height="70" rx="12" fill="#edf3e4" stroke="#2f7a4f" stroke-width="1.5" />
+            <text x="611" y="52" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#12261b">Loss of Cell Polarity</text>
+            <text x="611" y="70" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#12261b" opacity="0.8">↓ aPKCζ (PRKCZ) binding</text>
+            <text x="611" y="86" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#2f7a4f" font-weight="600">↑ Vimentin / EMT markers</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 4.</strong> Active AKT2 tracks phosphorylation at
+            PARD3 Ser1178 in human breast tumors, correlating with loss of the
+            polarity partner aPKCζ and elevated invasion markers. Clinical AKT
+            inhibition (MK-2206) shuts down Ser1178 within 60 minutes (EC50 =
+            162.7 nM, R² = 0.98).
+          </figcaption>
+        </figure>
+
+        <div class="prose-section">
+          <p>
+            AlphaFold Kinome predicts which kinases modify which protein switches
+            using 3D structure. Rather than taking those predictions at face
+            value, we tested 57,699 top predictions across 1,073 real human
+            tumors from CPTAC (10 cancer types). Overall in-vivo replication was
+            9.9% versus 29.8% for known textbook pairs, and adding experimental
+            physical protein-interaction scaffolding improved accuracy in 50 out
+            of 50 cross-validation folds.
+          </p>
+          <p>
+            From that patient-grounded screen emerged a previously unstudied
+            site: <code>PARD3 Ser1178</code>, sitting in a conserved hinge region
+            of a master epithelial polarity tumor suppressor. In CPTAC breast
+            tumors, <code>AKT2 → PARD3 Ser1178</code> survives simultaneous
+            control for total protein, subtype, stroma, immunity and
+            proliferation, ranks #1 of 21 PARD3 sites for Vimentin and EMT, and
+            drops dose-dependently within 60 minutes under MK-2206 in DecryptM
+            (while staying completely flat under MEK and Src inhibitors).
+          </p>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-item">
+            <div class="ev-big">1,073</div>
+            <div class="ev-desc">Primary human tumors across 10 CPTAC cancer cohorts</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">50 / 50</div>
+            <div class="ev-desc">Folds where physical protein-interaction data improved accuracy</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">162.7 nM</div>
+            <div class="ev-desc">60-minute MK-2206 EC50 shutting off PARD3 Ser1178 (R² = 0.98)</div>
+          </div>
+        </div>
+
+        <div class="caveat-strip">
+          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <p>
+            Cell-killing screens show PARD3 does not predict whether AKT drugs
+            kill cancer cells outright, so it must be tested specifically as a
+            polarity and invasion switch (mutating Ser1178 to Alanine or
+            Aspartate in 3D breast epithelial acini and Matrigel invasion assays).
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-solid" href="https://github.com/Anusree-J/bio/blob/main/preprints/004_pancancer_kinome_pard3/preprint.pdf">Read Preprint PDF ↗</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.25301351">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <!-- ================================================================ -->
+      <!-- FINDING 05: CLDN18.2 -->
+      <!-- ================================================================ -->
+      <article class="finding-entry" id="cldn18">
+        <div class="entry-eyebrow">
+          <span class="entry-index">05</span>
+          <span class="entry-cat">Pancreatic &amp; Stomach Cancer</span>
+        </div>
+        <h2>Pancreatic and stomach cancer (CLDN18.2)</h2>
+
+        <div class="callout-significance">
+          <span class="sub-kicker">Significance if true</span>
+          <p>
+            Antibodies (zolbetuximab) and CAR-T therapies targeting
+            <strong>CLDN18.2</strong> are transforming stomach and pancreatic
+            cancer care, but many patients have too little CLDN18.2 on their
+            tumors to qualify. Safely flipping on the tumor switch without
+            activating the nearly identical lung version (CLDN18.1) could make
+            more patients eligible for existing targeted drugs.
+          </p>
+        </div>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 720 175" role="img" aria-label="Diagram of CLDN18 dual promoter switches separating lung CLDN18.1 from tumor CLDN18.2">
+            <text x="16" y="24" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">ONE GENE, TWO SEPARATE PROMOTER SWITCHES</text>
+            <line x1="20" y1="84" x2="680" y2="84" stroke="#12261b" stroke-width="2" stroke-opacity="0.3" />
+
+            <!-- Lung switch OFF -->
+            <rect x="30" y="54" width="160" height="60" rx="12" fill="#fbf5ee" stroke="#c2562f" stroke-width="1.8" stroke-dasharray="5 4" />
+            <text x="110" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#a64422">CLDN18.1 Switch</text>
+            <text x="110" y="97" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#a64422">Healthy lungs · KEPT OFF</text>
+
+            <!-- Tumor switch ON -->
+            <rect x="250" y="54" width="180" height="60" rx="12" fill="#d7f26b" stroke="#12261b" stroke-width="2" />
+            <text x="340" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#12261b">CLDN18.2 Switch</text>
+            <text x="340" y="97" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="600" fill="#12261b">Tumor surface · TURNED ON</text>
+
+            <line x1="430" y1="84" x2="494" y2="84" stroke="#2f7a4f" stroke-width="3" />
+            <polygon points="494,78 506,84 494,90" fill="#2f7a4f" />
+
+            <!-- Shared exons / therapy -->
+            <rect x="510" y="50" width="188" height="68" rx="12" fill="#12261b" />
+            <text x="604" y="76" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Visible to Drugs</text>
+            <text x="604" y="95" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" fill="#d7f26b">Zolbetuximab / CAR-T / ADC</text>
+          </svg>
+          <figcaption class="figure-caption">
+            <strong>Figure 5.</strong> CLDN18.1 and CLDN18.2 share the same gene
+            body but use two distinct promoter switches. Selective small-molecule
+            inducers aim to boost CLDN18.2 on low-expressing tumors while keeping
+            the lung-specific CLDN18.1 promoter silent.
+          </figcaption>
+        </figure>
+
+        <div class="prose-section">
+          <p>
+            By combining AlphaGenome cis-regulatory saturation mutagenesis,
+            CellGemma benchmarking, Tahoe-100M single-cell drug perturbations,
+            TCGA isoform-resolved RNA-seq and CPTAC pancreatic tumor proteomics,
+            we mapped the transcription-factor circuits that separate the
+            CLDN18.2 promoter from the CLDN18.1 promoter and nominated
+            lung-sparing pharmacological sensitization candidates with a two-week
+            bench validation protocol.
+          </p>
+        </div>
+
+        <div class="evidence-strip">
+          <div class="ev-item">
+            <div class="ev-big">5 atlases</div>
+            <div class="ev-desc">AlphaGenome, CellGemma, Tahoe-100M, TCGA and CPTAC integrated</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">2 switches</div>
+            <div class="ev-desc">Separates tumor CLDN18.2 induction from lung-toxic CLDN18.1</div>
+          </div>
+          <div class="ev-item">
+            <div class="ev-big">2 weeks</div>
+            <div class="ev-desc">Isoform RT-qPCR and flow-cytometry bench validation protocol</div>
+          </div>
+        </div>
+
+        <div class="caveat-strip">
+          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <p>
+            Transcriptional induction does not automatically guarantee stable
+            cell-surface protein presentation. Testing candidate drugs in
+            CLDN18.2-low pancreatic and gastric lines alongside normal lung
+            epithelial controls via isoform-specific RT-qPCR and surface flow
+            cytometry directly confirms selectivity.
+          </p>
+        </div>
+
+        <div class="action-row">
+          <a class="btn-solid" href="https://github.com/Anusree-J/bio/blob/main/preprints/005_cldn18_isoform_sensitization/preprint.pdf">Read Preprint PDF ↗</a>
+          <a class="btn-outline" href="https://doi.org/10.5281/zenodo.24774771">Zenodo DOI ↗</a>
+        </div>
+      </article>
+
+      <section class="closing-band" id="next" aria-labelledby="open-science-title">
+        <h2 id="open-science-title">Open science and next steps</h2>
+        <p>
+          Every computational model eventually meets the boundary where only
+          wet-lab data counts. Going forward, the focus is rare genetic diseases:
+          moving these open-science candidates into fast, pre-registered cellular
+          validation experiments through micro-grants, contract labs and academic
+          collaborations.
+        </p>
+        <p>
+          All five preprints, pre-registered wet-lab protocols, BibTeX citations
+          and a transparent ledger of over 90% discarded hypotheses are published
+          openly at
+          <a href="https://github.com/Anusree-J/bio">github.com/Anusree-J/bio</a>.
+          Analyses derived from AlphaGenome, GENCODE and AlphaFold Kinome follow
+          their respective non-commercial research terms.
+        </p>
+      </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        const links = Array.from(document.querySelectorAll(".side-nav a"));
+        const sections = links
+          .map((a) => document.querySelector(a.getAttribute("href")))
+          .filter(Boolean);
+        if (!sections.length || !("IntersectionObserver" in window)) return;
+
+        const setActive = (id) => {
+          links.forEach((a) => {
+            a.classList.toggle("is-active", a.getAttribute("href") === "#" + id);
+          });
+        };
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            const visible = entries
+              .filter((e) => e.isIntersecting)
+              .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+            if (visible.length) setActive(visible[0].target.id);
+          },
+          { rootMargin: "-12% 0px -68% 0px", threshold: 0.01 }
+        );
+
+        sections.forEach((sec) => observer.observe(sec));
+      })();
+    </script>
+  </body>
+</html>
