@@ -129,7 +129,7 @@ test("homepage renders both posts newest first and preserves required content", 
       .length,
     0,
   );
-  assert.equal(d.querySelectorAll("#papers .papers a").length, 10);
+  assert.equal(d.querySelectorAll("#papers .pills a").length, 10);
   assert.deepEqual(
     [...d.querySelectorAll("header nav a")].map((a) => a.textContent.trim()),
     ["Findings", "Projects", "Writing", "Experience", "Play", "Contact"],

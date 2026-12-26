@@ -544,36 +544,36 @@ section[id] {
   padding: 6px 0;
 }
 .papers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 .papers h3 {
-  font: 500 15px/1.4 var(--sans);
+  font: 500 14px/1.4 var(--sans);
   letter-spacing: 0;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
-.papers ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.papers li {
-  border-top: 1px solid var(--line);
-  padding: 12px 0;
-}
-.papers li a {
-  display: block;
+.pills a {
+  font-size: 15px;
   font-weight: 700;
   text-decoration: none;
+  background: var(--surface);
+  border-radius: 999px;
+  padding: 10px 16px;
 }
-.papers li a:hover {
-  text-decoration: underline;
-}
-.papers li span {
-  font-size: 15px;
+.pills a span {
+  font-weight: 500;
   color: var(--muted);
+  margin-left: 6px;
+}
+.pills a:hover {
+  background: var(--lime);
 }
 
 /* Footer */
