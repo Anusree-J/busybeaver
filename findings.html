@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>AI for Science: Five Findings · busybeaver</title>
+    <title>Five computational findings in rare disease and cancer · busybeaver</title>
     <meta
       name="description"
-      content="Using AI biology models and public human genomics to uncover five open-science, pre-wet-lab findings in rare genetic diseases and cancer."
+      content="Five computational findings in rare disease and cancer, from AI biology models and public human data. None tested in a lab yet."
     />
     <link rel="icon" href="assets/beaver-logo-transparent.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -76,12 +76,6 @@
         border-left-color: #2f7a4f;
         background: #eaf1e0;
       }
-      .side-num {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 11px;
-        color: #2f7a4f;
-        flex-shrink: 0;
-      }
       .side-rail-foot {
         margin-top: 20px;
         padding-top: 16px;
@@ -138,56 +132,6 @@
         line-height: 1.65;
         color: rgba(18, 38, 27, 0.84);
         margin: 0 0 18px;
-      }
-      .ed-funnel {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1px;
-        background: rgba(18, 38, 27, 0.12);
-        border: 1px solid rgba(18, 38, 27, 0.12);
-        border-radius: 16px;
-        overflow: hidden;
-        margin: 30px 0 28px;
-      }
-      .ed-funnel-cell {
-        background: #ffffff;
-        padding: 16px 16px 15px;
-      }
-      .ed-funnel-num {
-        font-family: "Bricolage Grotesque", sans-serif;
-        font-size: 24px;
-        font-weight: 700;
-        color: #12261b;
-        line-height: 1.1;
-      }
-      .ed-funnel-lbl {
-        font-size: 12.5px;
-        line-height: 1.38;
-        color: rgba(18, 38, 27, 0.68);
-        margin-top: 5px;
-      }
-      .ed-toc {
-        display: none;
-        flex-wrap: wrap;
-        gap: 8px;
-        padding: 18px 0 30px;
-        border-bottom: 1px solid rgba(18, 38, 27, 0.14);
-        margin-bottom: 44px;
-      }
-      .ed-toc a {
-        font-size: 13.5px;
-        font-weight: 500;
-        color: #12261b;
-        text-decoration: none;
-        padding: 7px 14px;
-        border-radius: 999px;
-        background: #ffffff;
-        border: 1px solid rgba(18, 38, 27, 0.14);
-        transition: background 0.15s ease, border-color 0.15s ease;
-      }
-      .ed-toc a:hover {
-        background: #d7f26b;
-        border-color: #12261b;
       }
       .summary-list {
         list-style: none;
@@ -253,12 +197,6 @@
         border-radius: 6px;
         background: #d7f26b;
         color: #12261b;
-      }
-      .entry-cat {
-        font-size: 13px;
-        font-weight: 600;
-        color: #2f7a4f;
-        letter-spacing: 0.02em;
       }
       .finding-entry h2 {
         font-family: "Bricolage Grotesque", sans-serif;
@@ -446,14 +384,8 @@
         .side-rail {
           display: none;
         }
-        .ed-toc {
-          display: flex;
-        }
       }
       @media (max-width: 700px) {
-        .ed-funnel {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
         .evidence-strip {
           grid-template-columns: 1fr;
         }
@@ -471,19 +403,19 @@
     </header>
 
     <div class="ed-layout">
-      <aside class="side-rail" aria-label="Discoveries navigation">
-        <p class="side-rail-label">Jump to a discovery</p>
+      <aside class="side-rail" aria-label="Contents">
+        <p class="side-rail-label">Contents</p>
         <ul class="side-nav">
-          <li><a href="#overview" class="is-active"><span class="side-num">00</span><span>Overview</span></a></li>
-          <li><a href="#spen"><span class="side-num">01</span><span>Radio-Tartaglia (SPEN)</span></a></li>
-          <li><a href="#glud1"><span class="side-num">02</span><span>HI/HA Epilepsy (GLUD1)</span></a></li>
-          <li><a href="#nbea"><span class="side-num">03</span><span>NEDEGE Epilepsy (NBEA)</span></a></li>
-          <li><a href="#pard3"><span class="side-num">04</span><span>Breast Cancer (PARD3)</span></a></li>
-          <li><a href="#cldn18"><span class="side-num">05</span><span>Pancreatic &amp; Stomach (CLDN18.2)</span></a></li>
-          <li><a href="#next"><span class="side-num">06</span><span>Open science &amp; next</span></a></li>
+          <li><a href="#overview" class="is-active"><span>Overview</span></a></li>
+          <li><a href="#spen"><span>SPEN</span></a></li>
+          <li><a href="#glud1"><span>GLUD1</span></a></li>
+          <li><a href="#nbea"><span>NBEA</span></a></li>
+          <li><a href="#pard3"><span>PARD3</span></a></li>
+          <li><a href="#cldn18"><span>CLDN18.2</span></a></li>
+          <li><a href="#next"><span>Next steps</span></a></li>
         </ul>
         <div class="side-rail-foot">
-          Pre-wet-lab computational work.<br />
+          Computational work. Nothing tested in a lab yet.<br />
           <a href="https://github.com/Anusree-J/bio">All 5 PDFs on GitHub ↗</a>
         </div>
       </aside>
@@ -492,18 +424,17 @@
         <header class="ed-hero" id="overview">
         <div class="ed-kicker">
           <span class="ed-kicker-dot" aria-hidden="true"></span>
-          AI for Science · December 2026
+          December 2026
         </div>
-        <h1>Five findings in rare diseases and cancer.</h1>
+        <h1>Five computational findings in rare disease and cancer</h1>
         <p class="ed-lead">
-          Modern biology has accumulated vast public atlases of human genomes,
-          brain RNA, tumor proteins and drug responses, yet most rare genetic
-          diseases still have zero therapies. Over ten days in December 2026, we
-          paired AI biology models (Neon, AlphaGenome, AlphaFold Kinome and
-          CellGemma) with those public human datasets to scan over 80,000
-          variant, exon and kinase pairs, evaluate thousands of candidates and
-          discard over 90% in multi-model adversarial audits, leaving five
-          open-science findings ready for wet-lab testing.
+          Most rare genetic diseases still have no treatment, while public
+          datasets of human genomes, brain RNA and tumor proteins keep growing.
+          Over ten days in December 2026 I paired four AI biology models (Neon,
+          AlphaGenome, AlphaFold Kinome and CellGemma) with those datasets,
+          screened more than 80,000 variant, exon and kinase pairs, and dropped
+          over 90% of the candidates by checking each one against the other
+          models. These five are what is left. None has been tested in a lab.
         </p>
 
         <figure class="figure-frame" style="margin: 26px 0 24px; padding: 14px;">
@@ -518,47 +449,40 @@
           <li>
             <a href="#spen">
               <span class="sum-num">01</span>
-              <span class="sum-text"><strong>Radio-Tartaglia syndrome (SPEN):</strong> A single RNA drug design to block a natural splice trap that wastes 46% of SPEN in human brains.</span>
+              <span class="sum-text"><strong>SPEN:</strong> one RNA drug design to recover the 46% of SPEN that healthy human brains splice away.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li>
             <a href="#glud1">
               <span class="sum-num">02</span>
-              <span class="sum-text"><strong>HI/HA pediatric epilepsy (GLUD1):</strong> Precision RNA scissors targeting a stitched exon seam to cut only the overactive mutant brain enzyme.</span>
+              <span class="sum-text"><strong>GLUD1:</strong> a drug that targets the exon junction found only in the mutant copy, so the healthy copy is left alone.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li>
             <a href="#nbea">
               <span class="sum-num">03</span>
-              <span class="sum-text"><strong>NBEA childhood epilepsy (NEDEGE):</strong> Blocking an ultraconserved natural poison exon in NBEA using a target sequence 100% identical in mice.</span>
+              <span class="sum-text"><strong>NBEA:</strong> blocking a poison exon, at a 20-letter target that is identical in mice.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li>
             <a href="#pard3">
               <span class="sum-num">04</span>
-              <span class="sum-text"><strong>Breast cancer (PARD3):</strong> Benchmarking 57,699 AlphaFold Kinome predictions in 1,073 human tumors and identifying a candidate AKT2 polarity switch.</span>
+              <span class="sum-text"><strong>PARD3:</strong> testing 57,699 AlphaFold Kinome predictions against 1,073 human tumors, which points to a possible AKT2 target.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li>
             <a href="#cldn18">
               <span class="sum-num">05</span>
-              <span class="sum-text"><strong>Pancreatic and stomach cancer (CLDN18.2):</strong> Drug candidates that selectively turn on tumor CLDN18.2 while keeping lung CLDN18.1 off.</span>
+              <span class="sum-text"><strong>CLDN18.2:</strong> drug candidates that raise the tumor form of CLDN18.2 without raising the lung form.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
         </ol>
 
-        <nav class="ed-toc" aria-label="Jump to a finding">
-          <a href="#spen">01 · Radio-Tartaglia (SPEN)</a>
-          <a href="#glud1">02 · HI/HA Epilepsy (GLUD1)</a>
-          <a href="#nbea">03 · NEDEGE Epilepsy (NBEA)</a>
-          <a href="#pard3">04 · Breast Cancer (PARD3)</a>
-          <a href="#cldn18">05 · Pancreatic &amp; Stomach (CLDN18.2)</a>
-        </nav>
       </header>
 
       <!-- ================================================================ -->
@@ -567,24 +491,23 @@
       <article class="finding-entry" id="spen">
         <div class="entry-eyebrow">
           <span class="entry-index">01</span>
-          <span class="entry-cat">Rare Genetic Disease</span>
         </div>
-        <h2>Blocking a natural RNA splice trap in Radio-Tartaglia syndrome (SPEN)</h2>
+        <h2>SPEN: an RNA drug candidate for Radio-Tartaglia syndrome</h2>
 
         <div class="callout-significance">
-          <span class="sub-kicker">Significance if true</span>
+          <span class="sub-kicker">Why it matters</span>
           <p>
             Children with Radio-Tartaglia syndrome are born with only one working
-            copy of the <strong>SPEN</strong> gene. Standard gene therapy cannot
-            deliver a replacement copy because SPEN is 2.3 times too big to fit
-            inside a viral carrier. If blocking a natural RNA trap recovers
-            protein from the patient's remaining healthy copy, a single short RNA
-            drug could work for every patient regardless of their exact mutation.
+            copy of the <strong>SPEN</strong> gene. Gene therapy cannot deliver
+            a replacement copy, because SPEN is 2.3 times too big to fit inside a
+            viral carrier. If blocking this splice site recovers protein from the
+            patient's remaining healthy copy, one short RNA drug could work for
+            every patient whatever their mutation.
           </p>
         </div>
 
         <figure class="figure-frame">
-          <svg viewBox="0 0 720 268" role="img" aria-label="Diagram of SPEN intron-2 alternative splicing trap and SPEN-A5-0 steric blockade">
+          <svg viewBox="0 0 720 268" role="img" aria-label="Diagram of SPEN intron-2 alternative splicing and the SPEN-A5-0 blocker">
             <!-- Row 1: Untreated -->
             <text x="16" y="20" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">UNTREATED HUMAN BRAIN (HEALTHY SPEN COPY)</text>
             <line x1="20" y1="78" x2="510" y2="78" stroke="#12261b" stroke-width="2" stroke-opacity="0.3" />
@@ -592,7 +515,7 @@
             <text x="68" y="83" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 2</text>
 
             <rect x="210" y="60" width="126" height="36" rx="8" fill="#f7e3db" stroke="#c2562f" stroke-width="2" stroke-dasharray="5 4" />
-            <text x="273" y="77" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#a64422">Intron-2 Trap</text>
+            <text x="273" y="77" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#a64422">Intron-2 Site</text>
             <text x="273" y="90" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#a64422">premature STOP</text>
 
             <rect x="414" y="60" width="96" height="36" rx="8" fill="#12261b" />
@@ -603,11 +526,11 @@
             <text x="265" y="38" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#2f7a4f">~53.7% normal</text>
             <path d="M116 96 Q 163 118 210 96" fill="none" stroke="#c2562f" stroke-width="2.5" />
             <path d="M336 96 Q 375 118 414 96" fill="none" stroke="#c2562f" stroke-width="2.5" />
-            <text x="273" y="121" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#c2562f">46.3% diverted into trap</text>
+            <text x="273" y="121" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" fill="#c2562f">46.3% diverted here</text>
 
             <!-- Outcome box 1 -->
             <rect x="536" y="56" width="168" height="44" rx="10" fill="#fbf5ee" stroke="#c2562f" stroke-width="1.5" />
-            <text x="620" y="75" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#a64422">RNA Shredded (NMD)</text>
+            <text x="620" y="75" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12.5" font-weight="700" fill="#a64422">RNA Degraded (NMD)</text>
             <text x="620" y="91" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="11" fill="#12261b" opacity="0.75">Nearly half of output lost</text>
 
             <!-- Divider -->
@@ -620,7 +543,7 @@
             <text x="68" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Exon 2</text>
 
             <rect x="210" y="206" width="126" height="36" rx="8" fill="#ecefe8" stroke="#12261b" stroke-opacity="0.25" stroke-width="1.5" />
-            <text x="273" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#12261b" opacity="0.45">Trap Covered</text>
+            <text x="273" y="229" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="12" fill="#12261b" opacity="0.45">Site Covered</text>
             <!-- ASO pill -->
             <rect x="282" y="236" width="84" height="22" rx="11" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
             <text x="324" y="251" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#12261b">SPEN-A5-0</text>
@@ -640,8 +563,8 @@
             <strong>Figure 1.</strong> Healthy human brains naturally divert a
             median 46.3% of SPEN exon 2 to exon 3 splicing into an intron-2
             alternative donor carrying a premature stop codon. Covering that
-            donor with <code>SPEN-A5-0</code> redirects the intact healthy copy
-            toward full-length SPEN protein.
+            donor with <code>SPEN-A5-0</code> is predicted to redirect the intact
+            healthy copy toward full-length SPEN protein.
           </figcaption>
         </figure>
 
@@ -655,22 +578,21 @@
             limit of AAV delivery vehicles.
           </p>
           <p>
-            Instead of trying to replace the broken copy, we checked whether the
+            Instead of trying to replace the broken copy, I checked whether the
             remaining healthy copy was wasting any of its own output. Across all
             345 depth-qualified adult human brain donors in GTEx, a median 46.3%
-            of <code>SPEN</code> messages take a wrong turn into an evolutionarily
-            conserved splice site 1,259 letters into intron 2. That wrong turn
-            inserts a premature stop sign, marking the RNA for cellular
-            destruction. Long-read Oxford Nanopore sequencing from adult human
+            of <code>SPEN</code> messages use a conserved splice site 1,259
+            letters into intron 2 instead. That
+            inserts a premature stop codon, marking the RNA for degradation.
+            Long-read Oxford Nanopore sequencing from adult human
             prefrontal cortex confirmed an intact 13,476-letter molecule starting
-            from the normal SPEN promoter and passing straight through this trap.
+            from the normal SPEN promoter and passing straight through this site.
           </p>
           <p>
-            We designed a 20-letter antisense oligonucleotide (<code>SPEN-A5-0</code>:
-            <code>5'-ACATACCAACCTTTTCCAAG-3'</code>) that acts like a tiny
-            piece of molecular tape over the intron-2 trap. It does not cut the
-            RNA; it simply blocks the splicing machinery from taking the wrong
-            turn. Whole-genome and whole-transcriptome scans confirm zero exact
+            I designed a 20-letter antisense oligonucleotide (<code>SPEN-A5-0</code>:
+            <code>5'-ACATACCAACCTTTTCCAAG-3'</code>) that covers the intron-2
+            splice site. It does not cut the RNA. It blocks the splicing
+            machinery from using that site. Whole-genome and whole-transcriptome scans confirm zero exact
             or single-letter-off matches anywhere else in human DNA or RNA, and
             gnomAD v4 shows over 99.997% of people carry the exact target
             sequence.
@@ -680,7 +602,7 @@
         <div class="evidence-strip">
           <div class="ev-item">
             <div class="ev-big">345 / 345</div>
-            <div class="ev-desc">GTEx human brain donors showing the intron-2 trap (median 46.3%)</div>
+            <div class="ev-desc">GTEx human brain donors using the intron-2 splice site (median 46.3%)</div>
           </div>
           <div class="ev-item">
             <div class="ev-big">0 / 0</div>
@@ -688,19 +610,19 @@
           </div>
           <div class="ev-item">
             <div class="ev-big">99.98%</div>
-            <div class="ev-desc">Predicted drop in trap donor usage in AlphaGenome human brain tracks</div>
+            <div class="ev-desc">Predicted drop in use of that splice site, in AlphaGenome brain tracks</div>
           </div>
         </div>
 
         <div class="caveat-strip">
-          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <span class="sub-kicker">What could be wrong, and how to test it</span>
           <p>
-            AlphaGenome's sparse junction track predicts a +25.0% canonical gain,
+            AlphaGenome's sparse junction track predicts a +25.0% canonical gain
             while its basewise dense track predicts +4.9%, and blocking a splice
-            donor can sometimes cause the cell to retain the intron instead of
-            redirecting it. A focused Phase-1 test in patient fibroblasts using
-            targeted mass spectrometry for full-length 402-kDa SPEN protein (with
-            an intron-retention check) settles both questions directly.
+            donor can make the cell retain the intron instead of redirecting it.
+            Targeted mass spectrometry for full-length 402-kDa SPEN protein in
+            patient fibroblasts, with an intron-retention check, would answer
+            both.
           </p>
         </div>
 
@@ -716,24 +638,23 @@
       <article class="finding-entry" id="glud1">
         <div class="entry-eyebrow">
           <span class="entry-index">02</span>
-          <span class="entry-cat">Rare Pediatric Epilepsy</span>
         </div>
-        <h2>Cutting only the mutant brain enzyme in HI/HA epilepsy (GLUD1)</h2>
+        <h2>GLUD1: targeting only the mutant copy in HI/HA syndrome</h2>
 
         <div class="callout-significance">
-          <span class="sub-kicker">Significance if true</span>
+          <span class="sub-kicker">Why it matters</span>
           <p>
             In Hyperinsulinism-Hyperammonemia (HI/HA) syndrome, oral diazoxide
-            fixes low blood sugar in the pancreas, yet 38% to 64% of children
-            still suffer generalized seizures even when their blood sugar is
-            normal. Selectively removing only the faulty <strong>GLUD1</strong>
-            RNA copy in the brain could restore calm enzyme control while leaving
-            the healthy copy and brain backup gene intact.
+            fixes low blood sugar in the pancreas, but 38% to 64% of children
+            still have generalized seizures even when their blood sugar is
+            normal. Removing only the faulty <strong>GLUD1</strong> RNA in the
+            brain could bring the enzyme back under control while leaving the
+            healthy copy and the brain backup gene intact.
           </p>
         </div>
 
         <figure class="figure-frame">
-          <svg viewBox="0 0 720 225" role="img" aria-label="Diagram of GLUD1 exon 11-12 stitched seam targeted by GLUD1-G10 gapmer">
+          <svg viewBox="0 0 720 225" role="img" aria-label="Diagram of the GLUD1 exon 11 to 12 junction targeted by the GLUD1-G10 gapmer">
             <!-- DNA row -->
             <text x="16" y="24" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#12261b" letter-spacing="0.06em">IN HUMAN DNA: SEPARATED BY 4,286 LETTERS (0 GENOMIC MATCHES)</text>
             <rect x="20" y="38" width="130" height="32" rx="7" fill="#12261b" />
@@ -746,7 +667,7 @@
             <line x1="16" y1="90" x2="704" y2="90" stroke="#12261b" stroke-width="1" stroke-opacity="0.12" />
 
             <!-- Spliced Mutant vs WT -->
-            <text x="16" y="114" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#2f7a4f" letter-spacing="0.06em">AFTER SPLICING: STITCHED SEAM CREATES A UNIQUE MUTANT TARGET</text>
+            <text x="16" y="114" font-family="DM Sans, sans-serif" font-size="12" font-weight="700" fill="#2f7a4f" letter-spacing="0.06em">AFTER SPLICING: THE JUNCTION IS A UNIQUE MUTANT TARGET</text>
 
             <!-- Mutant side -->
             <rect x="20" y="130" width="168" height="34" rx="7" fill="#fbf5ee" stroke="#c2562f" stroke-width="1.8" />
@@ -767,7 +688,7 @@
           <figcaption class="figure-caption">
             <strong>Figure 2.</strong> Because the two halves of the
             <code>GLUD1-G10</code> target sit 4,286 bases apart in genomic DNA,
-            the stitched mutant seam has zero contiguous matches anywhere in the
+            the spliced mutant junction has no contiguous match anywhere in the
             human genome. A central mismatch on healthy GLUD1 splits the RNase H1
             cutting window.
           </figcaption>
@@ -779,17 +700,17 @@
             healthy copy and one mutant copy (<code>c.1493C&gt;T</code>), random
             assembly means only 1.56% of rings are pure healthy copies, while over
             98% contain at least one mutant subunit that refuses to turn off.
-            Wiping out the entire gene is unsafe in the liver, so the goal is
-            brain-restricted, mutant-only removal.
+            Removing the whole gene is unsafe in the liver, so the aim is to
+            remove only the mutant RNA, and only in the brain.
           </p>
           <p>
             The mutation sits just two letters from the end of exon 11. Across
             4.73 million GTEx reads, 32 ENCODE brain alignments and 7 human
             tissues in AlphaGenome, canonical splicing from exon 11 to exon 12
-            stays 99.98% intact. By straddling that exact stitched seam (12
-            letters of exon 11 plus 8 letters of exon 12), <code>GLUD1-G10</code>
-            targets a sequence that literally does not exist as a continuous
-            stretch anywhere in the 3.3-billion-letter human genome. At our
+            stays 99.98% intact. By spanning that junction (12 letters
+            of exon 11 plus 8 letters of exon 12), <code>GLUD1-G10</code>
+            targets a sequence that does not occur as a continuous stretch
+            anywhere in the 3.3-billion-letter human genome. At our
             target knockdown gate (80% mutant removal, under 15% healthy loss),
             pure healthy 6-subunit rings jump 18-fold (from 1.56% to 28.1%).
           </p>
@@ -811,7 +732,7 @@
         </div>
 
         <div class="caveat-strip">
-          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <span class="sub-kicker">What could be wrong, and how to test it</span>
           <p>
             Junction-spanning gapmers cannot cut unspliced nuclear RNA, so
             potency must be calibrated against an intronic control, and a
@@ -833,19 +754,18 @@
       <article class="finding-entry" id="nbea">
         <div class="entry-eyebrow">
           <span class="entry-index">03</span>
-          <span class="entry-cat">Rare Pediatric Epilepsy</span>
         </div>
-        <h2>Blocking a mouse-identical poison exon in NBEA childhood epilepsy</h2>
+        <h2>NBEA: blocking a poison exon in childhood epilepsy</h2>
 
         <div class="callout-significance">
-          <span class="sub-kicker">Significance if true</span>
+          <span class="sub-kicker">Why it matters</span>
           <p>
             Children missing one working copy of <strong>NBEA</strong> develop
             severe childhood epilepsy and developmental delay (NEDEGE). Blocking
-            a built-in "poison" segment inside NBEA RNA could boost healthy
-            protein from the intact copy across patients, and the exact 20-letter
-            target sequence is 100% identical in mice, enabling direct animal
-            testing without redesigning the drug.
+            a poison exon inside NBEA RNA could raise healthy protein from
+            the intact copy, whatever the patient's mutation. The 20-letter
+            target is identical in mice, so the same drug can be tested in
+            animals without redesign.
           </p>
         </div>
 
@@ -861,7 +781,7 @@
             <text x="344" y="92" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10.5" fill="#a64422">triggers RNA destruction</text>
 
             <rect x="208" y="36" width="110" height="22" rx="11" fill="#d7f26b" stroke="#12261b" stroke-width="1.5" />
-            <text x="263" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#12261b">NBEA_SHIFTM4</text>
+            <text x="263" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#12261b">NBEA_ACC_SHIFTM4</text>
 
             <rect x="560" y="62" width="130" height="36" rx="8" fill="#12261b" />
             <text x="625" y="85" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Downstream Exon</text>
@@ -876,24 +796,23 @@
           </svg>
           <figcaption class="figure-caption">
             <strong>Figure 3.</strong> Blocking the 3' splice acceptor of the
-            ultraconserved NBEA poison exon redirects pre-mRNA into productive
-            splicing. The exact 20-letter target is 100% conserved between human
+            ultraconserved NBEA poison exon is predicted to redirect pre-mRNA
+            into productive splicing. The exact 20-letter target is 100% conserved between human
             and mouse.
           </figcaption>
         </figure>
 
         <div class="prose-section">
           <p>
-            Many genes contain hidden "poison exons" that cells use like a dimmer
-            switch to destroy a fraction of their own RNA. We scanned 319
+            Many genes contain poison exons, which cells use to destroy a share
+            of their own RNA. I scanned 319
             haploinsufficient human disease genes against 7,041 candidate poison
-            exons to find one that was purely non-coding, actively used in real
-            human brains, and clean to block without triggering backup cryptic
-            splice sites.
+            exons to find one that was non-coding, used in real human brains, and
+            could be blocked without triggering cryptic splice sites.
           </p>
           <p>
-            <code>NBEA</code> stood out immediately. Its 106-letter poison exon
-            appears across 2,931 GTEx brain samples and carries a conserved
+            <code>NBEA</code> came out best. Its 106-letter poison exon appears
+            across 2,931 GTEx brain samples and carries a conserved
             internal stop codon. Two co-lead 20-letter antisense drugs
             (<code>NBEA_ACC_SHIFTM4</code> and <code>NBEA_ACC_SHIFTP2</code>)
             passed 5-mode AlphaGenome brain modeling with zero predicted cryptic
@@ -918,10 +837,10 @@
         </div>
 
         <div class="caveat-strip">
-          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <span class="sub-kicker">What could be wrong, and how to test it</span>
           <p>
             Steady-state RNA sequencing sees only the poison-exon RNA that has
-            not yet been shredded. Treating human cortical neurons with an NMD
+            not yet been degraded. Treating human cortical neurons with an NMD
             blocker (SMG1i) will measure the true pre-destruction flux, followed
             by testing whether <code>NBEA_ACC_SHIFTM4</code> raises full-length
             327-kDa Neurobeachin protein by at least 1.4-fold.
@@ -940,19 +859,18 @@
       <article class="finding-entry" id="pard3">
         <div class="entry-eyebrow">
           <span class="entry-index">04</span>
-          <span class="entry-cat">Cancer Signaling</span>
         </div>
-        <h2>Benchmarking AlphaFold Kinome in 1,073 tumors and identifying AKT2 to PARD3</h2>
+        <h2>PARD3: a possible AKT2 target in breast cancer</h2>
 
         <div class="callout-significance">
-          <span class="sub-kicker">Significance if true</span>
+          <span class="sub-kicker">Why it matters</span>
           <p>
             Evaluating 57,699 AlphaFold Kinome 3D predictions against real human
-            tumors reveals a simple rule for making AI signaling models more
-            accurate (adding physical protein-interaction data helps in 50 out of
-            50 folds) and uncovers a previously unknown breast-cancer invasion
-            switch (<strong>AKT2 → PARD3 Ser1178</strong>) that shuts off within
-            60 minutes under clinical AKT drugs.
+            tumors gives one rule for making AI signaling models more accurate
+            (adding physical protein-interaction data helped in 50 of 50 folds)
+            and points to a possible breast-cancer invasion site
+            (<strong>AKT2 → PARD3 Ser1178</strong>) that switches off within 60
+            minutes under clinical AKT drugs.
           </p>
         </div>
 
@@ -996,17 +914,17 @@
         <div class="prose-section">
           <p>
             AlphaFold Kinome predicts which kinases modify which protein switches
-            using 3D structure. Rather than taking those predictions at face
-            value, we tested 57,699 top predictions across 1,073 real human
-            tumors from CPTAC (10 cancer types). Overall in-vivo replication was
+            using 3D structure. Rather than take those predictions at face
+            value, I tested the 57,699 top ones against 1,073 human tumors from
+            CPTAC, across 10 cancer types. Overall in-vivo replication was
             9.9% versus 29.8% for known textbook pairs, and adding experimental
             physical protein-interaction scaffolding improved accuracy in 50 out
             of 50 cross-validation folds.
           </p>
           <p>
-            From that patient-grounded screen emerged a previously unstudied
-            site: <code>PARD3 Ser1178</code>, sitting in a conserved hinge region
-            of a master epithelial polarity tumor suppressor. In CPTAC breast
+            That screen also turned up a site nobody has studied:
+            <code>PARD3 Ser1178</code>, which sits in a conserved hinge region
+            of an epithelial polarity tumor suppressor. In CPTAC breast
             tumors, <code>AKT2 → PARD3 Ser1178</code> survives simultaneous
             control for total protein, subtype, stroma, immunity and
             proliferation, ranks #1 of 21 PARD3 sites for Vimentin and EMT, and
@@ -1031,7 +949,7 @@
         </div>
 
         <div class="caveat-strip">
-          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <span class="sub-kicker">What could be wrong, and how to test it</span>
           <p>
             Cell-killing screens show PARD3 does not predict whether AKT drugs
             kill cancer cells outright, so it must be tested specifically as a
@@ -1052,19 +970,18 @@
       <article class="finding-entry" id="cldn18">
         <div class="entry-eyebrow">
           <span class="entry-index">05</span>
-          <span class="entry-cat">Pancreatic &amp; Stomach Cancer</span>
         </div>
-        <h2>Turning on tumor CLDN18.2 without activating lung CLDN18.1</h2>
+        <h2>CLDN18.2: raising a drug target in stomach and pancreatic tumors</h2>
 
         <div class="callout-significance">
-          <span class="sub-kicker">Significance if true</span>
+          <span class="sub-kicker">Why it matters</span>
           <p>
             Antibodies (zolbetuximab) and CAR-T therapies targeting
-            <strong>CLDN18.2</strong> are transforming stomach and pancreatic
-            cancer care, but many patients have too little CLDN18.2 on their
-            tumors to qualify. Safely flipping on the tumor switch without
-            activating the nearly identical lung version (CLDN18.1) could make
-            more patients eligible for existing targeted drugs.
+            <strong>CLDN18.2</strong> are changing how stomach and pancreatic
+            cancer are treated, but many patients have too little CLDN18.2 on
+            their tumors to qualify. Raising the tumor form without raising the
+            nearly identical lung form (CLDN18.1) could make more patients
+            eligible for drugs that already exist.
           </p>
         </div>
 
@@ -1104,17 +1021,16 @@
             By combining AlphaGenome cis-regulatory saturation mutagenesis,
             CellGemma benchmarking, Tahoe-100M single-cell drug perturbations,
             TCGA isoform-resolved RNA-seq and CPTAC pancreatic tumor proteomics,
-            we mapped the transcription-factor circuits that separate the
-            CLDN18.2 promoter from the CLDN18.1 promoter and nominated
-            lung-sparing pharmacological sensitization candidates with a two-week
-            bench validation protocol.
+            I mapped the transcription-factor circuits that separate the
+            CLDN18.2 promoter from the CLDN18.1 promoter, and put forward
+            lung-sparing drug candidates with a two-week validation protocol.
           </p>
         </div>
 
         <div class="evidence-strip">
           <div class="ev-item">
-            <div class="ev-big">5 atlases</div>
-            <div class="ev-desc">AlphaGenome, CellGemma, Tahoe-100M, TCGA and CPTAC integrated</div>
+            <div class="ev-big">5 sources</div>
+            <div class="ev-desc">AlphaGenome, CellGemma, Tahoe-100M, TCGA and CPTAC combined</div>
           </div>
           <div class="ev-item">
             <div class="ev-big">2 switches</div>
@@ -1127,13 +1043,13 @@
         </div>
 
         <div class="caveat-strip">
-          <span class="sub-kicker">What could still be wrong, and the decisive bench test</span>
+          <span class="sub-kicker">What could be wrong, and how to test it</span>
           <p>
-            Transcriptional induction does not automatically guarantee stable
-            cell-surface protein presentation. Testing candidate drugs in
+            Raising transcription does not guarantee stable protein on the cell
+            surface. Testing candidate drugs in
             CLDN18.2-low pancreatic and gastric lines alongside normal lung
             epithelial controls via isoform-specific RT-qPCR and surface flow
-            cytometry directly confirms selectivity.
+            cytometry would show whether it is selective.
           </p>
         </div>
 
@@ -1144,18 +1060,16 @@
       </article>
 
       <section class="closing-band" id="next" aria-labelledby="open-science-title">
-        <h2 id="open-science-title">Open science and next steps</h2>
+        <h2 id="open-science-title">Next steps</h2>
         <p>
-          Every computational model eventually meets the boundary where only
-          wet-lab data counts. Going forward, the focus is rare genetic diseases:
-          moving these open-science candidates into fast, pre-registered cellular
-          validation experiments through micro-grants, contract labs and academic
-          collaborations.
+          These are predictions, and only lab data can settle them. Next I want
+          to move these candidates into pre-registered cell experiments, through
+          micro-grants, contract labs and academic collaborations, starting with
+          the rare disease findings.
         </p>
         <p>
-          All five preprints, pre-registered wet-lab protocols, BibTeX citations
-          and a transparent ledger of over 90% discarded hypotheses are published
-          openly at
+          All five preprints, the pre-registered wet-lab protocols, BibTeX
+          citations and a record of every discarded hypothesis are published at
           <a href="https://github.com/Anusree-J/bio">github.com/Anusree-J/bio</a>.
           Analyses derived from AlphaGenome, GENCODE and AlphaFold Kinome follow
           their respective non-commercial research terms.

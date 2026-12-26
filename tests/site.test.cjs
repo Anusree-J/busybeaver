@@ -97,14 +97,6 @@ test("homepage renders both posts newest first and preserves required content", 
   assert.equal(links.length, 2);
   assert.match(links[0].href, /why-im-building-sunny$/);
   assert.match(links[1].textContent, /Software at the Speed of Thought/);
-  assert.equal(d.querySelectorAll(".question").length, 3);
-  assert.match(d.body.textContent, /How does life work\?/);
-  assert.match(d.body.textContent, /How do we age\?/);
-  assert.doesNotMatch(
-    d.body.textContent,
-    /How do minds bloom|How do our bodies heal|Mental health, tended/,
-  );
-  assert.ok(d.querySelector('#questions a[href="bio/"]'));
   assert.equal(d.querySelectorAll("#projects .project").length, 6);
   for (const project of d.querySelectorAll("#projects .project")) {
     assert.ok(project.querySelector("h3 a").href.startsWith("https://"));
@@ -127,21 +119,27 @@ test("homepage renders both posts newest first and preserves required content", 
     d.body.textContent,
     /the seed|still in bloom|have tended|everything grows|still growing|the walk/i,
   );
-  const preprint = d.querySelector(
-    '#writing a[href="https://zenodo.org/records/24774771"]',
-  );
+  const findings = d.querySelector('#writing a[href="findings.html"]');
   assert.match(
-    preprint.textContent.replace(/\s+/g, " "),
-    /Can we make stomach and pancreatic tumors easier to target/,
+    findings.textContent.replace(/\s+/g, " "),
+    /Five computational findings in rare disease and cancer/,
+  );
+  assert.equal(
+    d.querySelectorAll('#writing a[href^="https://github.com/Anusree-J/bio"]')
+      .length,
+    0,
   );
   assert.equal(d.querySelectorAll("#papers .papers a").length, 5);
   assert.deepEqual(
     [...d.querySelectorAll("header nav a")].map((a) => a.textContent.trim()),
-    ["Projects", "Writing", "Experience", "Bio", "Say hello"],
+    ["Findings", "Projects", "Writing", "Experience", "Contact"],
   );
-  assert.equal(d.querySelector('nav a[href="bio/"]').textContent, "Bio");
-  assert.equal(d.querySelectorAll("#connections .tile").length, 8);
-  assert.ok(d.querySelector('#connections a[href="connections.html"]'));
+  assert.equal(d.querySelectorAll("#play .tile").length, 8);
+  assert.ok(d.querySelector('#play a[href="connections.html"]'));
+  assert.doesNotMatch(
+    d.body.textContent,
+    /search for meaning\.|Say hello|word puzzles and poker/,
+  );
   assert.equal(d.querySelectorAll("#talks .talk").length, 3);
   assert.ok(d.querySelector('#hello a[href="https://github.com/Anusree-J"]'));
   assert.doesNotMatch(d.documentElement.innerHTML, /—/);
@@ -211,19 +209,13 @@ test("existing article still renders images and newer-post navigation", async (t
 test("empty index has a deliberate empty state", async (t) => {
   const { document: d } = await openPage(t, "/", { index: [] });
   await ready(d, "#posts-container");
-  assert.match(
-    d.querySelector("#posts-container").textContent,
-    /No notes here yet/,
-  );
+  assert.match(d.querySelector("#posts-container").textContent, /No posts yet/);
 });
 test("failed index has a retry action, not a fake article", async (t) => {
   const scenario = { index: { error: "unavailable" }, status: 503 };
   const { document: d } = await openPage(t, "/", scenario);
   await ready(d, "#posts-container");
-  assert.match(
-    d.querySelector("#posts-container").textContent,
-    /couldn’t open the notebook/,
-  );
+  assert.match(d.querySelector("#posts-container").textContent, /didn’t load/);
   const retry = d.querySelector("#posts-container button");
   assert.ok(retry);
   delete scenario.index;
@@ -239,10 +231,7 @@ test("a missing article response shows recovery instead of rendering server erro
     { missingPost: true },
   );
   await ready(d, "#article-content");
-  assert.match(
-    d.querySelector("#article-content").textContent,
-    /couldn’t open this page/,
-  );
+  assert.match(d.querySelector("#article-content").textContent, /didn’t load/);
   assert.doesNotMatch(
     d.querySelector("#article-content").textContent,
     /Missing article/,
@@ -252,10 +241,7 @@ test("a missing article response shows recovery instead of rendering server erro
 test("unknown article offers a way back", async (t) => {
   const { document: d } = await openPage(t, "/article.html?post=unknown");
   await ready(d, "#article-content");
-  assert.match(
-    d.querySelector("#article-content").textContent,
-    /couldn’t open this page/,
-  );
+  assert.match(d.querySelector("#article-content").textContent, /didn’t load/);
 });
 test("loading state is visible while the index is pending", async (t) => {
   const { document: d } = await openPage(t, "/", { delay: 250 });
@@ -263,25 +249,19 @@ test("loading state is visible while the index is pending", async (t) => {
     d.querySelector("#posts-container").getAttribute("aria-busy"),
     "true",
   );
-  assert.match(
-    d.querySelector("#posts-container").textContent,
-    /Opening the notebook/,
-  );
+  assert.match(d.querySelector("#posts-container").textContent, /Loading/);
   await ready(d, "#posts-container");
 });
 test("bio page lists bio posts from its own folder and has an empty state", async (t) => {
   const { document: d, errors } = await openPage(t, "/bio/");
   await ready(d, "#posts-container");
-  assert.equal(d.querySelector("h1").textContent, "Bio blog.");
+  assert.equal(d.querySelector("h1").textContent, "Bio blog");
   assert.equal(
     d.querySelector(".reading-header .text-link").textContent,
     "← Back",
   );
   assert.equal(d.querySelector(".reading-footer"), null);
-  assert.match(
-    d.querySelector("#posts-container").textContent,
-    /No notes here yet/,
-  );
+  assert.match(d.querySelector("#posts-container").textContent, /No posts yet/);
   assert.ok(d.querySelector('link[rel="stylesheet"][href="../site.css"]'));
   assert.ok(d.querySelector('script[src="../blog.js"]'));
   assert.deepEqual(errors, []);

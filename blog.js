@@ -156,12 +156,11 @@ async function loadPostsList() {
   const container = document.getElementById("posts-container");
   if (!container) return;
   container.setAttribute("aria-busy", "true");
-  container.innerHTML = '<p class="status">Opening the notebook…</p>';
+  container.innerHTML = '<p class="status">Loading…</p>';
   try {
     const posts = await fetchAllPosts();
     if (!posts.length) {
-      container.innerHTML =
-        '<p class="status">No notes here yet. Come back for the next page.</p>';
+      container.innerHTML = '<p class="status">No posts yet.</p>';
       return;
     }
     container.innerHTML = posts
@@ -170,7 +169,7 @@ async function loadPostsList() {
             <a href="article.html?post=${post.slug}" class="entry${index === 0 ? " featured" : ""}">
                 <span class="entry-meta">${escapeHTML(gardenDate(post.date))}</span>
                 <span class="entry-copy">
-                    ${index === 0 ? '<span class="entry-label">The latest note</span>' : ""}
+                    ${index === 0 ? '<span class="entry-label">Latest</span>' : ""}
                     <span class="entry-title">${escapeHTML(post.title)}</span>
                     <span class="entry-description">${escapeHTML(post.description)}</span>
                 </span>
@@ -181,7 +180,7 @@ async function loadPostsList() {
   } catch {
     showRecovery(
       container,
-      "I couldn’t open the notebook. Please try again.",
+      "This list didn’t load. Please try again.",
       loadPostsList,
     );
   } finally {
@@ -195,7 +194,7 @@ async function loadArticle() {
   const navEl = document.getElementById("article-nav");
   if (!container) return;
   container.setAttribute("aria-busy", "true");
-  container.innerHTML = '<p class="status">Opening the notebook…</p>';
+  container.innerHTML = '<p class="status">Loading…</p>';
   if (headerContainer) headerContainer.innerHTML = "";
   if (navEl) navEl.innerHTML = "";
   const slug = new URLSearchParams(window.location.search).get("post");
@@ -228,7 +227,7 @@ async function loadArticle() {
   } catch {
     showRecovery(
       container,
-      "I couldn’t open this page. Try again, or head back to the notebook.",
+      "This page didn’t load. Try again, or go back to the writing.",
       loadArticle,
     );
   } finally {
