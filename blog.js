@@ -173,7 +173,6 @@ async function loadPostsList() {
                     <span class="entry-title">${escapeHTML(post.title)}</span>
                     <span class="entry-description">${escapeHTML(post.description)}</span>
                 </span>
-                <span class="entry-arrow" aria-hidden="true">↗</span>
             </a>`,
       )
       .join("");

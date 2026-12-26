@@ -122,20 +122,20 @@ test("homepage renders both posts newest first and preserves required content", 
   const findings = d.querySelector('#writing a[href="findings.html"]');
   assert.match(
     findings.textContent.replace(/\s+/g, " "),
-    /Five computational findings in rare disease and cancer/,
+    /Five findings, part 1/,
   );
   assert.equal(
     d.querySelectorAll('#writing a[href^="https://github.com/Anusree-J/bio"]')
       .length,
     0,
   );
-  assert.equal(d.querySelectorAll("#papers .papers a").length, 5);
+  assert.equal(d.querySelectorAll("#papers .papers a").length, 10);
   assert.deepEqual(
     [...d.querySelectorAll("header nav a")].map((a) => a.textContent.trim()),
-    ["Findings", "Projects", "Writing", "Experience", "Contact"],
+    ["Findings", "Projects", "Writing", "Experience", "Play", "Contact"],
   );
-  assert.equal(d.querySelectorAll("#play .tile").length, 8);
-  assert.ok(d.querySelector('#play a[href="connections.html"]'));
+  assert.equal(d.querySelectorAll("#connections .tile").length, 8);
+  assert.ok(d.querySelector('#connections a[href="connections.html"]'));
   assert.doesNotMatch(
     d.body.textContent,
     /search for meaning\.|Say hello|word puzzles and poker/,

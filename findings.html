@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Five computational findings in rare disease and cancer · busybeaver</title>
+    <title>Five findings, part 1 · busybeaver</title>
     <meta
       name="description"
       content="Five computational findings in rare disease and cancer, from AI biology models and public human data. None tested in a lab yet."
@@ -124,11 +124,18 @@
         font-size: clamp(34px, 5.2vw, 52px);
         line-height: 1.06;
         letter-spacing: -0.028em;
-        margin: 0 0 22px;
+        margin: 0 0 10px;
         color: #12261b;
       }
+      .ed-sub,
+      .entry-sub {
+        font-size: 19px;
+        line-height: 1.45;
+        color: #4a5a50;
+        margin: 0 0 22px;
+      }
       .ed-lead {
-        font-size: 18px;
+        font-size: 17px;
         line-height: 1.65;
         color: rgba(18, 38, 27, 0.84);
         margin: 0 0 18px;
@@ -203,14 +210,13 @@
         font-size: clamp(26px, 3.6vw, 34px);
         line-height: 1.15;
         letter-spacing: -0.02em;
-        margin: 0 0 22px;
+        margin: 0 0 6px;
         color: #12261b;
       }
       .callout-significance {
         padding: 18px 22px;
         background: #edf3e4;
-        border-left: 3px solid #2f7a4f;
-        border-radius: 0 14px 14px 0;
+        border-radius: 14px;
         margin: 0 0 28px;
       }
       .sub-kicker {
@@ -303,8 +309,7 @@
       .caveat-strip {
         padding: 16px 20px;
         background: #fbf5ee;
-        border-left: 3px solid #c2562f;
-        border-radius: 0 14px 14px 0;
+        border-radius: 14px;
         margin: 24px 0 26px;
       }
       .caveat-strip .sub-kicker {
@@ -426,15 +431,15 @@
           <span class="ed-kicker-dot" aria-hidden="true"></span>
           December 2026
         </div>
-        <h1>Five computational findings in rare disease and cancer</h1>
+        <h1>Five findings, part 1</h1>
+        <p class="ed-sub">Computational leads in rare disease and cancer, from AI biology models and public human data.</p>
         <p class="ed-lead">
           Most rare genetic diseases still have no treatment, while public
           datasets of human genomes, brain RNA and tumor proteins keep growing.
           Over ten days in December 2026 I paired four AI biology models (Neon,
           AlphaGenome, AlphaFold Kinome and CellGemma) with those datasets,
           screened more than 80,000 variant, exon and kinase pairs, and dropped
-          over 90% of the candidates by checking each one against the other
-          models. These five are what is left. None has been tested in a lab.
+          over 90% of the candidates in checks across several models. These five are what is left. None has been tested in a lab.
         </p>
 
         <figure class="figure-frame" style="margin: 26px 0 24px; padding: 14px;">
@@ -449,14 +454,14 @@
           <li>
             <a href="#spen">
               <span class="sum-num">01</span>
-              <span class="sum-text"><strong>SPEN:</strong> one RNA drug design to recover the 46% of SPEN that healthy human brains splice away.</span>
+              <span class="sum-text"><strong>SPEN:</strong> one RNA drug design to recover output lost when 46% of SPEN splicing takes a dead-end route.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
           <li>
             <a href="#glud1">
               <span class="sum-num">02</span>
-              <span class="sum-text"><strong>GLUD1:</strong> a drug that targets the exon junction found only in the mutant copy, so the healthy copy is left alone.</span>
+              <span class="sum-text"><strong>GLUD1:</strong> a drug design that matches the mutant RNA where two exons join, meant to leave the healthy copy alone.</span>
               <span class="sum-arrow" aria-hidden="true">↓</span>
             </a>
           </li>
@@ -492,7 +497,8 @@
         <div class="entry-eyebrow">
           <span class="entry-index">01</span>
         </div>
-        <h2>SPEN: an RNA drug candidate for Radio-Tartaglia syndrome</h2>
+        <h2>SPEN</h2>
+        <p class="entry-sub">An RNA drug candidate for Radio-Tartaglia syndrome</p>
 
         <div class="callout-significance">
           <span class="sub-kicker">Why it matters</span>
@@ -639,7 +645,8 @@
         <div class="entry-eyebrow">
           <span class="entry-index">02</span>
         </div>
-        <h2>GLUD1: targeting only the mutant copy in HI/HA syndrome</h2>
+        <h2>GLUD1</h2>
+        <p class="entry-sub">An RNA drug candidate that targets only the mutant copy in HI/HA syndrome</p>
 
         <div class="callout-significance">
           <span class="sub-kicker">Why it matters</span>
@@ -755,7 +762,8 @@
         <div class="entry-eyebrow">
           <span class="entry-index">03</span>
         </div>
-        <h2>NBEA: blocking a poison exon in childhood epilepsy</h2>
+        <h2>NBEA</h2>
+        <p class="entry-sub">Blocking a poison exon in childhood epilepsy</p>
 
         <div class="callout-significance">
           <span class="sub-kicker">Why it matters</span>
@@ -860,7 +868,8 @@
         <div class="entry-eyebrow">
           <span class="entry-index">04</span>
         </div>
-        <h2>PARD3: a possible AKT2 target in breast cancer</h2>
+        <h2>PARD3</h2>
+        <p class="entry-sub">A possible AKT2 target in breast cancer, from testing AI predictions against human tumors</p>
 
         <div class="callout-significance">
           <span class="sub-kicker">Why it matters</span>
@@ -922,7 +931,7 @@
             of 50 cross-validation folds.
           </p>
           <p>
-            That screen also turned up a site nobody has studied:
+            That screen also turned up a previously unstudied site:
             <code>PARD3 Ser1178</code>, which sits in a conserved hinge region
             of an epithelial polarity tumor suppressor. In CPTAC breast
             tumors, <code>AKT2 → PARD3 Ser1178</code> survives simultaneous
@@ -971,7 +980,8 @@
         <div class="entry-eyebrow">
           <span class="entry-index">05</span>
         </div>
-        <h2>CLDN18.2: raising a drug target in stomach and pancreatic tumors</h2>
+        <h2>CLDN18.2</h2>
+        <p class="entry-sub">Raising a drug target in stomach and pancreatic tumors, but not in the lung</p>
 
         <div class="callout-significance">
           <span class="sub-kicker">Why it matters</span>
@@ -1069,7 +1079,7 @@
         </p>
         <p>
           All five preprints, the pre-registered wet-lab protocols, BibTeX
-          citations and a record of every discarded hypothesis are published at
+          citations and a record of the discarded hypotheses are published at
           <a href="https://github.com/Anusree-J/bio">github.com/Anusree-J/bio</a>.
           Analyses derived from AlphaGenome, GENCODE and AlphaFold Kinome follow
           their respective non-commercial research terms.
