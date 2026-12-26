@@ -122,7 +122,7 @@ test("homepage renders both posts newest first and preserves required content", 
   const findings = d.querySelector('#writing a[href="findings.html"]');
   assert.match(
     findings.textContent.replace(/\s+/g, " "),
-    /Five findings, part 1/,
+    /Solving rare diseases and cancer/,
   );
   assert.equal(
     d.querySelectorAll('#writing a[href^="https://github.com/Anusree-J/bio"]')
