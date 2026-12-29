@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India's money and jobs</title>
+<meta name="claude:search" content="Interactive charts of India's economy: what it produces, how money arrives from abroad, how the government is funded, who pays income tax, what jobs people do and what households buy. Ends with a job cut simulator with sliders that estimates lost pay, tax, spending and follow-on jobs. Pale sage and forest green with an orange accent. An economic explainer and AI jobs model.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#eff1ea;--paper:#fff;--ink:#12261b;--mut:#4a5a50;--line:#cdd5c8;--lime:#d7f26b;--a:#1f7d4b;--b:#e08a1e;--soft:#dbe3d5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip;color-scheme:light}
+.band{padding:clamp(36px,6vw,80px) max(16px,calc((100vw - 1160px)/2))}
+.band>*{max-width:1160px}
+.w{background:var(--paper)}.l{background:var(--lime)}.d{background:var(--ink);color:#f3f6ee}
+h1,h2,h3{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px);max-width:19ch}h2{font-size:clamp(27px,3.4vw,38px);max-width:26ch}h3{font-size:20px;line-height:1.25}
+p{margin:12px 0 0;max-width:66ch}.sub{color:var(--mut)}.src{font-size:14px;color:var(--mut);margin-top:20px;max-width:90ch}
+.d .sub,.d .src{color:#c3d0c4}.d a{color:var(--lime)}a{color:inherit;text-underline-offset:3px}
+nav{display:flex;gap:22px;overflow-x:auto;padding:14px max(16px,calc((100vw - 1160px)/2));background:var(--ink)}
+nav a{flex:none;color:#f3f6ee;text-decoration:none;padding:8px 0}nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+button,select{font:inherit;min-height:44px;border:1px solid var(--ink);background:transparent;color:inherit;border-radius:22px;padding:8px 16px;cursor:pointer}
+select{border-radius:8px;width:100%;background:var(--paper);font-size:16px}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+#dots{display:grid;grid-template-columns:repeat(40,1fr);gap:clamp(2px,.45vw,5px)}
+#dots i{aspect-ratio:1;border-radius:50%;background:#c6d0c1}#dots i.on{background:var(--a)}#dots i.top{background:var(--b)}
+.big{font:700 clamp(44px,7vw,76px)/1 "Bricolage Grotesque",sans-serif;margin-top:22px;max-width:none}
+.bars{margin-top:8px}
+.r{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:4px 16px;align-items:center;padding:7px 0;border-top:1px solid var(--line);border-radius:0}
+.l .r{border-color:#b9d354}.r:hover,.r:focus{background:#12261b0d;outline-offset:-2px}
+.r .n{font-size:15px;line-height:1.3}.r.in .n{padding-left:16px;color:var(--mut)}
+.t{display:flex;align-items:center;gap:8px;height:20px}.t+.t{margin-top:2px}
+.t b{display:block;height:16px;border-radius:0 4px 4px 0;background:var(--a);flex:none;transition:width .35s}.t b.b{background:var(--b)}.t b.neg{border-radius:4px 0 0 4px}
+.t span{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin:4px 0 10px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--a)}.key .b{background:var(--b)}
+#tip{position:fixed;z-index:9;pointer-events:none;background:var(--ink);color:#fff;font-size:14px;line-height:1.4;padding:9px 12px;border-radius:8px;max-width:280px;display:none}#tip b{display:block;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-top:32px}
+svg{display:block;width:100%;height:300px;touch-action:pan-y}svg text{font:13px "DM Sans",sans-serif;fill:var(--mut)}
+label{display:block;font-weight:500;margin-top:16px}label output{float:right;font-weight:700}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor:pointer}
+.sim{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,64px);margin-top:28px}
+.out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;margin:0 0 28px}
+.out strong{display:block;font:700 clamp(26px,3.2vw,40px)/1.05 "Bricolage Grotesque",sans-serif}.out span{font-size:15px}
+.read{margin-top:8px;font-size:18px}
+details{margin-top:18px;max-width:80ch}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}li{margin:8px 0}ul{padding-left:20px}
+@media(max-width:760px){.hero,.two,.sim{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr)}#dots{grid-template-columns:repeat(34,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<nav aria-label="Sections"><a href="#produce">Output</a><a href="#abroad">Abroad</a><a href="#government">Government</a><a href="#tax">Who pays</a><a href="#jobs">Jobs</a><a href="#spend">Spending</a><a href="#ai">AI so far</a><a href="#model">Job cut model</a><a href="#sources">Sources</a></nav>
+
+<section class="band hero"><div><h1>India's income tax rests on very few people</h1>
+<p class="sub">Each dot is one worker if India's 61.6 crore workers were 1,000 people. Pick a group.</p>
+<div class="seg" id="hs"></div><p class="big" id="hn"></p><p id="ht" aria-live="polite"></p></div><div id="dots" role="img" aria-label="1,000 dots, one for each worker in a thousand"></div></section>
+
+<section class="band w" id="produce"><h2>Farming has 43% of workers and 18% of output</h2><p class="sub">Finance, property, IT and professional services are the reverse: under 5% of workers and 27% of output. Part of that is the rental value of homes, which needs almost no workers.</p>
+<div class="seg" id="ps"></div><div class="key" id="pk"></div><div class="bars" id="pb"></div>
+<p class="src">Output is gross value added, 2025-26, provisional: ₹314.9 lakh crore in total. GDP is ₹346.4 lakh crore. Workers are from the 2025 labour survey, matched to output sectors here. <a href="https://mospi.gov.in/uploads/latestReleases/latest_release_1780655857536_5ac01869-ca4a-422d-b7a7-57b81da60932_Press_Note_on_GDP_Estimates_for_Q4_2025-26_and_PE_FY_2025-26_F.pdf">GDP release</a>, <a href="https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf">labour survey</a></p></section>
+
+<section class="band" id="abroad"><h2>Software exports bring in more than money sent home by Indians abroad</h2><p class="sub">Software is the inflow most exposed to AI. More than half of it is sold to the United States.</p>
+<div class="seg" id="as"></div><div class="bars" id="ab"></div>
+<p class="src">US$ billion. Software comes from a separate RBI survey, so read it as roughly half of services, not an exact slice. Foreign investment is before money taken back out; the net figure was only about $7 billion in 2025-26. These figures were read from search extracts, not the original tables. <a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353688">Commerce Ministry</a>, <a href="https://www.tribuneindia.com/news/business/indias-software-services-exports-grow-8-2-to-usd-221-4-billion-in-fy26-rbi-data">RBI survey</a>, <a href="https://www.tribuneindia.com/news/business/indias-net-private-transfers-rise-to-record-usd-144-8-billion-in-fy25-26-centre-says-no-war-wise-remittance-data-maintained/">remittances</a></p></section>
+
+<section class="band w" id="government"><h2>Of every rupee the Centre takes in, 39 paise is tax on incomes and profits</h2><p class="sub">Another 24 paise is borrowed. Interest on past borrowing takes 20 paise of what goes out.</p>
+<div class="seg" id="gs"></div><div class="bars" id="gb"></div>
+<p class="src">Central government only. Tax figures include the share passed on to states. <a href="https://www.indiabudget.gov.in/doc/Budget_at_Glance/budget_at_a_glance.pdf">Union Budget 2026-27, Budget at a Glance</a></p></section>
+
+<section class="band" id="tax"><h2>Most people who file a return owe nothing</h2><p class="sub">About 10.6 lakh people owed half of all individual income tax. No official table shows taxpayers by occupation, so the industry view uses company tax.</p>
+<div class="seg" id="ts"></div><div class="bars" id="tb"></div><p class="src" id="tn"></p>
+<div class="two"><div><h3>What a salary owes in income tax</h3><p class="sub">Drag along the line, or use the slider. Tax starts at ₹12.75 lakh a year for a salaried person.</p><label for="sal">Yearly salary <output id="salo"></output></label><input type="range" id="sal" min="1" max="60" step="0.25" value="18"><p id="salt" aria-live="polite"></p></div><svg id="curve" role="img" aria-label="Income tax as a share of salary, from 1 to 60 lakh rupees a year"></svg></div>
+<p class="src">New regime, income of 2025-26, with the ₹75,000 standard deduction, rebate and 4% cess. The jump just above ₹50 lakh is a surcharge, softened in practice by a relief rule left out here. <a href="https://www.indiabudget.gov.in/doc/memo.pdf">Finance Bill memorandum</a></p></section>
+
+<section class="band w" id="jobs"><h2>The average salaried worker earns ₹22,699 a month</h2><p class="sub">That is about a fifth of the pay at which income tax begins. Even managers average less than half of it in the survey.</p>
+<div class="seg" id="js"></div><div class="bars" id="jb"></div><p class="src" id="jn"></p></section>
+
+<section class="band" id="spend"><h2>Eating out, packaged food and transport take a fifth of city spending</h2><p class="sub" id="spsub"></p>
+<div class="seg" id="ss"></div><div class="bars" id="sb"></div>
+<p class="src">Per person per month, 2023-24. The survey misses many rich households, so the top figure is probably too low. Eating out cannot be separated from packaged food and drinks. The report does not publish what the richest 5% buy. <a href="https://www.mospi.gov.in/sites/default/files/publication_reports/Final_Report_HCES_2023-24L.pdf">Household spending survey, report 592</a></p></section>
+
+<section class="band w" id="ai"><h2>Entry-level IT hiring has weakened. Mass job loss has not shown up</h2><p class="sub">Four of the five largest IT firms were adding staff again by September 2026. In a survey of 651 IT firms, 65% said they hired fewer freshers after adopting AI. The survey was funded by OpenAI and its authors do not blame AI alone.</p>
+<div class="seg" id="is"></div><div class="bars" id="ib"></div><p class="src" id="in"></p></section>
+
+<section class="band l" id="model"><h2>What happens if some jobs are cut?</h2><p>A first-year estimate. Choose who loses work, then change any assumption.</p>
+<div class="seg" id="ms"></div>
+<div class="sim"><div><label for="g">Who is cut</label><select id="g"></select><div id="sl"></div></div>
+<div><div class="out" id="mout" aria-live="polite"></div><h3>Where the follow-on jobs are lost</h3><p style="font-size:14px;margin:4px 0 8px">Full-year job equivalents</p><div class="bars" id="mb"></div><p class="read" id="mr"></p></div></div>
+<details><summary>How the model works, and what it leaves out</summary><ul>
+<li>Lost pay counts months without work, then lower pay in the next job. Income tax is worked out on a spread of salaries around the average (a lognormal curve, spread 0.6), because tax falls mostly on the higher ones.</li>
+<li>Families cut spending by the share you choose. Cuts fall hardest on durables, then on eating out, shopping, clothing and services, following a study of Indian households after a job loss. The split across remaining items is my assumption.</li>
+<li>Lost spending becomes jobs using output per worker in each sector, with 15% assumed to go to imports. A second wave of lost spending adds 42%: 70% of lost output is assumed to be somebody's income, and half of that would have been spent.</li>
+<li>GST is taken as 8% of household spending, from a study that found 7.3% to 8.5% before the September 2025 rate cuts. Company tax on saved pay uses the actual 2023-24 average rate, 22.47%.</li>
+<li>It assumes AI does the work, so output and suppliers do not shrink. If clients simply pay India less, the loss would be larger.</li>
+<li>It leaves out severance, loan defaults, cheaper prices, and spending or investment from higher profits. Domestic workers are probably undercounted, because they earn far less than the services average.</li>
+<li>The popular claim that each IT job supports four others comes from an industry study and is disputed. It is not used.</li></ul></details></section>
+
+<section class="band d" id="sources"><h2>How far to trust these numbers</h2>
+<ul><li><strong>Read in the original government document:</strong> output, central budget, company tax by industry, jobs, pay and household spending.</li>
+<li><strong>Read only through search extracts or press reports:</strong> money from abroad, income tax filers and payers, tax by state, AI exposure and company headcounts. The income tax department's site refused access.</li>
+<li><strong>Assumptions:</strong> IT and finance pay, and every slider in the model. It is a way to explore, not a forecast.</li></ul>
+<p class="sub">1 lakh is 100,000. 1 crore is 10 million. 1 lakh crore is 1 trillion rupees. Compiled 29 December 2026.</p></section>
+<div id="tip" role="status"></div>
+<script>{
+const $=i=>document.getElementById(i),f=(x,d=1)=>x.toLocaleString('en-IN',{maximumFractionDigits:d,minimumFractionDigits:0});
+const cr=x=>x>=1e5?'₹'+f(x/1e5,2)+' lakh crore':'₹'+f(x,x<100?1:0)+' crore';
+const ppl=x=>x>=1e7?f(x/1e7,2)+' crore':x>=1e5?f(x/1e5,2)+' lakh':f(Math.round(x/100)*100,0);
+const tip=$('tip');
+const show=(e,h,x,y)=>{tip.innerHTML=h;tip.style.display='block';const w=tip.offsetWidth,t=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=(y+t+20>innerHeight?y-t-12:y+16)+'px'};
+const hide=()=>tip.style.display='none';
+/* rows: [name, value, note, opts{b:second value, in, or:orange}] */
+function bars(id,rows,fmt,o={}){
+  const neg=rows.some(r=>r[1]<0),mx=Math.max(...rows.flatMap(r=>[Math.abs(r[1]),r[3]?.b??0]))||1;
+  $(id).innerHTML=rows.map(r=>{const one=(v,c)=>{const p=Math.abs(v)/mx*(neg?36:76);
+    return neg?`<div class="t"><div style="width:42%;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:8px">${v<0?`<span>${fmt(v)}</span><b class="neg b" style="width:${p/.42}%"></b>`:''}</div>${v>=0?`<b style="width:${p}%"></b><span>${fmt(v)}</span>`:''}</div>`
+    :`<div class="t"><b class="${c}" style="width:max(2px,${p}%)"></b><span>${fmt(v)}</span></div>`};
+    return `<div class="r ${r[3]?.in?'in':''}" tabindex="0" data-h="<b>${o.long?o.long(r[1]):fmt(r[1])}</b>${r[0]}${r[2]?'<br>'+r[2]:''}"><div class="n">${r[0]}</div><div>${one(r[1],r[3]?.or?'b':'')}${r[3]?.b!=null?one(r[3].b,'b'):''}</div></div>`}).join('');
+}
+document.addEventListener('pointermove',e=>{const r=e.target.closest?.('.r');r?show(e,r.dataset.h,e.clientX,e.clientY):e.target.closest?.('#curve')||hide()});
+document.addEventListener('focusin',e=>{if(e.target.classList.contains('r')&&e.target.matches(':focus-visible')){const b=e.target.getBoundingClientRect();show(e,e.target.dataset.h,b.left+b.width/3,b.bottom-12)}});
+document.addEventListener('focusout',hide);addEventListener('scroll',hide,{passive:true});
+function seg(id,opts,fn,i0=0){const el=$(id),go=i=>{[...el.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));fn(i)};el.innerHTML=opts.map(o=>`<button type="button">${o}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>go(i));if(i0>=0)go(i0);return go}
+
+/* hero */
+$('dots').innerHTML='<i></i>'.repeat(1000);
+const H=[['Owes income tax',46,'in every 1,000. That is 2.82 crore people, on income of 2022-23. The orange dots, 10.6 lakh people, owed half of it. Making income up to ₹12 lakh tax free in 2025 has since cut the number of payers. Some payers are pensioners or investors, not workers.',2],['Has a salaried job',236,'in every 1,000 have a regular wage or salary. More than half (562) work for themselves and 202 do casual labour.'],['Works in farming',430,'in every 1,000 work in farming.'],['Works in IT',11,'in every 1,000 work in software and information services, about 68 lakh people. The industry body counts 59.5 lakh.'],['Domestic work',13,'in every 1,000 work in other people\'s homes, about 78 lakh. Other estimates range from 48 lakh to several crore.']];
+seg('hs',H.map(h=>h[0]),i=>{const[,n,t,top=0]=H[i];[...$('dots').children].forEach((d,j)=>d.className=j<top?'top':j<n?'on':'');$('hn').textContent=n;$('ht').textContent=t});
+
+/* output: name, GVA lakh cr, worker % */
+const W=61.6,P=[['Finance, property, IT, professional',85.12,4.53],['Farming, forestry, fishing',56.65,43.03],['Manufacturing',46.62,12.14],['Trade, hotels, transport, telecom',44.92,17.84],['Government, education, health, other',40.81,9.70],['Construction',26.55,12.04],['Electricity, gas, water',8.21,.66],['Mining',5.98,.28]];
+const pct=v=>f(v,1)+'%';
+seg('ps',['Share of output and workers','Output per worker','Who buys it'],i=>{
+  $('pk').innerHTML=i==0?'<span><i></i>Share of output</span><span><i class="b"></i>Share of workers</span>':'';
+  if(i==0)bars('pb',P.map(p=>[p[0],p[1]/314.87*100,`${f(p[2])}% of workers<br>₹${f(p[1])} lakh crore, ${ppl(p[2]/100*W*1e7)} people`,{b:p[2]}]),pct,{long:v=>pct(v)+' of output'});
+  if(i==1)bars('pb',P.map(p=>[p[0],p[1]*1e5/(p[2]*W/100*100),'Value added per worker per year. This is not pay.']).sort((a,b)=>b[1]-a[1]),v=>'₹'+f(v)+' lakh');
+  if(i==2)bars('pb',[['Household spending',196.51,'56.7% of GDP'],['Investment in buildings, machines, software',110.64,'31.9% of GDP'],['Exports',76.73,'22.2% of GDP'],['Government services',36.91,'10.7% of GDP'],['Stocks and valuables',11.11,'3.2% of GDP'],['Imports, subtracted',-84.41,'24.4% of GDP']],v=>'₹'+f(v)+' lakh crore')});
+/* abroad */
+const A=[['Goods exports',441.5,437.7],['Services exports',421.3,387.6],['of which software and IT, about',221.4,204.7],['Money sent home, net',144.8,124.6],['Foreign direct investment, before outflows',94.5,80.6]];
+seg('as',['2025-26','2024-25','Growth'],i=>bars('ab',A.map(a=>[a[0],i==2?(a[1]/a[2]-1)*100:a[1+i],`${f(a[2])} to ${f(a[1])} billion dollars`,{in:a[0][0]=='o',or:a[0][0]=='o'}]),i==2?pct:v=>'$'+f(v)+'bn'));
+/* government */
+const T=[['Income tax',12.35,13.12,14.66],['Company tax',9.87,11.09,12.31],['GST, Centre\'s part',10.27,10.46,10.19],['Fuel and other excise',3.00,3.37,3.89],['Customs',2.33,2.58,2.71],['Dividends, fees and other income',5.37,6.68,6.66],['Borrowing',15.74,15.58,16.96]];
+seg('gs',['Where a rupee comes from','Where it goes','Rupee totals, 2024-25 actual','2026-27 budget'],i=>{
+  const pa=v=>f(v,0)+' paise',lc=v=>'₹'+f(v,2)+' lakh crore';
+  if(i==0)bars('gb',[['Borrowing',24],['Income tax',21],['Company tax',18],['GST and other taxes',15],['Dividends, fees and other income',10],['Excise, mostly fuel',6],['Customs',4],['Loan recovery and asset sales',2]],pa);
+  if(i==1)bars('gb',[['States\' share of taxes',22],['Interest payments',20],['Central schemes',17],['Defence',11],['Schemes run with states',8],['Finance Commission grants and transfers',7],['Other',7],['Food, fertiliser and fuel subsidies',6],['Civil pensions',2]],pa);
+  if(i>1)bars('gb',T.map(t=>[t[0],t[i==2?1:3],`2024-25 actual ${lc(t[1])}<br>2025-26 revised ${lc(t[2])}<br>2026-27 budget ${lc(t[3])}`]),lc)});
+/* tax */
+const CT=[['Manufacturing',285831],['Banks, finance and investment',244227],['Software, IT services and call centres',98025],['Other services',63119],['Mining, oil and gas',47237],['Wholesale and retail',46416],['Construction',32344],['Power, gas and water',24809],['Property',13427],['Transport and logistics',9880],['Hotels and restaurants',4376],['Everything else',29971]];
+seg('ts',['From worker to taxpayer','Filers by income','Company tax by industry','By state'],i=>{
+  const c=v=>f(v,2)+' crore';
+  if(i==0)bars('tb',[['All workers, 2025',61.6],['Filed, or had tax deducted, 2024-25 assessment year',11.61,'The tax department calls these taxpayers, even if no tax was finally due.'],['Filed a return, 2023-24 assessment year',7.55],['Owed any income tax, same year',2.82],['Owed half of the total',.106,'Each owed more than ₹10 lakh.',{or:1}]],c);
+  if(i==1)bars('tb',[['Up to ₹5 lakh',5.29,'70% of filers'],['₹5 to 10 lakh',1.33,'18% of filers'],['₹10 to 50 lakh',.866,'11% of filers'],['Above ₹50 lakh',.0672,'0.9% of filers']],c);
+  if(i==2)bars('tb',CT.map(x=>[x[0],x[1]/1e5,`${f(x[1]/899662*100)}% of company tax`,{or:x[0][0]=='S'}]),v=>'₹'+f(v,2)+' lakh crore');
+  if(i==3)bars('tb',[['Maharashtra',40.3],['Karnataka',11.7],['Delhi',10.3],['All other states',37.7]],pct);
+  $('tn').innerHTML=['Different years, so treat the steps as approximate. Assessment year 2023-24 covers income of 2022-23. <a href="https://cal.id/blog/how-many-indians-pay-income-tax">Summary of tax department tables</a>','Individuals, income of 2022-23. <a href="https://cal.id/blog/how-many-indians-pay-income-tax">Summary of tax department tables</a>','2023-24, before credits, ₹9 lakh crore in total. IT is 11% of it, so an AI shock could reach company tax as well as salaries. <a href="https://www.indiabudget.gov.in/doc/rec/annex7.pdf">Receipt Budget, annex 7</a>','Share of direct tax, 2024-25. Tax is probably booked at head offices, so Mumbai, Bengaluru and Delhi look larger than where the income is earned. <a href="https://dataful.in/datasets/20666/">State data</a>'][i]});
+function tax(g){const t=Math.max(0,g-.75),S=[[4,0],[8,.05],[12,.1],[16,.15],[20,.2],[24,.25],[1e9,.3]];let x=0,l=0;for(const[u,r]of S){if(t>l)x+=(Math.min(t,u)-l)*r;l=u}if(t<=12)x=0;else x=Math.min(x,t-12);const s=t>200?.25:t>100?.15:t>50?.1:0;return x*(1+s)*1.04}
+function curve(){const s=$('curve'),w=s.clientWidth||320,h=300,L=36,R=12,Tt=20,B=30,X=v=>L+(v-1)/59*(w-L-R),Y=v=>h-B-v/30*(h-B-Tt),v=+$('sal').value,t=tax(v)/v*100;
+  let d='';for(let k=1;k<=60;k+=.25)d+=(d?'L':'M')+X(k).toFixed(1)+' '+Y(tax(k)/k*100).toFixed(1);
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  s.innerHTML=[0,10,20,30].map(y=>`<line x1="${L}" x2="${w-R}" y1="${Y(y)}" y2="${Y(y)}" stroke="#cdd5c8"/><text x="0" y="${Y(y)+4}">${y}%</text>`).join('')+[1,15,30,45,60].map(x=>`<text x="${X(x)}" y="${h-8}" text-anchor="middle">${x}</text>`).join('')+`<path d="${d}" fill="none" stroke="#1f7d4b" stroke-width="2" stroke-linejoin="round"/><line x1="${X(v)}" x2="${X(v)}" y1="${Tt}" y2="${h-B}" stroke="#4a5a50"/><circle cx="${X(v)}" cy="${Y(t)}" r="6" fill="#e08a1e" stroke="#eff1ea" stroke-width="2"/><text x="${L}" y="12">Income tax as a share of salary (₹ lakh a year)</text>`;
+  $('salo').textContent='₹'+f(v,2)+' lakh';const y=tax(v);$('salt').innerHTML=y?`<strong>₹${f(y,2)} lakh in tax, ${f(t)}% of pay.</strong> This salary is ${f(v/2.72)} times the average for a salaried worker.`:`<strong>No income tax.</strong> This salary is ${f(v/2.72)} times the average for a salaried worker. They still pay GST on what they buy.`;
+  s.onpointermove=s.onpointerdown=e=>{if(e.type=='pointermove'&&e.pointerType=='mouse'&&!e.buttons)return;const b=s.getBoundingClientRect();$('sal').value=Math.max(1,Math.min(60,1+(e.clientX-b.left-L)/(w-L-R)*59));curve()}}
+$('sal').oninput=curve;const ro=new ResizeObserver(curve);ro.observe($('curve'));
+/* jobs */
+const J=[['Shops and wholesale, vehicle repair',10.76,19.61],['Teaching and education',3.25,5.43],['Food stalls and restaurants',1.96,3.69],['Autos, taxis, buses',2.35,3.69,'Includes 1.45% in autos, taxis and similar.'],['Goods transport by road',1.32,1.50],['Government and defence',1.42,2.76],['Health care',1.27,2.62],['Domestic work in homes',1.26,3.28],['Finance and insurance',1.17,2.77],['Software and information services',1.11,3.17,'',{or:1}],['Salons, laundry, personal services',1.10,1.97],['Legal, accounting, design, consulting',.88,2.28],['Security, cleaning, office support, travel, hiring',1.12,2.39],['Construction',12.04,10.03],['Manufacturing',12.14,20.25],['Farming, forestry, fishing',43.03,7.52]];
+const JP=[['Managers',50408],['Professionals',38466],['Technicians and associates',26175],['Clerks',24289],['Machine operators and drivers',17301],['Craft and trades',16773],['Service and sales',15541],['Elementary jobs',12270]];
+seg('js',['Pay by occupation','Jobs across India','Jobs in cities'],i=>{
+  if(i==0)bars('jb',[...JP.map(x=>[x[0],x[1],`${f(x[1]/106250*100,0)}% of the pay where tax begins`]),['Pay where income tax begins',106250,'₹12.75 lakh a year',{or:1}]],v=>'₹'+f(v,0));
+  else bars('jb',J.map(x=>[x[0],x[i],(i==1?ppl(x[1]/100*W*1e7)+' people. ':'')+(x[3]||''),x[4]]).sort((a,b)=>b[1]-a[1]),v=>f(v,2)+'%');
+  $('jn').innerHTML=(i==0?'Average monthly pay of regular salaried workers, 2025. Surveys tend to miss the highest earners.':'Share of workers by industry, 2025. Main sectors are shown, so shares do not add to 100%.')+' <a href="https://mospi.gov.in/uploads/publications_reports/publications_reports1780040415321_0624fb13-fb47-40bc-b470-7c7e9635c3ef_PLFS_2025_F_REV_29052026.pdf">Labour survey 2025</a>'});
+/* spend: name, urban, rural, sensitivity, GVA lakh per job */
+const C=[['Groceries',2000,1533,.17,2.7],['Eating out, packaged food, drinks',776,406,1.7,3.3],['Transport',592,313,1,4.09],['Shopping and entertainment',484,256,1.7,4.09],['Durables: vehicles, appliances, phones',481,267,4.7,6.23],['Rent',460,23,.17,30.5],['Education',418,133,.17,6.83],['Medical',409,282,.17,6.83],['Services: domestic help, salons, phone bills',400,217,1.7,4.09],['Clothing and footwear',396,273,1.7,6.23],['Fuel and electricity',391,252,.17,20.2],['Tobacco and alcohol',166,158,.17,6.23]];
+seg('ss',['City','Village','City, by share','Poorest to richest, city'],i=>{const r=v=>'₹'+f(v,0);
+  $('spsub').textContent=i==1?'The average villager spends ₹4,122 a month in total.':i==3?'The richest 5% spend about 8.5 times as much per person as the poorest 5%.':'The average city resident spends ₹6,996 a month in total.';
+  if(i<2)bars('sb',C.map(c=>[c[0],c[1+i],`${f(c[1+i]/[6996,4122][i]*100)}% of spending`]).sort((a,b)=>b[1]-a[1]),r);
+  if(i==2)bars('sb',C.map(c=>[c[0],c[1]/69.96,r(c[1])+' a month']).sort((a,b)=>b[1]-a[1]),pct);
+  if(i==3)bars('sb',[['Poorest 5%',2376],['5 to 10%',3093],['10 to 20%',3687],['20 to 30%',4353],['30 to 40%',4979],['40 to 50%',5622],['50 to 60%',6334],['60 to 70%',7199],['70 to 80%',8353],['80 to 90%',10139],['90 to 95%',12817],['Richest 5%',20310,'',{or:1}]],r)});
+/* ai */
+seg('is',['How many jobs could AI do?','IT headcount, July to September 2026'],i=>{
+  if(i==0)bars('ib',[['Academic study, all workers',2.9,'Share with high automation potential'],['Think tank using ILO scale, all workers',3.5,'Share in highly exposed occupations'],['World Bank, developing countries',4.5,'Share automatable. Not India alone.'],['Goldman Sachs, jobs outside farming',12,'Range 8 to 12% could be replaced'],['IMF, touched by AI in any way',26,'Exposure, including jobs AI may help',{or:1}]],v=>v==12?'8 to 12%':pct(v));
+  else bars('ib',[['HCLTech',6450,'230,339 staff'],['Tech Mahindra',5446,'152,206 staff'],['Infosys',4480,'332,542 staff'],['TCS',4258,'About 598,056 staff, after falling 23,460 in 2025-26'],['Wipro',-6716,'236,328 staff']],v=>(v>0?'+':'')+f(v,0));
+  $('in').innerHTML=i==0?'These measure different things and none is a forecast of jobs lost. <a href="https://indianjournals.com/article/iassi-44-4-007">Academic study</a>, <a href="https://www.orfonline.org/expert-speak/india-should-not-simply-replicate-the-global-north-s-ai-labour-policies">ORF</a>, <a href="https://ppp.worldbank.org/sites/default/files/2026-08/World%20Development%20Report%202026%20The%20Promise%20of%20Artificial%20Intelligence.pdf">World Bank</a>, <a href="https://newsarenaindia.com/economy/gen-ai-may-replace-8-12-pc-of-india-s-non-agricultural-jobs/83410">Goldman Sachs</a>, <a href="https://www.imf.org/-/media/Files/Publications/SDN/2024/English/SDNEA2024001.ashx">IMF</a>':'Change in staff over the quarter, worldwide. <a href="https://lapaasvoice.com/tcs-infosys-hcltech-wipro-and-tech-mahindra-add-13918-employees-in-q2-fy27">Company results</a>, <a href="https://icrier.org/pdf/AI-and-Jobs.pdf">hiring survey</a>'});
+/* model */
+const G={it:['Software and IT workers',68.4e5,10,'assumed'],cl:['Clerks',1.355e7,2.91,'survey'],pr:['Professionals',3.42e7,4.62,'survey'],mg:['Managers',1.65e7,6.05,'survey'],fi:['Finance and insurance workers',72.1e5,6,'assumed'],sal:['All salaried workers',14.54e7,2.72,'survey'],all:['Every kind of worker',61.6e7,1.88,'estimated']};
+const D=[['pc','Share of those jobs cut',.5,25,.5,v=>v+'%'],['pay','Average pay a year',1,40,.25,v=>'₹'+f(v,2)+' lakh'],['mo','Months without work',0,24,1,v=>v+(v==1?' month':' months')],['dn','Pay cut in the next job',0,60,5,v=>v+'%'],['nw','New jobs created per 100 cut',0,100,5,v=>v],['mpc','Spending cut per ₹100 of lost pay',10,90,5,v=>'₹'+v],['pt','Lost sales that become lost jobs',0,100,5,v=>v+'%'],['kp','Saved pay that stays in India as profit',0,100,5,v=>v+'%']];
+const S={g:'it',pc:5,pay:10,mo:8,dn:30,nw:0,mpc:40,pt:50,kp:30};
+$('g').innerHTML=Object.entries(G).map(([k,v])=>`<option value="${k}">${v[0]} (${ppl(v[1])})</option>`).join('');
+$('sl').innerHTML=D.map(d=>`<label for="${d[0]}">${d[1]} <output id="${d[0]}o"></output></label><input type="range" id="${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}">`).join('');
+const Q=[];for(let k=0;k<200;k++){let p=(k+.5)/200,lo=-5,hi=5;for(let j=0;j<40;j++){const m=(lo+hi)/2,z=.5*(1+erf(m/Math.SQRT2));z<p?lo=m:hi=m}Q.push(Math.exp(.6*lo))}
+const qm=Q.reduce((a,b)=>a+b)/200;function erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y}
+const at=(m,k)=>Q.reduce((a,q)=>a+tax(m*q/qm*k),0)/200;
+function calc(s){const cut=G[s.g][1]*s.pc/100,net=cut*(1-s.nw/100),out=Math.min(s.mo,12)/12,loss=out+(1-out)*s.dn/100;
+  const pay=net*s.pay*loss/100,it=net*(at(s.pay,1)-at(s.pay,1-loss))/100,first=(pay-it)*s.mpc/100,sp=first/(1-.85*.7*.5);
+  const wt=C.map(c=>c[1]*c[3]),sum=wt.reduce((a,b)=>a+b),jobs=C.map((c,i)=>[c[0],sp*wt[i]/sum*.85*100/c[4]*s.pt/100]);
+  return{cut,net,pay,it,sp,gst:sp*.08,ct:net*s.pay/100*s.kp/100*.2247,jobs,fj:jobs.reduce((a,b)=>a+b[1],0)}}
+function draw(){for(const d of D){$(d[0]).value=S[d[0]];$(d[0]+'o').textContent=d[5](S[d[0]])}$('g').value=S.g;
+  const r=calc(S),x=[[ppl(r.cut),'jobs cut'],[ppl(r.fj),'follow-on jobs lost elsewhere'],[cr(r.pay),'less pay in the first year'],[cr(r.sp),'less spending, including the second wave'],[cr(r.it+r.gst),`less income tax (${cr(r.it)}) and GST (${cr(r.gst)})`],[cr(r.ct),'more company tax, if saved pay becomes profit here']];
+  $('mout').innerHTML=x.map(a=>`<div><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('');
+  bars('mb',[...r.jobs].sort((a,b)=>b[1]-a[1]),v=>ppl(v));
+  const n=r.it+r.gst-r.ct;$('mr').textContent=`For every 100 jobs cut, about ${f(r.fj/r.cut*100,0)} more are lost elsewhere. The lost spending is ${f(r.sp/196.509e5*100,2)}% of all household spending. Government is ${cr(Math.abs(n))} ${n>=0?'worse':'better'} off on these three taxes. Average pay here is ${G[S.g][3]=='survey'?'a survey average':G[S.g][3]=='assumed'?'my assumption, so change it if you have a better figure':'my estimate across all job types'}.`}
+const pre=[{mo:4,dn:15,nw:60,mpc:20,pt:30,kp:60},{mo:8,dn:30,nw:0,mpc:40,pt:50,kp:30},{mo:18,dn:45,nw:0,mpc:60,pt:80,kp:0}];
+const setP=seg('ms',['Milder','Middle','Severe'],i=>{Object.assign(S,pre[i]);draw()},1);
+for(const d of D)$(d[0]).oninput=e=>{S[d[0]]=+e.target.value;if(!['pc','pay'].includes(d[0]))[...$('ms').children].forEach(b=>b.setAttribute('aria-pressed',false));draw()};
+$('g').onchange=e=>{S.g=e.target.value;S.pay=G[S.g][2];draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?.(d=>{if(d?.S&&G[d.S.g]){Object.assign(S,d.S);draw()}});
+window.__calc=calc;window.__S=S;
+}</script></body></html>
