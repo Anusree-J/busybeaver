@@ -218,3 +218,19 @@ These are illustrative inputs, not probabilities or forecasts. Combining every w
 
 ### Gaps
 - No verified study isolates the 2008-09 effect on Indian IT jobs, and no evidence was found on how local IT job losses affect nearby restaurants, transport or domestic workers. That link, central to the user's question, must be modelled from spending data.
+
+## Values now used in the page (29 December 2026)
+
+These replace the earlier Milder / Middle / Severe settings.
+
+| Input | Low | Main | High | Basis |
+|---|---|---|---|---|
+| Typical IT pay, lakh rupees a year | 8.4 | 9.8 | 11.1 | TCS median, derived from CEO pay of 28.1 crore / 332.8; Infosys median 11.13; main is the midpoint |
+| Earnings lost in year one | 42% | 43% | 60% | Kumari et al. 2025 for 43%; low and high derived from mean jobless spells of 5.8 (2017) and 10.8 (2019) months, assuming a constant chance of finding work and capped at 12 months |
+| Spending cut per 100 rupees of lost pay | 14 | 22 | 49 | Sun, high income; two versions of Chatterjee and Chopra |
+| Job response to sales | 0.35 | 0.43 | 0.63 | NITI Aayog services elasticity, via press reports |
+
+- New jobs are not entered separately, because the 43% should already include re-employment.
+- No figure was found for the share of saved pay Indian firms keep. The page shows only the upper limit for company tax.
+- Only the unemployment paper was read in full. The others come from abstracts, search extracts and press reports.
+- Finance workers and "every kind of worker" were dropped from the model because their pay was a guess.

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>India's money and jobs</title>
-<meta name="claude:search" content="Interactive charts of India's economy: what it produces, how money arrives from abroad, how the government is funded, who pays income tax, what jobs people do and what households buy. Ends with a job cut simulator with sliders that estimates lost pay, tax, spending and follow-on jobs. Pale sage and forest green with an orange accent. An economic explainer and AI jobs model.">
+<meta name="claude:search" content="Interactive charts of India's economy: what it produces, how money arrives from abroad, how the government is funded, who pays income tax, what jobs people do and what households buy. Ends with a job cut model, built on published figures, that estimates lost pay, tax, spending and follow-on jobs. Pale sage and forest green with an orange accent. An economic explainer and AI jobs model.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#eff1ea;--paper:#fff;--ink:#12261b;--mut:#4a5a50;--line:#cdd5c8;--lime:#d7f26b;--a:#1f7d4b;--b:#e08a1e;--soft:#dbe3d5}
@@ -46,6 +46,12 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink);cursor
 details{margin-top:18px;max-width:80ch}summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:700}li{margin:8px 0}ul{padding-left:20px}
 @media(max-width:760px){.hero,.two,.sim{grid-template-columns:minmax(0,1fr)}.r{grid-template-columns:minmax(0,1fr)}#dots{grid-template-columns:repeat(34,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.pick{display:flex;flex-wrap:wrap;gap:0 40px}.pick p{font-weight:700;margin:20px 0 -12px}
+.lead{font-size:clamp(20px,2.2vw,26px);line-height:1.35;max-width:44ch;margin:8px 0 28px;text-wrap:pretty}
+.out em{display:block;font-style:normal;font-size:14px;margin-top:2px}
+.ev{margin-top:36px}#ev>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,7fr);gap:4px 28px;padding:14px 0;border-top:1px solid #b9d354}
+.ev strong{font-size:19px;display:block}.ev p{margin:0;font-size:15px}
+@media(max-width:760px){#ev>div{grid-template-columns:minmax(0,1fr)}}
 </style></head><body>
 <nav aria-label="Sections"><a href="#produce">Output</a><a href="#abroad">Abroad</a><a href="#government">Government</a><a href="#tax">Who pays</a><a href="#jobs">Jobs</a><a href="#spend">Spending</a><a href="#ai">AI so far</a><a href="#model">Job cut model</a><a href="#sources">Sources</a></nav>
 
@@ -80,23 +86,25 @@ details{margin-top:18px;max-width:80ch}summary{cursor:pointer;min-height:44px;pa
 <section class="band w" id="ai"><h2>Entry-level IT hiring has weakened. Mass job loss has not shown up</h2><p class="sub">Four of the five largest IT firms were adding staff again by September 2026. In a survey of 651 IT firms, 65% said they hired fewer freshers after adopting AI. The survey was funded by OpenAI and its authors do not blame AI alone.</p>
 <div class="seg" id="is"></div><div class="bars" id="ib"></div><p class="src" id="in"></p></section>
 
-<section class="band l" id="model"><h2>What happens if some jobs are cut?</h2><p>A first-year estimate. Choose who loses work, then change any assumption.</p>
-<div class="seg" id="ms"></div>
-<div class="sim"><div><label for="g">Who is cut</label><select id="g"></select><div id="sl"></div></div>
-<div><div class="out" id="mout" aria-live="polite"></div><h3>Where the follow-on jobs are lost</h3><p style="font-size:14px;margin:4px 0 8px">Full-year job equivalents</p><div class="bars" id="mb"></div><p class="read" id="mr"></p></div></div>
-<details><summary>How the model works, and what it leaves out</summary><ul>
-<li>Lost pay counts months without work, then lower pay in the next job. Income tax is worked out on a spread of salaries around the average (a lognormal curve, spread 0.6), because tax falls mostly on the higher ones.</li>
-<li>Families cut spending by the share you choose. Cuts fall hardest on durables, then on eating out, shopping, clothing and services, following a study of Indian households after a job loss. The split across remaining items is my assumption.</li>
-<li>Lost spending becomes jobs using output per worker in each sector, with 15% assumed to go to imports. A second wave of lost spending adds 42%: 70% of lost output is assumed to be somebody's income, and half of that would have been spent.</li>
-<li>GST is taken as 8% of household spending, from a study that found 7.3% to 8.5% before the September 2025 rate cuts. Company tax on saved pay uses the actual 2023-24 average rate, 22.47%.</li>
+<section class="band l" id="model"><h2>What happens if some jobs are cut?</h2><p>First-year effect. Pick who loses work and how many. Everything else is already set from published figures, listed below.</p>
+<div class="pick"><div><p>Who is cut</p><div class="seg" id="mg"></div></div><div><p>How many</p><div class="seg" id="mp"></div></div></div>
+<p class="lead" id="mr" aria-live="polite"></p>
+<div class="sim"><div class="out" id="mout" style="align-content:start"></div>
+<div><h3>Where the follow-on jobs are lost</h3><p style="font-size:14px;margin:4px 0 8px">Full-year job equivalents, main estimate</p><div class="bars" id="mb"></div></div></div>
+<div class="ev"><h3 style="margin-bottom:14px">The numbers behind it</h3><div id="ev" style="display:contents"></div></div>
+<details><summary>How the model works, and what is still assumed</summary><ul>
+<li>The low and high ends use every low or every high figure at once, so the truth is likely to sit inside them.</li>
+<li>Income tax is worked out on a spread of salaries around the typical one, because tax falls mostly on the higher ones. The spread is my assumption.</li>
+<li>Families cut durables hardest, then eating out, shopping, clothing and services, following a study of Indian households after a job loss. The split across remaining items is my assumption.</li>
+<li>Lost spending becomes jobs using output per worker in each sector. I assume 15% of it would have gone on imports, and that 70% of lost output was somebody's income. The second assumption creates a second wave that adds 42%.</li>
+<li>GST is 8% of household spending, from a study that found 7.3% to 8.5% before the September 2025 rate cuts.</li>
 <li>It assumes AI does the work, so output and suppliers do not shrink. If clients simply pay India less, the loss would be larger.</li>
-<li>It leaves out severance, loan defaults, cheaper prices, and spending or investment from higher profits. Domestic workers are probably undercounted, because they earn far less than the services average.</li>
-<li>The popular claim that each IT job supports four others comes from an industry study and is disputed. It is not used.</li></ul></details></section>
+<li>It leaves out severance, loan defaults, cheaper prices and new investment. Domestic workers are probably undercounted, because they earn far less than the services average.</li></ul></details></section>
 
 <section class="band d" id="sources"><h2>How far to trust these numbers</h2>
 <ul><li><strong>Read in the original government document:</strong> output, central budget, company tax by industry, jobs, pay and household spending.</li>
 <li><strong>Read only through search extracts or press reports:</strong> money from abroad, income tax filers and payers, tax by state, AI exposure and company headcounts. The income tax department's site refused access.</li>
-<li><strong>Assumptions:</strong> IT and finance pay, and every slider in the model. It is a way to explore, not a forecast.</li></ul>
+<li><strong>The model:</strong> built mostly on published figures, but only the unemployment study was read in full. The others come from abstracts, search extracts and press reports. The remaining assumptions are listed under the model. It is an estimate, not a forecast.</li></ul>
 <p class="sub">1 lakh is 100,000. 1 crore is 10 million. 1 lakh crore is 1 trillion rupees. Compiled 29 December 2026.</p></section>
 <div id="tip" role="status"></div>
 <script>{
@@ -109,7 +117,7 @@ const hide=()=>tip.style.display='none';
 /* rows: [name, value, note, opts{b:second value, in, or:orange}] */
 function bars(id,rows,fmt,o={}){
   const neg=rows.some(r=>r[1]<0),mx=Math.max(...rows.flatMap(r=>[Math.abs(r[1]),r[3]?.b??0]))||1;
-  $(id).innerHTML=rows.map(r=>{const one=(v,c)=>{const p=Math.abs(v)/mx*(neg?36:76);
+  $(id).innerHTML=rows.map(r=>{const one=(v,c)=>{const p=Math.abs(v)/mx*(neg?(innerWidth<760?16:36):innerWidth<760?62:76);
     return neg?`<div class="t"><div style="width:42%;flex:none;display:flex;justify-content:flex-end;align-items:center;gap:8px">${v<0?`<span>${fmt(v)}</span><b class="neg b" style="width:${p/.42}%"></b>`:''}</div>${v>=0?`<b style="width:${p}%"></b><span>${fmt(v)}</span>`:''}</div>`
     :`<div class="t"><b class="${c}" style="width:max(2px,${p}%)"></b><span>${fmt(v)}</span></div>`};
     return `<div class="r ${r[3]?.in?'in':''}" tabindex="0" data-h="<b>${o.long?o.long(r[1]):fmt(r[1])}</b>${r[0]}${r[2]?'<br>'+r[2]:''}"><div class="n">${r[0]}</div><div>${one(r[1],r[3]?.or?'b':'')}${r[3]?.b!=null?one(r[3].b,'b'):''}</div></div>`}).join('');
@@ -174,32 +182,38 @@ seg('ss',['City','Village','City, by share','Poorest to richest, city'],i=>{cons
   if(i==2)bars('sb',C.map(c=>[c[0],c[1]/69.96,r(c[1])+' a month']).sort((a,b)=>b[1]-a[1]),pct);
   if(i==3)bars('sb',[['Poorest 5%',2376],['5 to 10%',3093],['10 to 20%',3687],['20 to 30%',4353],['30 to 40%',4979],['40 to 50%',5622],['50 to 60%',6334],['60 to 70%',7199],['70 to 80%',8353],['80 to 90%',10139],['90 to 95%',12817],['Richest 5%',20310,'',{or:1}]],r)});
 /* ai */
-seg('is',['How many jobs could AI do?','IT headcount, July to September 2026'],i=>{
+seg('is',['How many jobs could AI do?','IT headcount, July to September 2026','AI jobs lost and gained'],i=>{
   if(i==0)bars('ib',[['Academic study, all workers',2.9,'Share with high automation potential'],['Think tank using ILO scale, all workers',3.5,'Share in highly exposed occupations'],['World Bank, developing countries',4.5,'Share automatable. Not India alone.'],['Goldman Sachs, jobs outside farming',12,'Range 8 to 12% could be replaced'],['IMF, touched by AI in any way',26,'Exposure, including jobs AI may help',{or:1}]],v=>v==12?'8 to 12%':pct(v));
+  else if(i==2)bars('ib',[['Hired for AI work',83100],['Jobs lost to AI',31921,'Layoffs and people not replaced',{or:1}]],v=>f(v,0));
   else bars('ib',[['HCLTech',6450,'230,339 staff'],['Tech Mahindra',5446,'152,206 staff'],['Infosys',4480,'332,542 staff'],['TCS',4258,'About 598,056 staff, after falling 23,460 in 2025-26'],['Wipro',-6716,'236,328 staff']],v=>(v>0?'+':'')+f(v,0));
-  $('in').innerHTML=i==0?'These measure different things and none is a forecast of jobs lost. <a href="https://indianjournals.com/article/iassi-44-4-007">Academic study</a>, <a href="https://www.orfonline.org/expert-speak/india-should-not-simply-replicate-the-global-north-s-ai-labour-policies">ORF</a>, <a href="https://ppp.worldbank.org/sites/default/files/2026-08/World%20Development%20Report%202026%20The%20Promise%20of%20Artificial%20Intelligence.pdf">World Bank</a>, <a href="https://newsarenaindia.com/economy/gen-ai-may-replace-8-12-pc-of-india-s-non-agricultural-jobs/83410">Goldman Sachs</a>, <a href="https://www.imf.org/-/media/Files/Publications/SDN/2024/English/SDNEA2024001.ashx">IMF</a>':'Change in staff over the quarter, worldwide. <a href="https://lapaasvoice.com/tcs-infosys-hcltech-wipro-and-tech-mahindra-add-13918-employees-in-q2-fy27">Company results</a>, <a href="https://icrier.org/pdf/AI-and-Jobs.pdf">hiring survey</a>'});
+  $('in').innerHTML=i==2?'India, 2022 to August 2026. Nomura counted reported company cases, so this is not a full count. Much of the hiring was for data labelling and language work, so these may not be the same people. <a href="https://theprint.in/india/ai-related-hiring-is-outpacing-job-losses-in-india-so-far-nomura-report/3008667/">ThePrint on Nomura</a>':i==0?'These measure different things and none is a forecast of jobs lost. <a href="https://indianjournals.com/article/iassi-44-4-007">Academic study</a>, <a href="https://www.orfonline.org/expert-speak/india-should-not-simply-replicate-the-global-north-s-ai-labour-policies">ORF</a>, <a href="https://ppp.worldbank.org/sites/default/files/2026-08/World%20Development%20Report%202026%20The%20Promise%20of%20Artificial%20Intelligence.pdf">World Bank</a>, <a href="https://newsarenaindia.com/economy/gen-ai-may-replace-8-12-pc-of-india-s-non-agricultural-jobs/83410">Goldman Sachs</a>, <a href="https://www.imf.org/-/media/Files/Publications/SDN/2024/English/SDNEA2024001.ashx">IMF</a>':'Change in staff over the quarter, worldwide. <a href="https://lapaasvoice.com/tcs-infosys-hcltech-wipro-and-tech-mahindra-add-13918-employees-in-q2-fy27">Company results</a>, <a href="https://icrier.org/pdf/AI-and-Jobs.pdf">hiring survey</a>'});
 /* model */
-const G={it:['Software and IT workers',68.4e5,10,'assumed'],cl:['Clerks',1.355e7,2.91,'survey'],pr:['Professionals',3.42e7,4.62,'survey'],mg:['Managers',1.65e7,6.05,'survey'],fi:['Finance and insurance workers',72.1e5,6,'assumed'],sal:['All salaried workers',14.54e7,2.72,'survey'],all:['Every kind of worker',61.6e7,1.88,'estimated']};
-const D=[['pc','Share of those jobs cut',.5,25,.5,v=>v+'%'],['pay','Average pay a year',1,40,.25,v=>'₹'+f(v,2)+' lakh'],['mo','Months without work',0,24,1,v=>v+(v==1?' month':' months')],['dn','Pay cut in the next job',0,60,5,v=>v+'%'],['nw','New jobs created per 100 cut',0,100,5,v=>v],['mpc','Spending cut per ₹100 of lost pay',10,90,5,v=>'₹'+v],['pt','Lost sales that become lost jobs',0,100,5,v=>v+'%'],['kp','Saved pay that stays in India as profit',0,100,5,v=>v+'%']];
-const S={g:'it',pc:5,pay:10,mo:8,dn:30,nw:0,mpc:40,pt:50,kp:30};
-$('g').innerHTML=Object.entries(G).map(([k,v])=>`<option value="${k}">${v[0]} (${ppl(v[1])})</option>`).join('');
-$('sl').innerHTML=D.map(d=>`<label for="${d[0]}">${d[1]} <output id="${d[0]}o"></output></label><input type="range" id="${d[0]}" min="${d[2]}" max="${d[3]}" step="${d[4]}">`).join('');
+const G={it:['Software and IT workers',68.4e5,[8.4,9.8,11.1]],cl:['Clerks',1.355e7,[2.91,2.91,2.91]],pr:['Professionals',3.42e7,[4.62,4.62,4.62]],mg:['Managers',1.65e7,[6.05,6.05,6.05]],sal:['All salaried workers',14.54e7,[2.72,2.72,2.72]]};
+/* low, main, high */
+const E={loss:[.42,.43,.60],mpc:[.14,.22,.49],pt:[.35,.43,.63]};
+const PC=[[1,'1%'],[3.9,'3.9%, as TCS shrank last year'],[5,'5%'],[10,'10%']],S={g:'it',p:1};
+const a=(u,t)=>`<a href="${u}">${t}</a>`;
+const EV=()=>[
+['Typical pay',G[S.g][2][1],v=>'₹'+f(v,2)+' lakh a year',S.g=='it'?'₹8.4 to 11.1 lakh':'Survey average',S.g=='it'?`Midpoint of median pay at Infosys (${a('https://www.businesstoday.in/latest/corporate/story/infosys-pay-check-ceo-salil-parekh-took-home-rs82-6-crore-742-times-median-employee-pay-534067-2026-05-30','₹11.13 lakh')}) and TCS (about ₹8.4 lakh, worked out from its chief executive earning ${a('https://trak.in/stories/tcs-ceo-now-earning-333x-of-average-salary-of-tcs-employees/','332.8 times the median')}). Smaller firms probably pay less.`:'Average for regular salaried workers, Labour survey 2025.'],
+['Earnings lost in the first year',43,v=>v+'%','42% to 60%',`${a('https://www.sciencedirect.com/science/article/pii/S0264999325002251','Study of Indian workers who lost formal jobs')}. I take this to include time without work, which I could not confirm. It fits the average jobless spell: ${a('https://publications.azimpremjiuniversity.edu.in/6332/1/Roshan_CSE_Working_Paper_62.pdf','5.8 months in 2017 and 10.8 in 2019')}, which alone would cost 42% and 60% of a year's pay.`],
+['Spending cut per ₹100 of lost pay',22,v=>'₹'+v,'₹14 to ₹49',`${a('http://www.isid.ac.in/~acegd/acegd2025/papers/UrviNeelakantan.pdf','Household study, lasting income loss')}. Another version of that paper gives ${a('https://anandchopra.net/research/','49')}. The low end is for ${a('https://repository.lsu.edu/gradschool_dissertations/6846/','high-income families facing a temporary loss')}.`],
+['Jobs lost when sales fall 10%',4.3,v=>v+'%','3.5% to 6.3%',`NITI Aayog's figure for services, ${a('https://www.policyedge.in/p/niti-aayog-charts-40-million-job','2011 to 2024 average')}. The range is ${a('https://aninews.in/news/business/services-employment-share-rises-to-297-adds-40-million-jobs-in-six-years-niti-aayog-report20251028134439/','before and after Covid')}. It was measured while sales were growing.`],
+['People who find new work','Already counted',v=>v,'','The 43% follows people after they lose the job, including those who get another. Adding a separate number for new jobs would count them twice.'],
+['Saved pay kept by Indian firms','Not known',v=>v,'0% to 100%',`I found no published figure. Infosys has said productivity gains will ${a('https://thedailybrief.zerodha.com/p/has-ai-broken-the-indian-it-model','largely be passed to clients')}. So the model shows only the most company tax could rise.`]];
 const Q=[];for(let k=0;k<200;k++){let p=(k+.5)/200,lo=-5,hi=5;for(let j=0;j<40;j++){const m=(lo+hi)/2,z=.5*(1+erf(m/Math.SQRT2));z<p?lo=m:hi=m}Q.push(Math.exp(.6*lo))}
 const qm=Q.reduce((a,b)=>a+b)/200;function erf(x){const t=1/(1+.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x);return x<0?-y:y}
 const at=(m,k)=>Q.reduce((a,q)=>a+tax(m*q/qm*k),0)/200;
-function calc(s){const cut=G[s.g][1]*s.pc/100,net=cut*(1-s.nw/100),out=Math.min(s.mo,12)/12,loss=out+(1-out)*s.dn/100;
-  const pay=net*s.pay*loss/100,it=net*(at(s.pay,1)-at(s.pay,1-loss))/100,first=(pay-it)*s.mpc/100,sp=first/(1-.85*.7*.5);
-  const wt=C.map(c=>c[1]*c[3]),sum=wt.reduce((a,b)=>a+b),jobs=C.map((c,i)=>[c[0],sp*wt[i]/sum*.85*100/c[4]*s.pt/100]);
-  return{cut,net,pay,it,sp,gst:sp*.08,ct:net*s.pay/100*s.kp/100*.2247,jobs,fj:jobs.reduce((a,b)=>a+b[1],0)}}
-function draw(){for(const d of D){$(d[0]).value=S[d[0]];$(d[0]+'o').textContent=d[5](S[d[0]])}$('g').value=S.g;
-  const r=calc(S),x=[[ppl(r.cut),'jobs cut'],[ppl(r.fj),'follow-on jobs lost elsewhere'],[cr(r.pay),'less pay in the first year'],[cr(r.sp),'less spending, including the second wave'],[cr(r.it+r.gst),`less income tax (${cr(r.it)}) and GST (${cr(r.gst)})`],[cr(r.ct),'more company tax, if saved pay becomes profit here']];
-  $('mout').innerHTML=x.map(a=>`<div><strong>${a[0]}</strong><span>${a[1]}</span></div>`).join('');
+function calc(s,k=1){const cut=G[s.g][1]*PC[s.p][0]/100,sal=G[s.g][2][k],loss=E.loss[k];
+  const pay=cut*sal*loss/100,it=cut*(at(sal,1)-at(sal,1-loss))/100,first=(pay-it)*E.mpc[k],sp=first/(1-.85*.7*.5);
+  const wt=C.map(c=>c[1]*c[3]),sum=wt.reduce((a,b)=>a+b),jobs=C.map((c,i)=>[c[0],sp*wt[i]/sum*.85*100/c[4]*E.pt[k]]);
+  return{cut,pay,it,sp,gst:sp*.08,tx:it+sp*.08,ct:cut*sal/100*.2247,jobs,fj:jobs.reduce((a,b)=>a+b[1],0)}}
+function draw(){const[l,r,h]=[0,1,2].map(k=>calc(S,k)),x=[['fj',ppl,'follow-on jobs lost elsewhere'],['pay',cr,'less pay'],['sp',cr,'less spending, including the second wave'],['tx',cr,'less income tax and GST']];
+  const per=c=>f(c.fj/c.cut*100,0);
+  $('mr').innerHTML=`<strong>${ppl(r.cut)} jobs cut would cost about ${ppl(r.fj)} more jobs elsewhere.</strong> That is ${per(r)} for every 100 cut, and could be anywhere from ${per(l)} to ${per(h)}.`;
+  $('mout').innerHTML=x.map(([k,m,t])=>`<div><strong>${m(r[k])}</strong><span>${t}</span><em>Range ${m(l[k])} to ${m(h[k])}</em></div>`).join('')+`<div style="grid-column:1/-1"><span>Company tax could rise by up to ${cr(r.ct)}, but only if Indian firms kept all the saved pay as profit.</span></div>`;
   bars('mb',[...r.jobs].sort((a,b)=>b[1]-a[1]),v=>ppl(v));
-  const n=r.it+r.gst-r.ct;$('mr').textContent=`For every 100 jobs cut, about ${f(r.fj/r.cut*100,0)} more are lost elsewhere. The lost spending is ${f(r.sp/196.509e5*100,2)}% of all household spending. Government is ${cr(Math.abs(n))} ${n>=0?'worse':'better'} off on these three taxes. Average pay here is ${G[S.g][3]=='survey'?'a survey average':G[S.g][3]=='assumed'?'my assumption, so change it if you have a better figure':'my estimate across all job types'}.`}
-const pre=[{mo:4,dn:15,nw:60,mpc:20,pt:30,kp:60},{mo:8,dn:30,nw:0,mpc:40,pt:50,kp:30},{mo:18,dn:45,nw:0,mpc:60,pt:80,kp:0}];
-const setP=seg('ms',['Milder','Middle','Severe'],i=>{Object.assign(S,pre[i]);draw()},1);
-for(const d of D)$(d[0]).oninput=e=>{S[d[0]]=+e.target.value;if(!['pc','pay'].includes(d[0]))[...$('ms').children].forEach(b=>b.setAttribute('aria-pressed',false));draw()};
-$('g').onchange=e=>{S.g=e.target.value;S.pay=G[S.g][2];draw()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?.(d=>{if(d?.S&&G[d.S.g]){Object.assign(S,d.S);draw()}});
-window.__calc=calc;window.__S=S;
+  $('ev').innerHTML=EV().map(e=>`<div><p>${e[0]}</p><p><strong>${e[2](e[1])}</strong>${e[3]}</p><p>${e[4]}</p></div>`).join('')}
+const K=Object.keys(G),go1=seg('mg',K.map(k=>G[k][0]),i=>{S.g=K[i];draw()}),go2=seg('mp',PC.map(x=>x[1]),i=>{S.p=i;draw()},1);
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?.(d=>{if(d?.S&&G[d.S.g]&&PC[d.S.p]){go1(K.indexOf(d.S.g));go2(d.S.p)}});
+window.__calc=calc;
 }</script></body></html>
