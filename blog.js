@@ -86,20 +86,13 @@ function parseFrontmatter(content) {
   return { metadata, content: body };
 }
 
-// Calculate reading time
-function calculateReadingTime(text) {
-  const wordsPerMinute = 200;
-  const words = text.trim().split(/\s+/).length;
-  const minutes = Math.ceil(words / wordsPerMinute);
-  return `${minutes} min read`;
-}
-
 // Fetch the static notebook with a bounded wait and explicit HTTP failures.
 async function readResource(url) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const response = await fetch(new URL(url, document.baseURI), {
+      cache: "no-cache",
       signal: controller.signal,
     });
     if (!response.ok) throw new Error("Resource unavailable");
@@ -119,25 +112,39 @@ function escapeHTML(value) {
   );
 }
 
+function isPostEntry(entry) {
+  if (typeof entry === "string") return /^[a-z0-9-]+\.md$/.test(entry);
+  return (
+    typeof entry?.href === "string" &&
+    /^[a-z0-9-]+\.html$/.test(entry.href) &&
+    typeof entry.title === "string" &&
+    typeof entry.date === "string"
+  );
+}
+
+function postUrl(post) {
+  return post.href || `article.html?post=${post.slug}`;
+}
+
 async function fetchAllPosts() {
   const postFiles = JSON.parse(await readResource("posts/posts.json"));
-  if (
-    !Array.isArray(postFiles) ||
-    postFiles.some(
-      (file) => typeof file !== "string" || !/^[a-z0-9-]+\.md$/.test(file),
-    )
-  ) {
+  if (!Array.isArray(postFiles) || !postFiles.every(isPostEntry)) {
     throw new Error("Invalid notebook index");
   }
   const posts = await Promise.all(
     postFiles.map(async (file) => {
+      if (typeof file !== "string") return file;
       const { metadata, content } = parseFrontmatter(
         await readResource(`posts/${file}`),
       );
       return {
         slug: file.slice(0, -3),
+        featured: metadata.featured === "true",
         title: metadata.title || "Untitled",
         description: metadata.description || "",
+        preview: metadata.preview || metadata.description || "",
+        listing:
+          metadata.listing || metadata.preview || metadata.description || "",
         date: metadata.date || "Coming Soon",
         category: metadata.category || "General",
         content,
@@ -148,8 +155,19 @@ async function fetchAllPosts() {
 }
 
 function showRecovery(container, message, retry) {
-  container.innerHTML = `<div class="status"><p>${message}</p><button type="button">Try again</button><a href="index.html#writing">Back to all writing</a></div>`;
+  container.innerHTML = `<div class="status"><p>${message}</p><button type="button">Try again</button><a href="${location.pathname.includes("/bio/") ? "index.html#writing" : "writing.html"}">Back to all writing</a></div>`;
   container.querySelector("button").addEventListener("click", retry);
+}
+
+function renderEntry(post) {
+  return `
+            <a href="${postUrl(post)}" class="entry">
+                <span class="entry-meta">${escapeHTML(gardenDate(post.date))}${post.label ? ` <small>${escapeHTML(post.label)}</small>` : ""}</span>
+                <span class="entry-copy">
+                    <span class="entry-title">${escapeHTML(post.title)}</span>
+                    ${post.listing ? `<span class="entry-description">${escapeHTML(post.listing)}</span>` : ""}
+                </span>
+            </a>`;
 }
 
 async function loadPostsList() {
@@ -158,24 +176,38 @@ async function loadPostsList() {
   container.setAttribute("aria-busy", "true");
   container.innerHTML = '<p class="status">Loading…</p>';
   try {
-    const posts = await fetchAllPosts();
+    const all = await fetchAllPosts();
+    const posts = container.hasAttribute("data-featured")
+      ? all.filter((post) => post.featured === true)
+      : all;
     if (!posts.length) {
       container.innerHTML = '<p class="status">No posts yet.</p>';
       return;
     }
-    container.innerHTML = posts
-      .map(
-        (post, index) => `
-            <a href="article.html?post=${post.slug}" class="entry${index === 0 ? " featured" : ""}">
-                <span class="entry-meta">${escapeHTML(gardenDate(post.date))}</span>
-                <span class="entry-copy">
-                    ${index === 0 ? '<span class="entry-label">Latest</span>' : ""}
-                    <span class="entry-title">${escapeHTML(post.title)}</span>
-                    <span class="entry-description">${escapeHTML(post.description)}</span>
-                </span>
-            </a>`,
-      )
+    // The post list can push a linked section down after the browser has
+    // already scrolled to it. Leave readers who moved away undisturbed.
+    const target = document.getElementById(location.hash.slice(1));
+    const keepPosition =
+      target &&
+      container.compareDocumentPosition(target) &
+        Node.DOCUMENT_POSITION_FOLLOWING &&
+      Math.abs(target.getBoundingClientRect().top) < 64;
+    const lead = posts.find((post) => postUrl(post) === container.dataset.lead);
+    const rows = posts
+      .filter((post) => post !== lead)
+      .map(renderEntry)
       .join("");
+    container.innerHTML = lead
+      ? `<a class="research-lead entry" href="${postUrl(lead)}">
+          <h2 class="entry-title">${escapeHTML(lead.title)}</h2>
+          <div>
+            <p class="entry-description">${escapeHTML(lead.listing)}</p>
+            <strong>Read the findings <span aria-hidden="true">→</span></strong>
+          </div>
+          <img src="assets/microscope.webp" width="450" height="450" alt="" />
+        </a><div class="other-writing">${rows}</div>`
+      : rows;
+    if (keepPosition) target.scrollIntoView({ behavior: "instant" });
   } catch {
     showRecovery(
       container,
@@ -196,7 +228,13 @@ async function loadArticle() {
   container.innerHTML = '<p class="status">Loading…</p>';
   if (headerContainer) headerContainer.innerHTML = "";
   if (navEl) navEl.innerHTML = "";
-  const slug = new URLSearchParams(window.location.search).get("post");
+  const url = new URL(window.location.href);
+  // Preserve bookmarks from before the Sunny essay was renamed.
+  if (url.searchParams.get("post") === "why-im-building-sunny") {
+    url.searchParams.set("post", "building-sunny");
+    window.history.replaceState(window.history.state, "", url);
+  }
+  const slug = url.searchParams.get("post");
   try {
     const posts = await fetchAllPosts();
     const index = posts.findIndex((post) => post.slug === slug);
@@ -204,10 +242,10 @@ async function loadArticle() {
     const post = posts[index];
     document.title = `${post.title} · busybeaver`;
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && post.description) metaDesc.content = post.description;
+    if (metaDesc && post.preview) metaDesc.content = post.preview;
     if (headerContainer) {
       headerContainer.innerHTML = `
-                <p class="overline">${escapeHTML(post.category)} · ${escapeHTML(gardenDate(post.date))} · ${calculateReadingTime(post.content)}</p>
+                <p class="overline">${escapeHTML(post.category)} · ${escapeHTML(gardenDate(post.date))}</p>
                 <h1 class="leaf-title">${escapeHTML(post.title)}</h1>
                 ${post.description ? `<p class="leaf-subtitle">${escapeHTML(post.description)}</p>` : ""}`;
     }
@@ -215,13 +253,17 @@ async function loadArticle() {
     if (navEl) {
       const older = posts[index + 1];
       const newer = posts[index - 1];
-      navEl.innerHTML =
-        (older
-          ? `<a href="article.html?post=${older.slug}">← ${escapeHTML(older.title)}</a>`
-          : "<span></span>") +
-        (newer
-          ? `<a class="is-next" href="article.html?post=${newer.slug}">${escapeHTML(newer.title)} →</a>`
-          : "");
+      navEl.innerHTML = [older, newer]
+        .filter(Boolean)
+        .map(
+          (next) => `
+        <a href="${postUrl(next)}">
+          <span class="overline">Read next</span>
+          <span class="entry-title">${escapeHTML(next.title)} <span aria-hidden="true">→</span></span>
+          ${next.preview ? `<span class="entry-description">${escapeHTML(next.preview)}</span>` : ""}
+        </a>`,
+        )
+        .join("");
     }
   } catch {
     showRecovery(

@@ -1,4 +1,18 @@
 [
-  "why-im-building-sunny.md",
+  {
+    "href": "fave-things-of-2026.html",
+    "title": "fave things of 2026",
+    "date": "2026-12-31",
+    "featured": true
+  },
+  {
+    "href": "findings.html",
+    "title": "Solving rare diseases and cancer",
+    "date": "2026-12-18",
+    "label": "Research",
+    "listing": "Can you contribute to drug discovery without a lab of your own? I used AI and public data to find five leads that still need lab tests.",
+    "featured": true
+  },
+  "building-sunny.md",
   "software-at-the-speed-of-thought.md"
 ]

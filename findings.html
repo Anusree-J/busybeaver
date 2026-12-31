@@ -6,15 +6,9 @@
     <title>Solving rare diseases and cancer · busybeaver</title>
     <meta
       name="description"
-      content="Five computational findings in rare disease and cancer, from AI biology models and public human data. None tested in a lab yet."
+      content="How AI and public data helped me identify three leads for rare genetic diseases and two for cancer. All five still need lab tests."
     />
-    <link rel="icon" href="assets/beaver-logo-transparent.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
+    <link rel="icon" href="assets/tape.svg" />
     <link rel="stylesheet" href="site.css" />
     <style>
       body.editorial-page {
@@ -404,7 +398,7 @@
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="reading-header">
       <a class="brand" href="index.html">busy<i>beaver</i></a>
-      <a class="text-link" href="index.html">← Back</a>
+      <a class="text-link" href="writing.html">← All writing</a>
     </header>
 
     <div class="ed-layout">
@@ -432,14 +426,27 @@
           December 2026
         </div>
         <h1>Solving rare diseases and cancer</h1>
-        <p class="ed-sub">Five computational drug leads from AI biology models and public human data. None tested in a lab yet.</p>
+        <p class="ed-sub">
+          I used AI and public data to find three leads for rare genetic diseases and two for cancer.
+          All five still need lab tests.
+        </p>
         <p class="ed-lead">
-          Most rare genetic diseases still have no treatment, while public
-          datasets of human genomes, brain RNA and tumor proteins keep growing.
-          Over ten days in December 2026 I paired four AI biology models (Neon,
-          AlphaGenome, AlphaFold Kinome and CellGemma) with those datasets,
-          screened more than 80,000 variant, exon and kinase pairs, and dropped
-          over 90% of the candidates in checks across several models. These five are what is left. None has been tested in a lab.
+          How many of AlphaFold Kinome’s predictions actually show up in
+          human tumours? I checked 57,699 predictions against data from 1,073
+          tumours. Only 9.9% held up. One that stood out was a
+          <a href="#pard3">possible link between two proteins, AKT2 and PARD3,
+          in breast cancer</a>.
+        </p>
+        <p class="ed-lead">
+          My degree is in aerospace engineering. I got to ask this question
+          because the researchers who collected the samples shared their
+          measurements and the team that built the AI model shared its predictions.
+        </p>
+        <p class="ed-lead">
+          That’s what democratising science means to me. I’ve shared
+          <a href="https://github.com/Anusree-J/bio">all five papers and the
+          ideas I ruled out</a>. If you think I dismissed something too soon,
+          I’d love to know why.
         </p>
 
         <figure class="figure-frame" style="margin: 26px 0 24px; padding: 14px;">
@@ -450,6 +457,12 @@
           />
         </figure>
 
+        <p class="ed-lead">
+          Across the five studies I used four AI models (Neon, AlphaGenome,
+          AlphaFold Kinome and CellGemma) and public data on human genomes,
+          brain RNA and tumour proteins. I screened more than 80,000 variant,
+          exon and kinase pairs and ruled out over 90% of the candidates.
+        </p>
         <ol class="summary-list" aria-label="Summary of the five findings">
           <li>
             <a href="#spen">

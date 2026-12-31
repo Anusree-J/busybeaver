@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 245">
+ <defs>
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+   <feTurbulence type="fractalNoise" baseFrequency=".57" numOctaves="2" result="grain"/>
+   <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 5 -1.3" result="mask"/>
+   <feComposite in="SourceGraphic" in2="mask" operator="in"/>
+  </filter>
+ </defs>
+ <g filter="url(#ink)" font-family="monospace" font-size="11" font-weight="bold" letter-spacing="2" text-anchor="middle" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+  <g color="#185644" transform="translate(45 50) rotate(-16)">
+   <circle r="37" stroke-width="3"/><circle r="32" stroke-width="1"/>
+   <path d="M-19 13H19M-4 13Q0 4 -5 -1L-12 -6M4 13Q0 2 4 1L13 -6M0 6V-9"/>
+   <path fill="currentColor" d="M-21 -6Q-24 -12 -13 -13Q-9 -21 1 -18Q10 -20 13 -14Q21 -13 22 -7L10 -7Q3 -5 -3 -9Q-8 -4 -21 -6Z"/>
+   <text y="25" stroke="none" fill="currentColor">KENYA</text>
+  </g>
+  <g color="#943f22" transform="translate(130 38) rotate(8)">
+   <rect x="-37" y="-29" width="74" height="58" rx="7" stroke-width="3"/>
+   <rect x="-32" y="-24" width="64" height="48" rx="4" stroke-dasharray="3 2" stroke-width="1.2"/>
+   <path d="M-26 6L-9-16L7 6ZM-1-4L8-15L25 6H7M-9-16L-6 6M8-15L12 6"/>
+   <circle cx="-21" cy="-12" r="4" fill="currentColor"/>
+   <text y="19" stroke="none" fill="currentColor">EGYPT</text>
+  </g>
+  <g color="#194a63" transform="translate(216 48) rotate(-11)">
+   <path d="M-36-10L-21-30H21L36-10V15L22 31H-22L-36 15Z" stroke-width="3"/>
+   <path d="M-27 9L-15-9L-9-4L1-22L11-6L16-11L28 9ZM-9-4L-17 8M11-6L18 8M-4-12L0-8L3-13L9-8M-23 25H23"/>
+   <text y="21" stroke="none" fill="currentColor">NEPAL</text>
+  </g>
+  <g color="#903969" transform="translate(52 126) rotate(9)">
+   <rect x="-42" y="-30" width="84" height="60" rx="13" stroke-width="3"/>
+   <rect x="-37" y="-25" width="74" height="50" rx="10" stroke-width="1"/>
+   <path d="M0-22V-14M-15-1Q-4-4 0-16Q4-4 15-1ZM-22 6Q-7 2-5-1M5-1Q7 2 22 6ZM-20 6H20M-12 6V10M12 6V10M-5 6V10M5 6V10M-26 10H26M-19-5L-15-1M19-5L15-1"/>
+   <text y="21" font-size="10" letter-spacing="1" stroke="none" fill="currentColor">THAILAND</text>
+  </g>
+  <g color="#825513" transform="translate(136 119) rotate(-10)">
+   <circle r="37" stroke-width="3"/><circle r="32" stroke-width="1.4" stroke-dasharray="2 2"/>
+   <path d="M-11 9Q-20 5-12-6L-6-12V-23H5V-12L9-9Q23-15 18-2Q17 2 12 3L8 9ZM-10-22H8M-7-15H6M10-8L13 3M-10-8L-22-13L-14 0M-11 5H10"/>
+   <path d="M-20-18Q-27-21-21-25M-14-17Q-20-21-16-24" stroke-width="1.3"/>
+   <text y="20" font-size="9.3" letter-spacing=".8" stroke="none" fill="currentColor">ETHIOPIA</text>
+  </g>
+  <g color="#166259" transform="translate(220 118) rotate(12)">
+   <path d="M-39-18L-27-31H27L39-18V19L27 30H-27L-39 19Z" stroke-width="3"/>
+   <path d="M-32 9H32M-24-13Q4-20 26-16Q25-11 15-11H-20ZM-20-12L-22 6H-15L-14-12M-5-12L-6 6H1V-12M11-12V6H18L17-12M-29-4H-24M21 3H28"/>
+   <text y="22" font-size="10" letter-spacing="1" stroke="none" fill="currentColor">SINGAPORE</text>
+  </g>
+  <g color="#25547e" transform="translate(48 199) rotate(-8)">
+   <ellipse rx="43" ry="34" stroke-width="3"/><ellipse rx="38" ry="29" stroke-width="1"/>
+   <path d="M-22 6H22M-18 4Q-17-10 0-10Q17-10 18 4M-6-10V-14H6V-10M0-24V-14M-3-18H3M-26 2V-9M26 2V-9M-30-8L-26-15L-22-8ZM22-8L26-15L30-8Z"/>
+   <text y="19" font-size="10" letter-spacing=".8" stroke="none" fill="currentColor">SRI LANKA</text>
+  </g>
+  <g color="#a43c25" transform="translate(134 198) rotate(11)">
+   <path d="M-39-14L-24-29H24L39-14V22L30 30H-30L-39 22Z" stroke-width="3"/>
+   <path d="M-30 8H30M-25 4H25M-20 4V-4L-18-7L-16-13L-14-7L-12-4V4M12 4V-4L14-7L16-13L18-7L20-4V4M-7 4V-5H-5L-4-12L0-23L4-12L5-5H7V4M-15 0H-7M7 0H15M-2 4V-2H2V4"/>
+   <text y="22" font-size="10" letter-spacing="1" stroke="none" fill="currentColor">CAMBODIA</text>
+  </g>
+  <g color="#4b4f78" transform="translate(219 195) rotate(-12)">
+   <rect x="-41" y="-31" width="82" height="62" rx="6" stroke-width="3"/>
+   <rect x="-36" y="-26" width="72" height="52" rx="2" stroke-dasharray="4 2" stroke-width="1"/>
+   <path d="M-27 8L-9-19L-4-7L4-2L12-9L28 8ZM-17-7L-12-6L-9-9L-4-7L-1 8M4-2L-1 8"/>
+   <path fill="currentColor" d="M16-21H20V-17H24V-13H20V-9H16V-13H12V-17H16Z" stroke="none"/>
+   <text y="21" font-size="9" letter-spacing=".55" stroke="none" fill="currentColor">SWITZERLAND</text>
+  </g>
+ </g>
+</svg>

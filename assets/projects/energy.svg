@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 146" class="spot" fill="none" stroke="#13392d" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="hatch3" patternUnits="userSpaceOnUse" width="4" height="4">
+<path d="M0 4 4 0" stroke-width=".9"/>
+</pattern>
+</defs>
+<circle cx="170" cy="61" r="45" fill="#dcef66" stroke="none"/>
+ <defs>
+<g id="tower">
+<path d="M-25 0 -10-58 -7-91 0-119 7-91 10-58 25 0M-24-3 15-34-9-61 7-87-3-105M24-3-15-34 9-61-7-87 3-105M-15-34H15M-9-61H9M-32-82H32L6-94H-6ZM-40-57H40L9-72H-9ZM-31-82v8m62-8v8m-70 17v8m78-8v8"/>
+</g>
+</defs>
+ <g stroke-width="1.25">
+<path d="M8 64Q63 101 116 57M7 82Q62 122 108 82M124 82Q177 127 237 67M116 57Q177 100 232 51M54 57Q14 77 3 76M46 82Q12 97 6 96M237 67Q252 76 273 76M232 51Q254 60 270 60"/>
+</g>
+ <use href="#tower" x="85" y="131"/>
+<use href="#tower" transform="translate(212 97) scale(.65)"/>
+ <path d="M18 139Q86 124 122 130M108 128Q161 103 213 97T267 98M129 123l24-4m6-12 43-7m-50 12 22-3m-75 29 20-3" stroke-width="1.35"/>
+</svg>

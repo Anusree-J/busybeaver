@@ -3,8 +3,7 @@
 ## Git
 
 - For this repository only: push directly to `main`. No pull request is needed.
-- Run `npm run check` and `npm test` before pushing.
-- If the "Site checks" workflow fails with no steps run, check its annotations. A billing lock on the GitHub account stops the job before it starts. That is not a code failure.
+- Run `npm run verify` locally before pushing. Do not use GitHub Actions.
 
 ## Design
 

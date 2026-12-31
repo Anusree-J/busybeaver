@@ -10,25 +10,31 @@ Use Node 24 or newer. No build is required for publication.
 
 ```sh
 npm ci
-npm run check
-npm test
-npm audit --audit-level=high
+npm run verify
 python3 -m http.server 8000
 ```
 
-Open http://localhost:8000/. The tests use jsdom as a development-only dependency to load the actual HTML, CSS and JavaScript through a local HTTP server. They cover the index, both articles, navigation, loading, empty results, failed responses and retry recovery. The website itself has no npm runtime dependencies and all images and fonts are served locally.
+Open http://localhost:8000/. The tests use jsdom as a development-only dependency to load the actual HTML, CSS and JavaScript through a local HTTP server. They cover the homepage, writing archive, articles, navigation, loading, empty results, failed responses and retry recovery. The website has no npm runtime dependencies. Fonts, artwork and fallback covers are local. The live shelf uses the Goodreads widget and its cover CDN.
+
+## Bookshelf
+
+Mark a book Read on Goodreads. The next time a visitor approaches the shelf, `bookshelf.js` requests up to 12 books from the public Read shelf, sorted by most recently updated. This includes entries without a finish date. Edits to older reviews can move those books forward too. The site does not write to Goodreads or the repository, and it needs no password, API key or scheduler.
+
+The Goodreads grid script runs in a sandbox with an opaque origin. The page validates the message source, title and cover path, creates links from numeric book IDs and waits for the covers to load. Visitors’ browsers contact Goodreads and its image host when they approach the shelf. If loading fails after one retry, a saved selection stays in place with a link to Goodreads. Without JavaScript the local selection still works. To turn off refresh, remove the bookshelf.js script tag in index.html.
 
 ## Add a post
+
+[All writing](writing.html) lists every entry in `posts/posts.json`, newest first. Set `featured: true` in a Markdown post’s frontmatter or `"featured": true` on a standalone HTML entry to include it in the homepage selection. For a standalone HTML page, add its local `href`, `title`, ISO `date` and `listing` to the index. Keep the plain links in the `noscript` blocks in sync for readers without JavaScript.
 
 Create a Markdown file under `posts/` with the same frontmatter fields as the existing posts, then add its filename to `posts/posts.json`. Posts are sorted by date. Post filenames must contain only lowercase letters, digits and hyphens before `.md`. Only trusted repository authors should edit post Markdown; the lightweight renderer permits authored HTML.
 
 ## Bio blog
 
-`bio/index.html` is published at https://busybeaver.life/bio/ and lists the biology posts. It reuses `blog.js`, so it works the same way as the homepage Writing section: add a Markdown file under `bio/posts/` with the usual frontmatter (`title`, `date`, `category`), then add its filename to `bio/posts/posts.json`. Posts open at `bio/article.html?post=<slug>`. Images referenced from a bio post resolve relative to `bio/`, so keep them under `bio/posts/`.
+`bio/index.html` is published at https://busybeaver.life/bio/ and lists the biology posts. It reuses `blog.js`, so it works the same way as the writing archive. To publish, add a Markdown file under `bio/posts/` with the usual frontmatter (`title`, `date`, `category`), then add its filename to `bio/posts/posts.json`. Posts open at `bio/article.html?post=<slug>`. Images referenced from a bio post resolve relative to `bio/`, so keep them under `bio/posts/`.
 
 ## Deployment and rollback
 
-Changes go through a branch and PR. The Site checks workflow runs syntax checks, integration tests and dependency audit. After green checks and review, merge to `main`; GitHub Pages publishes the repository root. Keep `CNAME` and `.nojekyll` intact.
+Changes go through a branch and PR. Run `npm run verify` locally for formatting, syntax checks, tests and dependency audit. This repository does not use a GitHub Actions workflow for verification. The existing GitHub Pages configuration publishes the repository root from `main`. Keep `CNAME` and `.nojekyll` intact.
 
 To prepare a rollback, branch from the latest main and run `git revert --no-edit <change-commit-sha>` (or `git revert -m 1 --no-edit <merge-commit-sha>` for a merge commit). Send the revert through the same checked PR process. This preserves history and republishes the prior files without a force push.
 
